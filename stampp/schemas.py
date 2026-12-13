@@ -178,23 +178,27 @@ class RunResult(Model):
     overrides: list[Override]
     steps: int
     tool_calls: int
+    invalid_tool_arguments: int
     input_tokens: int
     output_tokens: int
     cost_usd: Decimal
     duration_ms: int
 
 
+EventKind = Literal[
+    "model_request",
+    "model_response",
+    "tool_call",
+    "tool_result",
+    "guardrail",
+    "retry",
+    "final_verdict",
+]
+
+
 class TraceEvent(Model):
     run_id: str
-    kind: Literal[
-        "model_request",
-        "model_response",
-        "tool_call",
-        "tool_result",
-        "guardrail",
-        "retry",
-        "final_verdict",
-    ]
+    kind: EventKind
     timestamp: dt.datetime
     step: int
     duration_ms: int

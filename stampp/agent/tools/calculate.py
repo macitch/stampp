@@ -65,6 +65,10 @@ class Output(Model):
     results: list[Result]
 
 
+def round_money(value: Decimal) -> Decimal:
+    return value.quantize(_CENT, rounding=ROUND_HALF_UP)
+
+
 def _evaluate(operation: Operation) -> bool | Decimal:
     values = operation.operands
     match operation.op:
@@ -82,7 +86,7 @@ def _evaluate(operation: Operation) -> bool | Decimal:
             exact = values[0] * values[1]
         case "percent_of":
             exact = values[0] * values[1] / 100
-    return exact.quantize(_CENT, rounding=ROUND_HALF_UP)
+    return round_money(exact)
 
 
 def run(args: Input) -> Output:

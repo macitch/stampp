@@ -1,0 +1,26 @@
+# Budget caps, tolerances and limits. The budget caps and tolerances are provisional.
+
+[limits]
+max_steps = 8               # model requests per run
+max_tool_calls = 20
+max_tokens = 60000          # input + output, summed over the run
+max_cost_usd = "0.05"
+timeout_seconds = 90        # wall clock for the whole run
+request_timeout_seconds = 30
+verdict_retries = 2
+
+[retry]
+max_attempts = 4
+deadline_seconds = 60
+base_delay_seconds = 0.5
+max_delay_seconds = 8
+
+[tolerances]
+unit_price_percent = "1"
+quantity = "0"
+arithmetic_amount = "0.01"
+
+[dates]
+max_age_days = 365
+
+# [model] is added once a provider is chosen: id, max_output_tokens and prices.
