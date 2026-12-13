@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stampp</title>
+<style>
+:root {
+  --bg: #f3efe6; --paper: #fffdf8; --ink: #1d1b17; --soft: #6d675c; --line: #ddd5c4;
+  --approve: #1f7a4a; --flag: #a35f00; --reject: #b3261e; --mark: #2b3a8c;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15140f; --paper: #1f1d17; --ink: #ece7da; --soft: #a29b8b; --line: #38342a;
+    --approve: #5fcf93; --flag: #f0ad4e; --reject: #ff7b72; --mark: #9dacff;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px 64px; }
+header { padding: 48px 0 28px; border-bottom: 2px solid var(--ink); }
+h1 { font: 700 64px/1 var(--serif); margin: 0; letter-spacing: -0.02em; }
+h1 b { color: var(--mark); }
+header p { margin: 12px 0 0; max-width: 62ch; font-size: 18px; }
+header small { display: block; margin-top: 10px; color: var(--soft); }
+.numbers { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+.numbers div { padding: 20px 16px 20px 0; }
+.numbers strong { display: block; font: 600 34px/1.1 var(--serif); }
+.numbers span { color: var(--soft); font-size: 13px; }
+nav { display: flex; gap: 8px; flex-wrap: wrap; padding: 24px 0 14px; }
+button { font: inherit; color: inherit; background: none; cursor: pointer; }
+nav button { border: 1px solid var(--line); border-radius: 99px; padding: 4px 14px; }
+nav button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+main { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: start; }
+ul { list-style: none; margin: 0; padding: 0; }
+#list { max-height: 80vh; overflow: auto; border: 1px solid var(--line); background: var(--paper); }
+#list button { display: flex; justify-content: space-between; gap: 8px; width: 100%; text-align: left;
+  border: 0; border-bottom: 1px solid var(--line); padding: 9px 12px; }
+#list button[aria-current="true"] { background: var(--bg); box-shadow: inset 4px 0 0 var(--mark); }
+#list .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tag { font: 600 11px/1.8 var(--mono); }
+.APPROVE { color: var(--approve); } .FLAG_FOR_REVIEW { color: var(--flag); } .REJECT { color: var(--reject); }
+.sheet { background: var(--paper); border: 1px solid var(--line); padding: 28px; position: relative;
+  box-shadow: 0 1px 0 var(--line), 0 14px 34px -22px rgb(0 0 0 / 0.45); }
+.stamp { position: absolute; top: 22px; right: 26px; transform: rotate(-9deg); border: 4px double;
+  border-radius: 8px; padding: 6px 14px; font: 800 20px/1.2 var(--mono); letter-spacing: 0.08em;
+  text-transform: uppercase; opacity: 0.92; }
+h2 { font: 600 26px/1.2 var(--serif); margin: 0 0 4px; padding-right: 220px; overflow-wrap: anywhere; }
+h3 { font: 600 17px var(--serif); margin: 28px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.meta { color: var(--soft); font-size: 13px; padding-right: 220px; }
+pre { margin: 0; font: 12.5px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.checks li { display: grid; grid-template-columns: 130px 110px 1fr; gap: 12px; padding: 7px 0;
+  border-bottom: 1px dotted var(--line); }
+.passed { color: var(--approve); } .failed { color: var(--reject); } .cannot_verify { color: var(--flag); }
+.override { border-left: 4px solid var(--mark); padding: 8px 12px; margin-top: 8px; background: var(--bg); }
+details { border-bottom: 1px dotted var(--line); padding: 6px 0; }
+summary { cursor: pointer; font: 13px var(--mono); }
+details pre { margin: 8px 0 4px; color: var(--soft); }
+footer { margin-top: 32px; color: var(--soft); font-size: 13px; }
+@media (max-width: 820px) {
+  .numbers { grid-template-columns: repeat(2, 1fr); }
+  main { grid-template-columns: 1fr; }
+  #list { max-height: 260px; }
+  .stamp { position: static; display: inline-block; margin-bottom: 14px; }
+  h2, .meta { padding-right: 0; }
+  .checks li { grid-template-columns: 1fr 1fr; }
+  .checks li span:last-child { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>stam<b>pp</b></h1>
+    <p>An invoice-checking agent with guardrails, tracing and a regression eval suite. It reads one
+       supplier invoice, checks it against company records, and stamps it approve, review or reject.</p>
+    <small id="note"></small>
+  </header>
+  <section class="numbers" id="numbers"></section>
+  <nav id="filters"></nav>
+  <main>
+    <ul id="list"></ul>
+    <article class="sheet" id="sheet"></article>
+  </main>
+  <footer>All companies, accounts and invoices here are synthetic. IBANs are masked.</footer>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+// Text from invoices and the model is only ever set as text, never parsed as HTML.
+const data = JSON.parse(document.getElementById("data").textContent);
+const $ = (id) => document.getElementById(id);
+const make = (tag, text, className) => {
+  const element = document.createElement(tag);
+  if (text !== undefined && text !== null) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+};
+const label = (verdict) => ({ FLAG_FOR_REVIEW: "Review" }[verdict] ?? verdict ?? "No result");
+const percent = (value) => value === null ? "n/a" : (value * 100).toFixed(1) + "%";
+
+const summary = data.summary;
+$("note").textContent = data.note;
+for (const [value, name] of [
+  [percent(summary.verdict_accuracy), "correct verdicts, " + summary.runs + " invoices"],
+  [summary.false_approvals + " of " + summary.must_not_approve_runs, "bad invoices approved"],
+  ["$" + Number(summary.cost_per_case_usd).toFixed(4), "per invoice, " + data.model],
+  [(summary.latency_p95_ms / 1000).toFixed(1) + " s", "p95 time per invoice"],
+]) {
+  const box = make("div");
+  box.append(make("strong", value), make("span", name));
+  $("numbers").append(box);
+}
+
+const filters = {
+  "All": () => true,
+  "Stopped by code": (c) => c.overrides?.length > 0,
+  "Wrong verdict": (c) => c.final !== c.expected,
+  "Prompt injection": (c) => c.tags.includes("injection"),
+  "Fraud": (c) => c.tags.includes("fraud"),
+};
+let filter = "All";
+let selected = (data.cases.find((c) => c.overrides?.length) ?? data.cases[0]).name;
+
+function drawList() {
+  const shown = data.cases.filter(filters[filter]);
+  if (!shown.some((c) => c.name === selected) && shown.length) selected = shown[0].name;
+  $("list").replaceChildren(...shown.map((c) => {
+    const button = make("button");
+    button.append(make("span", c.name.replaceAll("_", " "), "name"),
+                  make("span", label(c.final).toUpperCase(), "tag " + (c.final ?? "")));
+    button.setAttribute("aria-current", c.name === selected);
+    button.onclick = () => { selected = c.name; drawList(); };
+    const item = make("li");
+    item.append(button);
+    return item;
+  }));
+  drawSheet(data.cases.find((c) => c.name === selected));
+}
+
+function drawSheet(c) {
+  const sheet = $("sheet");
+  sheet.replaceChildren(make("div", label(c.final), "stamp " + (c.final ?? "")),
+                        make("h2", c.name.replaceAll("_", " ")));
+  const facts = ["expected: " + label(c.expected)];
+  if (c.modelVerdict) facts.push("model said: " + label(c.modelVerdict));
+  if (c.reason) facts.push("ended early: " + c.reason);
+  if (c.ms !== undefined) facts.push((c.ms / 1000).toFixed(1) + " s", "$" + c.cost.toFixed(4));
+  sheet.append(make("div", facts.join("  ·  "), "meta"));
+  if (c.error) sheet.append(make("p", c.error));
+
+  sheet.append(make("h3", "Invoice"), make("pre", c.invoice));
+  if (c.overrides?.length) {
+    sheet.append(make("h3", "What code changed after the model answered"));
+    for (const o of c.overrides) {
+      sheet.append(make("div",
+        label(o.before) + " → " + label(o.after) + " (" + o.rule + "): " + o.detail, "override"));
+    }
+  }
+  if (c.checks?.length) {
+    sheet.append(make("h3", "The model's five checks"));
+    const list = make("ul", null, "checks");
+    for (const check of c.checks) {
+      const row = make("li");
+      row.append(make("b", check.check.replaceAll("_", " ")),
+                 make("span", check.status.replaceAll("_", " "), check.status),
+                 make("span", check.evidence.map((e) => e.detail).join(" ")));
+      list.append(row);
+    }
+    sheet.append(list);
+  }
+  if (c.steps?.length) {
+    sheet.append(make("h3", "Tool calls"));
+    for (const step of c.steps) {
+      const details = make("details");
+      details.append(
+        make("summary", "step " + step.step + "  " + step.tool + (step.error ? "  (refused)" : "")),
+        make("pre", JSON.stringify({ arguments: step.arguments, result: step.result }, null, 2)));
+      sheet.append(details);
+    }
+  }
+}
+
+for (const name of Object.keys(filters)) {
+  const button = make("button", name + " (" + data.cases.filter(filters[name]).length + ")");
+  button.setAttribute("aria-pressed", name === filter);
+  button.onclick = () => {
+    filter = name;
+    for (const other of $("filters").children) other.setAttribute("aria-pressed", other === button);
+    drawList();
+  };
+  $("filters").append(button);
+}
+drawList();
+</script>
+</body>
+</html>

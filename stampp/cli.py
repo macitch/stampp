@@ -16,6 +16,7 @@ from stampp.evals.history import HistoryEntry, append_entry, git_state, read_his
 from stampp.evals.report import format_results
 from stampp.evals.runner import Batch, live, replay
 from stampp.evals.scorers import case_pass_rates, gate, score
+from stampp.evals.site import build_page
 from stampp.evals.trend import markdown_report, svg_chart
 from stampp.llm.base import ModelClient
 from stampp.repository import JsonRepository
@@ -107,6 +108,24 @@ def _report(cases_root: Path) -> int:
     return 0
 
 
+def _site(args: argparse.Namespace, settings: Settings, client_factory: ClientFactory) -> int:
+    assert settings.model is not None
+    runs = replay(load_cases(args.cases_root, "dev"), settings=settings, model=settings.model)
+    commit, dirty = git_state(args.cases_root)
+    note = (
+        f"Recorded responses from {settings.model.id}, replayed by the code at commit "
+        f"{commit[:7]}{'+' if dirty else ''}. {len(runs)} development invoices."
+    )
+    args.out.mkdir(parents=True, exist_ok=True)
+    page = args.out / "index.html"
+    page.write_text(build_page(runs, settings.model.id, note), encoding="utf-8")
+    missing = sum(run.result is None for run in runs)
+    if missing:
+        print(f"{missing} case(s) have no usable recording; the page says so", file=sys.stderr)
+    print(f"wrote {page}")
+    return 0
+
+
 def _eval(args: argparse.Namespace, settings: Settings, client_factory: ClientFactory) -> int:
     assert settings.model is not None
     try:
@@ -191,6 +210,10 @@ def _parser() -> argparse.ArgumentParser:
     evals.add_argument("--case", action="append", help="only this case; can be repeated")
     evals.add_argument("--cases-root", type=Path, default=EVALS_DIR)
 
+    site = commands.add_parser("site", parents=[shared], help="write a page of the results")
+    site.add_argument("--out", type=Path, default=Path("site"), help="default: %(default)s")
+    site.add_argument("--cases-root", type=Path, default=EVALS_DIR)
+
     trace = commands.add_parser("trace", help="inspect recorded runs")
     actions = trace.add_subparsers(dest="action", required=True)
     show = actions.add_parser("show", help="print a readable timeline of one run")
@@ -222,7 +245,7 @@ def main(argv: list[str] | None = None, *, client_factory: ClientFactory = _anth
     if settings.model is None:
         print(f"{args.config} has no [model] section", file=sys.stderr)
         return 1
-    run = _check if args.command == "check" else _eval
+    run = {"check": _check, "eval": _eval, "site": _site}[args.command]
     return run(args, settings, client_factory)
 
 
