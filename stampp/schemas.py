@@ -178,6 +178,7 @@ class RunResult(Model):
     overrides: list[Override]
     steps: int
     tool_calls: int
+    invalid_tool_arguments: int
     input_tokens: int
     output_tokens: int
     cost_usd: Decimal

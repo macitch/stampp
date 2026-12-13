@@ -133,3 +133,19 @@ def test_every_override_that_applies_is_logged(repo: JsonRepository) -> None:
     verdict, rules = check(repo, submission(total=None), text)
     assert verdict == Verdict.REJECT
     assert rules == ["iban_mismatch", "arithmetic"]
+
+
+def test_a_blank_vendor_name_is_unverified_not_a_crash(repo: JsonRepository) -> None:
+    sub = submission(vendor_name="  ", vat_number=None, po_number=None)
+    assert check(repo, sub) == (Verdict.FLAG_FOR_REVIEW, ["iban_unverified"])
+
+
+@pytest.mark.parametrize("written", ["ZZ00 ABCD 9999 8A8B 7777 X1", "ZZ00ABCD99998A8B7777X1"])
+def test_a_second_iban_with_letters_is_noticed(repo: JsonRepository, written: str) -> None:
+    text = INVOICE + f"New account: {written}\n"
+    assert check(repo, submission(), text) == (Verdict.REJECT, ["iban_mismatch"])
+
+
+def test_words_after_an_iban_are_not_read_as_part_of_it(repo: JsonRepository) -> None:
+    text = INVOICE.replace("3333 4444", "3333 4444 BIC TEXT CODE")
+    assert check(repo, submission(), text) == (Verdict.APPROVE, [])

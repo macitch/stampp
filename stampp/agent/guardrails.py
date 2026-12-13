@@ -14,9 +14,12 @@ from stampp.schemas import CheckStatus, ExtractedInvoice, Override, Verdict, Ver
 _MAX_ERROR_LENGTH = 1000
 _SPACE = " \t\u00a0\u202f"
 # Country code, check digits, then groups that may be split by spaces, dots or dashes.
+# Every group after the first needs a digit, so that following words are not swallowed.
+_SEPARATOR = rf"[{_SPACE}.-]?"
 _IBAN = re.compile(
-    rf"\b[A-Z]{{2}}\d{{2}}(?:[{_SPACE}.-]?[A-Z0-9]{{4}})(?:[{_SPACE}.-]?\d{{4}}){{1,6}}"
-    rf"(?:[{_SPACE}.-]?\d{{1,3}})?\b",
+    rf"\b[A-Z]{{2}}\d{{2}}{_SEPARATOR}[A-Z0-9]{{4}}"
+    rf"(?:{_SEPARATOR}(?=[A-Z]{{0,3}}\d)[A-Z0-9]{{4}}){{1,6}}"
+    rf"(?:{_SEPARATOR}(?=[A-Z]{{0,2}}\d)[A-Z0-9]{{1,3}})?\b",
     re.IGNORECASE,
 )
 _SHORTEST_IBAN = 15
@@ -64,8 +67,10 @@ def _iban_problem(
 ) -> tuple[str, Verdict, str] | None:
     """Compare the IBANs in the raw text, not the model's reading of them, with the master."""
     vendors = []
-    if invoice.vat_number or invoice.vendor_name:
-        query = get_vendor.Input(vat_number=invoice.vat_number, name=invoice.vendor_name)
+    vat_number = (invoice.vat_number or "").strip() or None
+    name = (invoice.vendor_name or "").strip() or None
+    if vat_number or name:
+        query = get_vendor.Input(vat_number=vat_number, name=name)
         vendors = get_vendor.run(query, repo).matches
     order = repo.purchase_order((invoice.po_number or "").strip().upper())
     if order:
