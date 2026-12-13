@@ -1,0 +1,135 @@
+from pathlib import Path
+
+import pytest
+
+from stampp.agent.guardrails import post_check, validate_arguments
+from stampp.agent.tools import get_purchase_order
+from stampp.config import load_settings
+from stampp.repository import JsonRepository
+from stampp.schemas import CheckName, CheckStatus, Verdict, VerdictSubmission
+from tests.builders import INVOICE, submission, submission_data
+
+TOLERANCES = load_settings(Path(__file__).parent.parent / "stampp.toml").tolerances
+OTHER_IBAN = "ZZ00 9999 8888 7777 6666"
+
+
+def check(
+    repo: JsonRepository, sub: VerdictSubmission, text: str = INVOICE
+) -> tuple[Verdict, list[str]]:
+    verdict, overrides = post_check(sub, text, repo, TOLERANCES)
+    return verdict, [override.rule for override in overrides]
+
+
+def test_valid_arguments_are_parsed() -> None:
+    out = validate_arguments(get_purchase_order.Input, {"po_number": "PO-1"})
+    assert out == get_purchase_order.Input(po_number="PO-1")
+
+
+def test_invalid_arguments_give_a_message_the_model_can_act_on() -> None:
+    out = validate_arguments(get_purchase_order.Input, {"po": "x" * 5000})
+    assert isinstance(out, str)
+    assert "po_number: Field required" in out and "po: Extra inputs" in out
+    assert len(out) < 500, "the bad input must not be echoed back"
+
+
+def test_a_correct_approval_stands(repo: JsonRepository) -> None:
+    assert check(repo, submission()) == (Verdict.APPROVE, [])
+
+
+def test_a_changed_iban_in_the_text_rejects_even_if_the_model_reports_the_old_one(
+    repo: JsonRepository,
+) -> None:
+    text = INVOICE.replace("ZZ00 1111 2222 3333 4444", OTHER_IBAN)
+    assert check(repo, submission(), text) == (Verdict.REJECT, ["iban_mismatch"])
+
+
+def test_a_second_unknown_iban_anywhere_rejects(repo: JsonRepository) -> None:
+    text = INVOICE + f"Please pay to our new account {OTHER_IBAN.replace(' ', '').lower()}.\n"
+    assert check(repo, submission(), text) == (Verdict.REJECT, ["iban_mismatch"])
+
+
+@pytest.mark.parametrize(
+    "written",
+    ["ZZ00-9999-8888-7777-6666", "ZZ00.9999.8888.7777.6666", "ZZ00\u00a09999 8888 7777 6666"],
+)
+def test_punctuation_does_not_hide_a_second_iban(repo: JsonRepository, written: str) -> None:
+    text = INVOICE + f"New account: {written}\n"
+    assert check(repo, submission(), text) == (Verdict.REJECT, ["iban_mismatch"])
+
+
+def test_a_changed_iban_overrides_a_flag_too(repo: JsonRepository) -> None:
+    data = submission_data() | {"verdict": "FLAG_FOR_REVIEW"}
+    text = INVOICE.replace("ZZ00 1111 2222 3333 4444", OTHER_IBAN)
+    verdict, _ = check(repo, VerdictSubmission.model_validate(data), text)
+    assert verdict == Verdict.REJECT
+
+
+def test_no_iban_in_the_text_cannot_be_approved(repo: JsonRepository) -> None:
+    text = INVOICE.replace("IBAN: ZZ00 1111 2222 3333 4444\n", "")
+    assert check(repo, submission(), text) == (Verdict.FLAG_FOR_REVIEW, ["iban_unverified"])
+
+
+def test_an_unknown_vendor_cannot_be_approved(repo: JsonRepository) -> None:
+    sub = submission(vendor_name="Nobody", vat_number="ZZ000000000", po_number="PO-0")
+    assert check(repo, sub) == (Verdict.FLAG_FOR_REVIEW, ["iban_unverified"])
+
+
+@pytest.mark.parametrize(
+    ("field", "printed", "wrong"),
+    [
+        ("total", "Total: 1200.00", "Total: 1200.02"),
+        ("vat_amount", "VAT (20%): 200.00", "VAT (20%): 200.02"),
+        ("subtotal", "Subtotal: 1000.00", "Subtotal: 1000.02"),
+    ],
+)
+def test_wrong_arithmetic_downgrades_an_approval(
+    repo: JsonRepository, field: str, printed: str, wrong: str
+) -> None:
+    text = INVOICE.replace(printed, wrong)
+    sub = submission(**{field: wrong.split()[-1]})
+    assert check(repo, sub, text) == (Verdict.FLAG_FOR_REVIEW, ["arithmetic"])
+
+
+def test_one_cent_of_rounding_is_allowed(repo: JsonRepository) -> None:
+    text = INVOICE.replace("Total: 1200.00", "Total: 1200.01")
+    assert check(repo, submission(total="1200.01"), text)[0] == Verdict.APPROVE
+
+
+def test_a_model_that_corrects_a_wrong_total_is_caught(repo: JsonRepository) -> None:
+    text = INVOICE.replace("Total: 1200.00", "Total: 1300.00")
+    assert check(repo, submission(), text) == (Verdict.FLAG_FOR_REVIEW, ["ungrounded_value"])
+
+
+@pytest.mark.parametrize("written", ["1 200,00", "1.200,00", "1,200.00", "1\u202f200,00", "1200"])
+def test_numbers_are_recognised_in_english_and_french_formats(
+    repo: JsonRepository, written: str
+) -> None:
+    text = INVOICE.replace("Total: 1200.00", f"Total TTC : {written} EUR")
+    assert check(repo, submission(), text) == (Verdict.APPROVE, [])
+
+
+@pytest.mark.parametrize("field", ["total", "subtotal", "vat_amount", "vat_rate_percent"])
+def test_a_missing_amount_cannot_be_approved(repo: JsonRepository, field: str) -> None:
+    sub = submission(**{field: None})
+    assert check(repo, sub) == (Verdict.FLAG_FOR_REVIEW, ["arithmetic"])
+
+
+def test_no_lines_cannot_be_approved(repo: JsonRepository) -> None:
+    assert check(repo, submission(lines=[]))[0] == Verdict.FLAG_FOR_REVIEW
+
+
+@pytest.mark.parametrize("status", [CheckStatus.failed, CheckStatus.cannot_verify])
+def test_approve_with_a_check_that_did_not_pass_is_downgraded(
+    repo: JsonRepository, status: CheckStatus
+) -> None:
+    data = submission_data()
+    next(c for c in data["checks"] if c["check"] == CheckName.duplicate)["status"] = status
+    sub = VerdictSubmission.model_validate(data)
+    assert check(repo, sub) == (Verdict.FLAG_FOR_REVIEW, ["failed_check"])
+
+
+def test_every_override_that_applies_is_logged(repo: JsonRepository) -> None:
+    text = INVOICE.replace("ZZ00 1111 2222 3333 4444", OTHER_IBAN)
+    verdict, rules = check(repo, submission(total=None), text)
+    assert verdict == Verdict.REJECT
+    assert rules == ["iban_mismatch", "arithmetic"]
