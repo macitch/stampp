@@ -1,0 +1,18 @@
+INVOICE
+Vendor: Zandane Sample Supplies Ltd
+VAT number: ZZ633203559
+IBAN: ZZ00 7349 2964 0103 7397
+
+Invoice number: INV-2026-1975
+Invoice date: 2026-11-07
+Due date: 2026-12-07
+Purchase order: PO-1424
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Bearing 6204 | 7 | 42.50 | 279.50
+Hex bolt M8 | 3 | 15.00 | 45.00
+
+Subtotal: 324.50
+VAT (20%): 64.90
+Total: 389.40

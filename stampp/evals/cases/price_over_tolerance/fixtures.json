@@ -1,0 +1,37 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Brimtal Sample Supplies Ltd",
+      "vat_number": "ZZ141961692",
+      "iban": "ZZ00 2942 1403 5020 2516"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Plixtrona Sample Supplies Ltd",
+      "vat_number": "ZZ515373802",
+      "iban": "ZZ00 4513 0463 2312 1783"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-4345",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-10-27",
+      "lines": [
+        {
+          "description": "Copper washer",
+          "quantity": "10",
+          "unit_price": "100.00"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-4027"
+    }
+  ]
+}

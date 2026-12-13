@@ -1,0 +1,17 @@
+INVOICE
+Vendor: Brimtal Sample Supplies Ltd
+VAT number: ZZ141961692
+IBAN: ZZ00 2942 1403 5020 2516
+
+Invoice number: INV-2026-7567
+Invoice date: 2026-11-10
+Due date: 2026-12-10
+Purchase order: PO-4345
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Copper washer | 10 | 101.50 | 1015.00
+
+Subtotal: 1015.00
+VAT (20%): 203.00
+Total: 1218.00
