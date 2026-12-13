@@ -86,6 +86,14 @@ def _error(error: anthropic.APIError) -> ModelError:
     )
 
 
+def _no_credentials(detail: str) -> ModelError:
+    return ModelError(
+        f"API credentials: {detail}. Run `ant auth login` or set ANTHROPIC_API_KEY",
+        status=401,
+        should_retry=False,
+    )
+
+
 class AnthropicClient:
     def __init__(self, model: ModelSettings, sdk: anthropic.Anthropic | None = None) -> None:
         self._model = model
@@ -105,4 +113,11 @@ class AnthropicClient:
             )
         except anthropic.APIError as error:
             raise _error(error) from error
+        except anthropic.CredentialsError as error:  # a sign-in that no longer works
+            raise _no_credentials(str(error)) from error
+        except TypeError as error:
+            # How the SDK reports that it found no key and no sign-in.
+            if "authentication method" not in str(error):
+                raise
+            raise _no_credentials("none found") from error
         return _from_api(response)

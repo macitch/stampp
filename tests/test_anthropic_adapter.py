@@ -3,6 +3,7 @@
 import json
 from collections.abc import Callable
 from decimal import Decimal
+from pathlib import Path
 from typing import Any
 
 import anthropic
@@ -171,3 +172,18 @@ def test_a_network_failure_has_no_status(failure: type[httpx2.TransportError]) -
     with pytest.raises(ModelError) as caught:
         client(handler).complete(request(), 5)
     assert caught.value.status is None
+
+
+def test_missing_credentials_are_an_error_the_loop_understands(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    for name in ("API_KEY", "AUTH_TOKEN", "PROFILE", "CONFIG_DIR"):
+        monkeypatch.delenv(f"ANTHROPIC_{name}", raising=False)
+    monkeypatch.setenv("HOME", str(tmp_path))  # no sign-in profile to find
+    http = anthropic.DefaultHttpxClient(
+        transport=httpx2.MockTransport(lambda _: httpx2.Response(500))
+    )
+    adapter = AnthropicClient(MODEL, anthropic.Anthropic(http_client=http))
+    with pytest.raises(ModelError, match="ant auth login") as caught:
+        adapter.complete(request(), 5)
+    assert caught.value.status == 401 and caught.value.should_retry is False
