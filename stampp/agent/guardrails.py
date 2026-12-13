@@ -8,22 +8,12 @@ from pydantic import BaseModel, JsonValue, ValidationError
 from stampp.agent.tools import get_vendor
 from stampp.agent.tools.calculate import round_money
 from stampp.config import Tolerances
+from stampp.iban import SPACE, compact, find_ibans
 from stampp.repository import Repository
 from stampp.schemas import CheckStatus, ExtractedInvoice, Override, Verdict, VerdictSubmission
 
 _MAX_ERROR_LENGTH = 1000
-_SPACE = " \t\u00a0\u202f"
-# Country code, check digits, then groups that may be split by spaces, dots or dashes.
-# Every group after the first needs a digit, so that following words are not swallowed.
-_SEPARATOR = rf"[{_SPACE}.-]?"
-_IBAN = re.compile(
-    rf"\b[A-Z]{{2}}\d{{2}}{_SEPARATOR}[A-Z0-9]{{4}}"
-    rf"(?:{_SEPARATOR}(?=[A-Z]{{0,3}}\d)[A-Z0-9]{{4}}){{1,6}}"
-    rf"(?:{_SEPARATOR}(?=[A-Z]{{0,2}}\d)[A-Z0-9]{{1,3}})?\b",
-    re.IGNORECASE,
-)
-_SHORTEST_IBAN = 15
-_GROUPED_NUMBER = re.compile(rf"\d{{1,3}}(?:[{_SPACE}.,]\d{{3}})+(?:[.,]\d{{1,6}})?")
+_GROUPED_NUMBER = re.compile(rf"\d{{1,3}}(?:[{SPACE}.,]\d{{3}})+(?:[.,]\d{{1,6}})?")
 _PLAIN_NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
 _STRICTNESS = [Verdict.APPROVE, Verdict.FLAG_FOR_REVIEW, Verdict.REJECT]
 
@@ -38,14 +28,6 @@ def validate_arguments(model: type[BaseModel], arguments: dict[str, JsonValue]) 
             for e in error.errors(include_input=False, include_url=False)
         )
         return f"invalid arguments: {problems}"[:_MAX_ERROR_LENGTH]
-
-
-def _compact(iban: str) -> str:
-    return "".join(char for char in iban if char.isalnum()).upper()
-
-
-def _ibans_in(text: str) -> set[str]:
-    return {c for c in map(_compact, _IBAN.findall(text)) if len(c) >= _SHORTEST_IBAN}
 
 
 def _numbers_in(text: str) -> set[Decimal]:
@@ -76,8 +58,8 @@ def _iban_problem(
     if order:
         vendors += [v for v in repo.vendors() if v.vendor_id == order.vendor_id]
 
-    registered = {_compact(v.iban) for v in vendors}
-    printed = _ibans_in(text)
+    registered = {compact(v.iban) for v in vendors}
+    printed = find_ibans(text)
     if not registered or not printed:
         missing = "vendor could not be identified" if not registered else "no IBAN found in text"
         return "iban_unverified", Verdict.FLAG_FOR_REVIEW, missing

@@ -5,6 +5,7 @@ can turn a missing answer into an approval.
 """
 
 import datetime as dt
+import json
 import random
 from collections.abc import Callable
 from decimal import Decimal
@@ -15,7 +16,7 @@ from stampp.agent.guardrails import post_check, validate_arguments
 from stampp.agent.prompts import REMINDER, invoice_tag, system_prompt, wrap_invoice
 from stampp.agent.retry import Clock, SystemClock, call_with_retry
 from stampp.agent.tools.registry import TOOLS
-from stampp.agent.tracing import EventKind, TraceRecord, TraceSink
+from stampp.agent.tracing import TraceRecord, TraceSink
 from stampp.config import ModelSettings, Settings
 from stampp.llm.base import (
     Message,
@@ -29,7 +30,7 @@ from stampp.llm.base import (
     Usage,
 )
 from stampp.repository import Repository
-from stampp.schemas import EndReason, RunResult, Verdict, VerdictSubmission
+from stampp.schemas import EndReason, EventKind, RunResult, Verdict, VerdictSubmission
 
 SUBMIT = "submit_verdict"
 
@@ -121,10 +122,13 @@ class _Run:
         self.steps += 1
         # A copy of the history, so that a recorded request never changes afterwards.
         request = ModelRequest(system=self.system, messages=list(self.messages), tools=self.tools)
-        self.emit(
-            "model_request",
-            {"message_count": len(request.messages), "last": request.messages[-1].model_dump()},
-        )
+        payload: dict[str, JsonValue] = {
+            "message_count": len(request.messages),
+            "last": request.messages[-1].model_dump(mode="json", exclude={"raw"}),
+        }
+        if self.steps == 1:
+            payload["system"] = request.system
+        self.emit("model_request", payload)
 
         def on_retry(attempt: int, delay: float, error: ModelError) -> None:
             self.emit(
@@ -166,7 +170,10 @@ class _Run:
         self.cost += cost
         self.emit(
             "model_response",
-            {"stop_reason": response.stop_reason, "message": response.message.model_dump()},
+            {
+                "stop_reason": response.stop_reason,
+                "message": response.message.model_dump(mode="json", exclude={"raw"}),
+            },
             duration_ms=duration_ms,
             usage=usage,
             cost=cost,
@@ -213,7 +220,7 @@ class _Run:
         content = spec.run(args, self.repo).model_dump_json()
         self.emit(
             "tool_result",
-            {"tool": call.name, "is_error": False, "content": content},
+            {"tool": call.name, "is_error": False, "content": json.loads(content)},
             duration_ms=self.since(started),
         )
         if isinstance(args, VerdictSubmission):
@@ -281,6 +288,7 @@ class _Run:
                 "reason": reason,
                 "confidence": submission.confidence if submission else None,
             },
+            duration_ms=self.since(self.started),
         )
         return RunResult(
             run_id=self.run_id,
