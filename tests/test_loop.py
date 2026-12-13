@@ -20,6 +20,7 @@ SETTINGS = load_settings(Path(__file__).parent.parent / "stampp.toml")
 MODEL = ModelSettings(
     id="fake-model",
     max_output_tokens=4000,
+    effort="medium",
     input_usd_per_mtok=Decimal(1),
     output_usd_per_mtok=Decimal(5),
     cache_read_usd_per_mtok=Decimal("0.1"),

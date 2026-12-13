@@ -3,6 +3,7 @@
 import tomllib
 from decimal import Decimal
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field
 
@@ -13,6 +14,7 @@ from stampp.schemas import Model
 class ModelSettings(Model):
     id: str
     max_output_tokens: int
+    effort: Literal["low", "medium", "high", "xhigh", "max"]
     input_usd_per_mtok: Decimal
     output_usd_per_mtok: Decimal
     cache_read_usd_per_mtok: Decimal
@@ -39,11 +41,18 @@ class DateRules(Model):
     max_age_days: int = Field(gt=0)
 
 
+class EvalSettings(Model):
+    min_verdict_accuracy: Decimal = Field(ge=0, le=1)
+    budget_usd: Decimal = Field(gt=0)
+    concurrency: int = Field(gt=0)
+
+
 class Settings(Model):
     limits: Limits
     retry: RetryPolicy
     tolerances: Tolerances
     dates: DateRules
+    evals: EvalSettings
     model: ModelSettings | None = None
 
 

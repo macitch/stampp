@@ -23,4 +23,18 @@ arithmetic_amount = "0.01"
 [dates]
 max_age_days = 365
 
-# [model] is added once a provider is chosen: id, max_output_tokens and prices.
+# Prices are US dollars per million tokens, from platform.claude.com/docs/en/about-claude/pricing
+# as read on 2026-12-13, for prompts of up to 100,000 tokens. The token limit keeps runs below that.
+[model]
+id = "claude-haiku-5-5"
+max_output_tokens = 8000
+effort = "medium"
+input_usd_per_mtok = "0.10"
+output_usd_per_mtok = "0.50"
+cache_read_usd_per_mtok = "0.01"
+cache_write_usd_per_mtok = "0.125"
+
+[evals]
+min_verdict_accuracy = "0.90"
+budget_usd = "1.00"             # cap on one eval command that calls the API
+concurrency = 4
