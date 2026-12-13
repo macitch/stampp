@@ -10,7 +10,7 @@ from stampp.evals.cases import EVALS_DIR, load_cases
 from stampp.schemas import CheckName, EndReason
 
 ROOT = Path(__file__).parent.parent
-PAGES = [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]
+PAGES = [*sorted(ROOT.glob("*.md")), *sorted((ROOT / "docs").glob("*.md"))]
 
 
 def read(name: str) -> str:

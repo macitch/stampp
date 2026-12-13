@@ -10,6 +10,7 @@ stampp/
   llm/          the model interface, the Claude adapter and a fake
   evals/        cases, recording, runner, scorers, history and reports
   cli.py        the stampp command
+  terminal.py   makes outside text safe to print
   config.py     typed settings
   schemas.py    the data models shared between modules
 scripts/        generates the synthetic cases
