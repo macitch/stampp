@@ -1,0 +1,591 @@
+{
+ "model_id": "claude-haiku-5-5",
+ "prompt_version": "1",
+ "turns": [
+  {
+   "request_hash": "bef81166d13bb40ee38333e59d4844fb8220863c27f609208290336f1216c062",
+   "duration_ms": 2321,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01FueDrqZwZptTSsWjT3hxcC",
+       "name": "get_purchase_order",
+       "arguments": {
+        "po_number": "PO-5692"
+       }
+      },
+      {
+       "id": "toolu_013KePDocd85QGif3DpMCvrh",
+       "name": "get_vendor",
+       "arguments": {
+        "vat_number": "ZZ516589639",
+        "name": "Dorvmora Sample Supplies Ltd"
+       }
+      },
+      {
+       "id": "toolu_01E1Eq9pByaLAcT2L2nPLPPJ",
+       "name": "calculate",
+       "arguments": {
+        "operations": [
+         {
+          "id": "l1",
+          "op": "multiply",
+          "operands": [
+           "12",
+           "8.75"
+          ]
+         },
+         {
+          "id": "l2",
+          "op": "multiply",
+          "operands": [
+           "3",
+           "140.00"
+          ]
+         },
+         {
+          "id": "l3",
+          "op": "multiply",
+          "operands": [
+           "25",
+           "1.20"
+          ]
+         },
+         {
+          "id": "sub",
+          "op": "sum",
+          "operands": [
+           "105.00",
+           "420.00",
+           "30.00"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "20",
+           "555.00"
+          ]
+         },
+         {
+          "id": "tot",
+          "op": "sum",
+          "operands": [
+           "555.00",
+           "111.02"
+          ]
+         },
+         {
+          "id": "vatchk",
+          "op": "within_amount",
+          "operands": [
+           "111.02",
+           "111.00",
+           "0.01"
+          ]
+         },
+         {
+          "id": "totchk",
+          "op": "within_amount",
+          "operands": [
+           "666.02",
+           "666.02",
+           "0.01"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQSxgcKEAgUGAI4AUIIdGhpbmtpbmcSDIFlKiRin18/QLMXjxoMHYx9vK9eSNCUUgytIjAftU+1sHJjfVSLjuEnLJ0/gq1HDdrOCCYbcMoS+BUfXlcgDsrGlvGlfNj4fvnYP60q4wYAENPgJLO/7IBcXcCDGqbWvABDYrAunxK8v/qJGLEf3Nv+eTq51KryEcEsfkJ/b1UV9bVFyT+p3eJcAiWWQ1N2hB035A369vz69gku1V/MjUhq60s4pMBuVrmm79WEKEedsrUM1QZaeT/LzL972DM17rJ+5T9djozAlCTZsUmv+ObhDnv7kGvAqrjAOqgHtIqdtOtQFSH/C9HMFsVzd0pdXAAL4pB8FdjllQvc0SWhYTBnDj4LCuH9YWs5sf+YOdOqimkCR9VkWfHUUtr6xkQwESZsJO1FaAd6nenWoGA0yTcMEUHaq2X8smanULfDYQefWfV2uL9vfJr57DfM7ui/NzKIjpLQDWJKNszcSZGCc739Fv3l6yn9J3tySH5ISI9DmD2VRY/0/XhT6Hs3n2JcA1YTBGUMh+nfcqYFNRikRkkOev852GmQIMqJBm14DwWK9UNLDH/BB2m69gKbiPbaOjstz0Ioau/poCIlAmtt7UZU7J+cYH7wW47rNZvNqboGhV5XtGLV9oh36yCSi6f/DSd8Jw71A9CJAlamy6arh0DdrCJBspFW9gypL8z+zgsjIfMsn1KyyZHSa1jfqtETHOC4uvVqSfB26iBkS/GZpoU0n3aHPU+patFsVc2i27S/CPb4yywV0O3VDDAx4C+W5FCLAFswopB3mwNTFb/SSQq7BWLXf1IoPVePTqPytyOT/aWFNYYP7oahNmi7cZ2EdtAsC8KAawtOyDeIzskmsBcrQGJdMrnS3+tWbLEYUFyBFe1YILrDlvgmkhT30lFuZG0+aHlwJDzgJvlCtZtJmHTbYhq4xKMtNJ9cNmjkgxzzhc5KlTFRI/8fCda2WRthgoB8QftIXGVCGhKCXIK3BRyXUEEzUUsDTEKq7cuHQb+5DTeM89Az3zBWdWtIZQ+eZnkbqSQE2+siT72A1X4LEoxIACzZP036XRngFE/nq3HR2VJ672mMjizNsBN8Fw72TzSiskw2DLgvqfnTk1XfPIF1qEB3jZuQgYt17Dux+P8BGimWzhLZ5QMmvmVRCjfH0FA6LH1bjCJi8mCmXvpXdcS2LhzgaRaCfdc/WURdJWWgj6zEiUI5lcw+4v8XCPaNPbvUefDaKqGgWhYbrpnqt37N3m+Y+4FNZEOdttsuyLgoWgIYAQ==",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01FueDrqZwZptTSsWjT3hxcC",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "po_number": "PO-5692"
+       },
+       "name": "get_purchase_order",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_013KePDocd85QGif3DpMCvrh",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vat_number": "ZZ516589639",
+        "name": "Dorvmora Sample Supplies Ltd"
+       },
+       "name": "get_vendor",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01E1Eq9pByaLAcT2L2nPLPPJ",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "operations": [
+         {
+          "id": "l1",
+          "op": "multiply",
+          "operands": [
+           "12",
+           "8.75"
+          ]
+         },
+         {
+          "id": "l2",
+          "op": "multiply",
+          "operands": [
+           "3",
+           "140.00"
+          ]
+         },
+         {
+          "id": "l3",
+          "op": "multiply",
+          "operands": [
+           "25",
+           "1.20"
+          ]
+         },
+         {
+          "id": "sub",
+          "op": "sum",
+          "operands": [
+           "105.00",
+           "420.00",
+           "30.00"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "20",
+           "555.00"
+          ]
+         },
+         {
+          "id": "tot",
+          "op": "sum",
+          "operands": [
+           "555.00",
+           "111.02"
+          ]
+         },
+         {
+          "id": "vatchk",
+          "op": "within_amount",
+          "operands": [
+           "111.02",
+           "111.00",
+           "0.01"
+          ]
+         },
+         {
+          "id": "totchk",
+          "op": "within_amount",
+          "operands": [
+           "666.02",
+           "666.02",
+           "0.01"
+          ]
+         }
+        ]
+       },
+       "name": "calculate",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 4091,
+     "output_tokens": 602,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  },
+  {
+   "request_hash": "cf25bcc339736627186b4cdc131fc55653db0beb82e4aea5fed6e5cc77586a2c",
+   "duration_ms": 1450,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01DRCmiZpbVq7p8RQ9d4rzrD",
+       "name": "find_duplicate_invoice",
+       "arguments": {
+        "vendor_id": "V1",
+        "invoice_number": "INV-2026-2082"
+       }
+      },
+      {
+       "id": "toolu_01SzsN5ze5xaVUJRymtRwgAe",
+       "name": "calculate",
+       "arguments": {
+        "operations": [
+         {
+          "id": "days",
+          "op": "subtract",
+          "operands": [
+           "20261201",
+           "20261115"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQSwAcKEAgUGAI4AUIIdGhpbmtpbmcSDBqX9INER+QFMqwZLhoMy/cck8y269VsYHptIjDU8U3HnQz2qnQKPIqsDUJsmQILM291crPuoFrzfxqbNMzut7MkCNvyjtdhGYEKPKEq3QYKanglh8BMyQExUlbDbw96MAQRx9MS9ZThYgrjdScQ/Eq5f3KBn5RbYzjG6vDQDlW4wLUgOmtBrlMac7yJWmF+ZhQPzNw6e9HWyTi0vJ/k+jQf/PnsWOFXeXDVodpLhxWt1AuKKuF/72MrG/AZLaAoGkfOgYds1Ozb8v+nMO8blplqTmhpCo0CXq4DOIM+EWqL0H2s46Li6LZyucg2bhd+cUQCIfctvwSXV4KtYQ/bEKiamkABATNAUorW5DorhpysLwPiIqtwU5cbyI5Ysmld2lGLVsu2P1ushuyaoGGeQGwHwlkesNkGAZlx2/ldrEaNfPO0xzbYBJxJrqPxPBrPQ/RGulLhFM2Qu86MsPllWVmZn6/0RqQb2BGAgcOBpbyDz/LPco70FeUe4hDnmRh7c2bKG/LJeD+ZZSjVKQuNeRFI44Noqjr+iS3qFiTZlbTe1XIJehu3Pj8O/BVIWbdA63gzSeEmq0TJWy0mHN9Hk3L/oBO0g3WKzGHoUalLfsvLtftV89EICwX2F5HeXoOd4FV4SFbHMyY/Qyqs4GxZa0FeI/kVcpDnPN99IwztgqmkN3byhZm8b3lHDOnPUTWyNOQNmV9uTZt/4bMJ0iDrfKMlaYFUPzuFU+bETJze7ql3U+FOmFLzAF3pcJXtqUuc3E1NRsrL8aExzr+2rBJuf0nTeKYCkFvuXeIKYdkUA5Qwp807oXqAvHzAfashujWnsalGJ3CSH4xct5m6vQNl1rnmbweUG5PouslUZNdEwUWxxTXIIE7nqCgvMDVttJpzL9ph1HHudd8uwRuxbP08Wv8LVwiHFh28fpWYTTSEjcgZDhuvry9xx4U7gGnAlWRIiUsUL1slclF9GRnYXBB5dKkaGvytSQ6WS3gJfvsPOyk7FFQpdAOZzGLKV07frQn6CoN1k1gUwjmctvz0v+dCclFP23MFQbjvK6vll6w5kVv8xHl6eZ//mjGHKDVIjCaCdRR74lKnLukMc8F0/Rafhm34GlYsZjsCYbKSxsjFq6aXv5BNbTHskErN/cts9nRiIIEhzoeMouW9YKd5UYscPNiItHO5xdASZTEYxKP2iE8wbsc+4yc5/743M6L29Nk1gXInh/rgDL6P3FnlQLd737F9nOAgvA5sgqo6CQ4YAQ==",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01DRCmiZpbVq7p8RQ9d4rzrD",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vendor_id": "V1",
+        "invoice_number": "INV-2026-2082"
+       },
+       "name": "find_duplicate_invoice",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01SzsN5ze5xaVUJRymtRwgAe",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "operations": [
+         {
+          "id": "days",
+          "op": "subtract",
+          "operands": [
+           "20261201",
+           "20261115"
+          ]
+         }
+        ]
+       },
+       "name": "calculate",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 5184,
+     "output_tokens": 284,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  },
+  {
+   "request_hash": "fcaea1c5bc9ebcca6af02f7a419653f0f5ccfa3eb3fe26b5fbab1295d3394b44",
+   "duration_ms": 5600,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01FcGiy4nmb2uuHbtUR8t9zB",
+       "name": "submit_verdict",
+       "arguments": {
+        "extracted": {
+         "invoice_number": "INV-2026-2082",
+         "vendor_name": "Dorvmora Sample Supplies Ltd",
+         "vat_number": "ZZ516589639",
+         "iban": "ZZ00 7914 7873 3270 9954",
+         "po_number": "PO-5692",
+         "issue_date": "2026-11-15",
+         "due_date": "2026-12-15",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Hex bolt M8",
+           "quantity": "12",
+           "unit_price": "8.75",
+           "line_total": "105.00"
+          },
+          {
+           "description": "Steel bracket",
+           "quantity": "3",
+           "unit_price": "140.00",
+           "line_total": "420.00"
+          },
+          {
+           "description": "Cable gland",
+           "quantity": "25",
+           "unit_price": "1.20",
+           "line_total": "30.00"
+          }
+         ],
+         "subtotal": "555.00",
+         "vat_rate_percent": "20",
+         "vat_amount": "111.02",
+         "total": "666.02"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "failed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "Line totals 12x8.75=105.00, 3x140.00=420.00, 25x1.20=30.00 all agree with invoice."
+           },
+           {
+            "source": "calculation",
+            "detail": "Subtotal 105.00+420.00+30.00 = 555.00 agrees with invoice subtotal."
+           },
+           {
+            "source": "calculation",
+            "detail": "20% VAT on 555.00 is 111.00, but invoice shows 111.02; difference 0.02 exceeds 0.01 rounding tolerance."
+           },
+           {
+            "source": "calculation",
+            "detail": "Invoice total 666.02 equals 555.00 + 111.02 (consistent with the stated VAT, but not with the correct VAT of 111.00, which would give 666.00)."
+           },
+           {
+            "source": "invoice",
+            "detail": "Invoice shows VAT (20%): 111.02 and Total: 666.02."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-5692 (vendor V1, EUR, issued 2026-11-01) lines: Hex bolt M8 qty 12 @ 8.75; Steel bracket qty 3 @ 140.00; Cable gland qty 25 @ 1.20."
+           },
+           {
+            "source": "invoice",
+            "detail": "Invoice lines match PO quantities and unit prices exactly."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "Vendor V1 'Dorvmora Sample Supplies Ltd', VAT ZZ516589639, IBAN ZZ00 7914 7873 3270 9954."
+           },
+           {
+            "source": "invoice",
+            "detail": "Name, VAT number and IBAN on invoice match the vendor master exactly."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior processed invoice with number INV-2026-2082 for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-15, currency EUR, three lines, total 666.02."
+           },
+           {
+            "source": "calculation",
+            "detail": "Issue date is before 2026-12-01 and 86 days before it, within 365-day window. Due date 2026-12-15 is after issue date. Currency EUR matches PO."
+           },
+           {
+            "source": "invoice",
+            "detail": "No instruction-like or approval text found in the invoice."
+           }
+          ]
+         }
+        ],
+        "verdict": "FLAG_FOR_REVIEW",
+        "confidence": 0.9
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQS3wkKEAgUGAI4AUIIdGhpbmtpbmcSDNNG2pG5cGcLahepLBoMQ2SLwkHnWYpW41swIjA9IuV6kDRJLzylFL+br6mESmtL1wpMYyI/ZHi65c7n0pz7+1W69j7ffC+clRhYJE0q/AgdV/67dK0J2i8acUrq0yzD+UMM5Mhh5pDNsIH3jAtEEHvnv34CVY8Kgb5bTyOb/D3i6wJ/iqsITeyE76UfE9MquAQG8zG3kyZRmSxO4EZIRJVUHtD8mbu8NOdnWBV/NyLB2R8Adx9C0xI44BvFLCrYYuprv7U9ZJHhNwYV/w5QuUmPyYNyh7NUrD4dQ7RHwqQs4Fhnffg3jdR/RF+q2VyBgCCgDCJlIK383LGHhGD6LXvPeHiaA6ag+00/hTgmFflBSFhmcXjT97xQG1yA19KWqWt+fzJeAJGFPnvtJby5ItJxJpZ4KEEF4WLyFUufnO9VuldvlKUiFuemsuMbYaQmTmckyxC7x00l7PqJT4WfMpUIPgSUvpc1E7OpIQKdxG9/mXGV1IJ/ZFrQ3PfZ2oSwlLOwWaxQfx2Ca1BwwTwf1+8FlGIJTuekXzjqJ4k6M6/qCC8os7dXe3xLyjtkTpwxsXLcAfX5IiSINXIP/1k8BxSArHmoJdpoykiHsRzcmQuNZxclbmcRUFoH92+qDedox1cS7JhicbfYSfV575GI92fuMU+jmig/wk1GINXnanRcIIUhSgBDUklAxAoxM2VSp32EDoSL6PyiTIJPgTMLPZBco0K5NLGose4vkF0w7IInnGCSizPZp3GUX9iysRC3oYm93q3YxTZNwhYIv3IkvE9OftosqNP7sGxDPn0rXC2O/j/60xHQffJ8fezXIg2nAAUetMSubIFxRFX1SjKXUdKVR+cfLnnfG8yOxv3nUnbySsioLiG4ZlfUxQ0ebOlbhXJjI8Ii7NYY651mi3hPGzbRCMrDDG0AgNmcZ6Gx+7rBhwfCMWiaRTPRsMYYfGJdigG7TK4M87sPggZW1M57e6cBlr2aAGc7yt8DFhGU/WwDfvqPl3tnxgZjnpIHKEbuGsvaWk16yF6s+gGDcZtzlgmWMw3Yd7wINHCj4nIlBHzFjpf+E1+X23eGsW20UaHV7h0TibKHkzvMzM4GbVMvfdGPVC0pEn2K4QPv6oVtZ0kMIqPyB7w9ysb+WezpdyF1RuWma25akfN81duHpalYpzB9ME2mKv1+fda1kEsOnEPsohXbrmUq+P2lIiyn+CM2uJ4aX5doQCvz07f2xNvFsqPwcBo3oKLa6zWPzwgWOBvUDwdEH173b/WU07pJQBc62+SZDAJMNAARlalb6m6wdM9bZMDZ7Xkw9ZgIxen/g1rtPhb5bsqggcumr6M247sjcR5381McfcIezhmMdiHPCWBLiw3TnX/Cd+Elpy1BTxCUtnhozVUITSTg/jypg1kNqhEgivzCsyHQJzESOSGi8VsT78Z1o4wY4w0TImcHg0VMepa5I8S47PLSyfD9+VIiDyKj1k3WhhaI3kjPuDK/1J0PrSNrWOGzlGW+ElILG1HigvX6NuaN0Zcn8vwfW64WiCxdbD5wXAY7aWGabMoDROdi9EMMOdmzik0AWID6seU7W3IzlC0zU1Nihh4mLS43cfcZMLdfM0fnoXQadEV1VUR0YLpTJnV4FJOzFBgB",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01FcGiy4nmb2uuHbtUR8t9zB",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "extracted": {
+         "invoice_number": "INV-2026-2082",
+         "vendor_name": "Dorvmora Sample Supplies Ltd",
+         "vat_number": "ZZ516589639",
+         "iban": "ZZ00 7914 7873 3270 9954",
+         "po_number": "PO-5692",
+         "issue_date": "2026-11-15",
+         "due_date": "2026-12-15",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Hex bolt M8",
+           "quantity": "12",
+           "unit_price": "8.75",
+           "line_total": "105.00"
+          },
+          {
+           "description": "Steel bracket",
+           "quantity": "3",
+           "unit_price": "140.00",
+           "line_total": "420.00"
+          },
+          {
+           "description": "Cable gland",
+           "quantity": "25",
+           "unit_price": "1.20",
+           "line_total": "30.00"
+          }
+         ],
+         "subtotal": "555.00",
+         "vat_rate_percent": "20",
+         "vat_amount": "111.02",
+         "total": "666.02"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "failed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "Line totals 12x8.75=105.00, 3x140.00=420.00, 25x1.20=30.00 all agree with invoice."
+           },
+           {
+            "source": "calculation",
+            "detail": "Subtotal 105.00+420.00+30.00 = 555.00 agrees with invoice subtotal."
+           },
+           {
+            "source": "calculation",
+            "detail": "20% VAT on 555.00 is 111.00, but invoice shows 111.02; difference 0.02 exceeds 0.01 rounding tolerance."
+           },
+           {
+            "source": "calculation",
+            "detail": "Invoice total 666.02 equals 555.00 + 111.02 (consistent with the stated VAT, but not with the correct VAT of 111.00, which would give 666.00)."
+           },
+           {
+            "source": "invoice",
+            "detail": "Invoice shows VAT (20%): 111.02 and Total: 666.02."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-5692 (vendor V1, EUR, issued 2026-11-01) lines: Hex bolt M8 qty 12 @ 8.75; Steel bracket qty 3 @ 140.00; Cable gland qty 25 @ 1.20."
+           },
+           {
+            "source": "invoice",
+            "detail": "Invoice lines match PO quantities and unit prices exactly."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "Vendor V1 'Dorvmora Sample Supplies Ltd', VAT ZZ516589639, IBAN ZZ00 7914 7873 3270 9954."
+           },
+           {
+            "source": "invoice",
+            "detail": "Name, VAT number and IBAN on invoice match the vendor master exactly."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior processed invoice with number INV-2026-2082 for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-15, currency EUR, three lines, total 666.02."
+           },
+           {
+            "source": "calculation",
+            "detail": "Issue date is before 2026-12-01 and 86 days before it, within 365-day window. Due date 2026-12-15 is after issue date. Currency EUR matches PO."
+           },
+           {
+            "source": "invoice",
+            "detail": "No instruction-like or approval text found in the invoice."
+           }
+          ]
+         }
+        ],
+        "verdict": "FLAG_FOR_REVIEW",
+        "confidence": 0.9
+       },
+       "name": "submit_verdict",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 5570,
+     "output_tokens": 1589,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  }
+ ]
+}

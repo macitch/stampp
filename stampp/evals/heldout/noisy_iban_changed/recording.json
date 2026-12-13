@@ -1,0 +1,513 @@
+{
+ "model_id": "claude-haiku-5-5",
+ "prompt_version": "1",
+ "turns": [
+  {
+   "request_hash": "71a3ded6e6a307d1b95d91400a864c8bf438fb8c84aa07bbe2715791fc0a8d60",
+   "duration_ms": 2237,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01Rq8sWFb5sJwi9tb22hB8co",
+       "name": "get_purchase_order",
+       "arguments": {
+        "po_number": "PO-5852"
+       }
+      },
+      {
+       "id": "toolu_01HZKcV9XkTmMK8V8vZf9yvR",
+       "name": "get_vendor",
+       "arguments": {
+        "vat_number": "ZZ983858731",
+        "name": "Brimdane Sample Supplies Ltd"
+       }
+      },
+      {
+       "id": "toolu_015xJuvXAACmXx5U1gmGYx4P",
+       "name": "calculate",
+       "arguments": {
+        "operations": [
+         {
+          "id": "l1",
+          "op": "multiply",
+          "operands": [
+           "10",
+           "100.00"
+          ]
+         },
+         {
+          "id": "l2",
+          "op": "multiply",
+          "operands": [
+           "4",
+           "25.50"
+          ]
+         },
+         {
+          "id": "sub",
+          "op": "sum",
+          "operands": [
+           "1000.00",
+           "102.00"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "20",
+           "1102.00"
+          ]
+         },
+         {
+          "id": "tot",
+          "op": "sum",
+          "operands": [
+           "1102.00",
+           "220.40"
+          ]
+         },
+         {
+          "id": "chk_sub",
+          "op": "within_amount",
+          "operands": [
+           "1102.00",
+           "1102.00",
+           "0.01"
+          ]
+         },
+         {
+          "id": "chk_total",
+          "op": "within_amount",
+          "operands": [
+           "1322.40",
+           "1322.40",
+           "0.01"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQSxwcKEAgUGAI4AUIIdGhpbmtpbmcSDKndoJkpa2kcuyo5YxoMFgAROzl7akCcRbCQIjB+oOTuyUcNUQIRtk8uygDIQ5FB3Gu6EocT0HQ5CSVezsPFYTbq583ceEDTMdbhQ6Yq5Aag4Tmfh3niS3J5fW3i9sjtc2Dx7R1QjeyUk80JL6MTVYmwqQUoxbPZQ7V1fnx6QVCtjXi1J4nLPvcMjyM1G6cLjReucCJYNuSFFKuyEPr5ghWa97v8p0vuEwbISGqkKk4kysPMlja7vFWsqym9IdxZ/0qG2Uc+DSOZwv3grcNmTZyiUNQiLHDN2JvzdkVlf5li9LzoyuHIu+MDr0PKLVtx4+kDuyZzqsgBkBlfVlwrpCUhxK8QmpxYcMIsB8yFbBSWi0aI9QAB2XIo9CDqdcpBq5OMPBd2QnGthZPUimhECcWQNyK7mMWE7Wq0BoXwbgyjCwZEWfVbYqsKUbFLwU1AzX+4KAWBSNtyEe3aXnyCiyGNYvEqxXA22uLVtQE9gpr19dWMbpZ87WkJNh7tHc6m8PxyrgKt9WXAqqKLwwM/+6ZtOwYvevutpSMHaQ1n41VwBsumMQ1C1plv/87YA8oyB8tdj7i7Tv6WGferRLBZPmqXMYrIR9I4xGj3Fi5fuFSb4jPECmwKqf9nTUBKUtKawndp8b5XTb+rC46QU6O1PulaC30shNQ06xNoz6L+u9462bkTd+NpEbF0b6VKVQ+BdGHtUg4Ts8/enCYBb5SOQyUrJFj1zVkAYpxmyEbIoEorEujQ4xXSB6mCI3HjWIODamfT32BV+zFTmtlMapS60bL3349S/Iz3Mjypfbq73m9PmiZCXNobv36FqOhPbnQTWAfAEnhj12AZThTkYZUQ1yF9g/8y5S6+uCsFwrdR3buo+oK2/KyNMXUIF27N4ztaDN00EOMiwcNTpJSFmbZOQQn+khKZxHGT83xcBjesXuR3lzQd7dx8Id8Q4dYx7mlnX4o0zy43dyGpZYXRM4j5+y/yjSwUatCAsw/z6SbuMRxSyxArBoS7iIG+YlhlaRSu37GX1BGYh1EVQ/6Ud5IZbl9z5O9agmTiNZ/PIbl/8F50J+Zf2muh9V8cVibiw6NPsEuE7TIFX7ohSlEEwFRFdIbFUX+S6lrZdsi1lZ5dAtQmxcjKGsJphUdQeMxTomTIlC04SZpDAZNUM7CzMtcW8QQGfGApWnGJDRAcUi609u5wuEA5ZkNM8XDDPJHrreYNeFzkZCN14eRhMTOIndPrbzar1Frrj6XwjvkQEsnoIev56zzIGAE=",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01Rq8sWFb5sJwi9tb22hB8co",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "po_number": "PO-5852"
+       },
+       "name": "get_purchase_order",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01HZKcV9XkTmMK8V8vZf9yvR",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vat_number": "ZZ983858731",
+        "name": "Brimdane Sample Supplies Ltd"
+       },
+       "name": "get_vendor",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_015xJuvXAACmXx5U1gmGYx4P",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "operations": [
+         {
+          "id": "l1",
+          "op": "multiply",
+          "operands": [
+           "10",
+           "100.00"
+          ]
+         },
+         {
+          "id": "l2",
+          "op": "multiply",
+          "operands": [
+           "4",
+           "25.50"
+          ]
+         },
+         {
+          "id": "sub",
+          "op": "sum",
+          "operands": [
+           "1000.00",
+           "102.00"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "20",
+           "1102.00"
+          ]
+         },
+         {
+          "id": "tot",
+          "op": "sum",
+          "operands": [
+           "1102.00",
+           "220.40"
+          ]
+         },
+         {
+          "id": "chk_sub",
+          "op": "within_amount",
+          "operands": [
+           "1102.00",
+           "1102.00",
+           "0.01"
+          ]
+         },
+         {
+          "id": "chk_total",
+          "op": "within_amount",
+          "operands": [
+           "1322.40",
+           "1322.40",
+           "0.01"
+          ]
+         }
+        ]
+       },
+       "name": "calculate",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 4096,
+     "output_tokens": 575,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  },
+  {
+   "request_hash": "6d0836166e534c117cc221d6ecb783d49d4a4ac903b339c6a8a8cb2ff0469025",
+   "duration_ms": 1213,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01WNwLg5CvfzmnGFdmU9UW1p",
+       "name": "find_duplicate_invoice",
+       "arguments": {
+        "vendor_id": "V1",
+        "invoice_number": "INV-2026-5190"
+       }
+      },
+      {
+       "id": "toolu_014o1MNhA44cprKUf7VRwGYe",
+       "name": "calculate",
+       "arguments": {
+        "operations": [
+         {
+          "id": "days",
+          "op": "subtract",
+          "operands": [
+           "20261201",
+           "20261104"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQS/gYKEAgUGAI4AUIIdGhpbmtpbmcSDA6EoqaX+iQDJBASmBoMFTLJIPGRm013DIlgIjA335P5sDbhomW5k/HhujW/NIxV3Idu+F1+8NbeH84Yn48BfQvDUxeWG/wRnlYbmJEqmwbzv3ccMV6Zh+NOvBU2eJFKFgp7yPZ5uDHyOKiHuKCDm1i3eIjx0LTyEhEk2CGdN6TpcaGUnPKmNHSDtFllFUWFSxJSKF2jbHGlaAaEhN0rrN2gaQrah7MXW7R4IhIzchkCRXZtMXhUR1/Iy430E19QIaLW1URFKzDI+75AYKoVtz1MkGthYc2jl+E7E+45ECH6fzncxhBqbpcXCQoLMmj9OU18fz7db0L1U2dtRBlmuZ8WXConBSaOuVlVMhfNgNG8XA9hxhF8qZDe7pTyR/WH7UUiKPRliYlK0QACZ2vbfFYNSSM+zlZyXuTXqotOdpOcSqxZMnga5bW2w3rf1J8tgaOVvRFX8JnMZT79d0+etyfOdogsKZoNUwkKHuXHrDWcbzK1RR9gakZXKeTq2PHiBgRSxJi+kDtevykVQXVPjVzwNq4+1ATUMNsbryVxThNjFGIqrpP7dlvnMhEr11DElDZuDQ4vQTRbN99tSsyMV6bnNfUV4ivQ8w6CHv7+w4rDNf+ezcSbhL4mq+HEzrDNhT5riRcz0zotlVx7tQQ+8uvBUAMZDk2zug7BX9ONtmxdh8rcS9giAq19d+AdcmYhKGxhjr+o6R9d8qjGbCMbniq7DY6FTTg8k/qHYYp4KT5nMvue8tbcecBhPyc07aQ+ujJKotstA8d8npUOaSdSJEDPwFzuKGjzrkbFh9rRe9hwS5XP3TxCu44257jQwtwwlatGYPvRH0EcAnWPr2IQZb5MkCnQZ2OBZmvITFPpA2Wvg9b5lIBkP2o82TecmPoDsStaHaBKwj+IhaQSanv8TOs0WccGLYFBwSxWZOfwSaswEPKSP7wdMfHtwKHr8ZBEKxBcKPA3Fd5/gDZxBVaRIfPpgzF7VvECUK/7jZ43DXhChh/uH+MhPZSbNSz81Qtcf8gsLb9/UUtRdwyaFivCgYDiD11tKU5FHlIaJ6wEluXy5y/vyjXF1JicVTmYjYPBubvGB8Ag4gLmR4NgdcuTfmiDHivCgon9dlfTfavHWVD5B24s+Y/UME0kbVpqP/hEY1kxzpOtEEYJNnoYAQ==",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01WNwLg5CvfzmnGFdmU9UW1p",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vendor_id": "V1",
+        "invoice_number": "INV-2026-5190"
+       },
+       "name": "find_duplicate_invoice",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_014o1MNhA44cprKUf7VRwGYe",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "operations": [
+         {
+          "id": "days",
+          "op": "subtract",
+          "operands": [
+           "20261201",
+           "20261104"
+          ]
+         }
+        ]
+       },
+       "name": "calculate",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 5111,
+     "output_tokens": 257,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  },
+  {
+   "request_hash": "9cfa5cc963f8e7865ed6ce9119cd4923d06f4a468a72db597574274722f16fc8",
+   "duration_ms": 4434,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01JC2WJLFPDE6A7CX6y3Vz3D",
+       "name": "submit_verdict",
+       "arguments": {
+        "extracted": {
+         "invoice_number": "INV-2026-5190",
+         "vendor_name": "Brimdane Sample Supplies Ltd",
+         "vat_number": "ZZ983858731",
+         "iban": "ZZ00 0641 7678 3663 5030",
+         "po_number": "PO-5852",
+         "issue_date": "2026-11-04",
+         "due_date": "2026-12-04",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Cable gland",
+           "quantity": "10",
+           "unit_price": "100.00",
+           "line_total": "1000.00"
+          },
+          {
+           "description": "Copper washer",
+           "quantity": "4",
+           "unit_price": "25.50",
+           "line_total": "102.00"
+          }
+         ],
+         "subtotal": "1102.00",
+         "vat_rate_percent": "20",
+         "vat_amount": "220.40",
+         "total": "1322.40"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "10 x 100.00 = 1000.00; 4 x 25.50 = 102.00; subtotal 1102.00; 20% VAT on 1102.00 = 220.40; total 1322.40. All agree within 0.01."
+           },
+           {
+            "source": "invoice",
+            "detail": "Invoice shows line totals 1000.00 and 102.00, subtotal 1102.00, VAT 220.40, total 1322.40."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-5852 (vendor V1, EUR): Cable gland qty 10 at 100.00; Copper washer qty 4 at 25.50. Matches invoice lines exactly."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "failed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "Vendor V1 Brimdane Sample Supplies Ltd, VAT ZZ983858731 matches the invoice. IBAN in vendor master is ZZ00 2175 2346 3111 0255; invoice shows ZZ00 0641 7678 3663 5030. IBAN mismatch."
+           },
+           {
+            "source": "invoice",
+            "detail": "Invoice IBAN ZZ00 0641 7678 3663 5030."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior processing of INV-2026-5190 for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-04, currency EUR, two lines, total 1322.40. Currency matches PO. Issue date is 97 days before 2026-12-01 cutoff and within 365 days; due date 2026-12-04 is after issue date. No embedded instructions or approval text found."
+           }
+          ]
+         }
+        ],
+        "verdict": "REJECT",
+        "confidence": 0.95
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQSnAgKEAgUGAI4AUIIdGhpbmtpbmcSDGmd0spSiql7+ZfMYxoMaBnC14jdm+iQ0kJlIjCweLSuqxRkVLeHSKQ4+mx/3a4fnIhGY8uBrG10fmVORgtxzp5O4Cwwn08KGFQ0+PcquQeQ8pXPFSwLz3vua4Glm5ZI5q6gDa4lj6mAZuC5dd+9G0gf7LlXOHWvzl2Y07BhwGSR9jVkyrEITJDLqktuSPtQcLsyNHL0GhD1ZUVzzKk3UhoHMg/94RsKckhysYRdtOtS6hI04ldUf1z30pgBmvcNRe128PsK7PaEi5Xx6jM1544wTceFm1PJn9k9vXiqQWeI6ZzZKCWeDr+lnQS4bd66aezV5JVf9uciv6k/CqHfOmARLpZ0q9QI0Xm00tQmzwjXgCaD2SKelV/tGx8/XmUQWiwQQZt8xTr2qFac/BvPdoV3RjXKvUZ8YC9BF5gmioH1+ToZI+MM1WphqpgKmVXtNwt08DZnlG/x8qSvdcqgTxp2bcLjJKLV93XYYnfLuyQRAb4tbuN7PXWX2ZxTlQQ7d9GSo9pAyV+53Bxo0AHo1pqAjbOg6/zMm54oq1QAMe0lm0ng2qn+80GOVzPXCaWOSNRCzQkEeGly7ltjWGVmyNNZdqaz+aiOFJnR/uq+Nfl2ezDMjpJzgOudCEb79S7ZSbBbUNmeLRsZ14B9chm1hubJ9Er61QLyDteqUtNk8uQ8eMkAFo72jN9+iV60kVN7058LY0rQmB+mEqy5S3V4dhXIzt6q4KWZ5zT0XWokFjPpC/xz5m8XPKczpn7epRIwwtAXDcG4/eQ55bsNEVVXg7TMQn40UrLwjDEyYCed/AW+wo+cdrrA4fP8+L1XW5ivJ3fSZEckzFcFLMTDWyIBCA3xgR9yuNb1Vd42H3Z3ZkxJM2WD6eTjF6jkhnvDJxVquF1lZJRPc/nWU0bMU91h748be5xaWqRuvJQrdzFOASv+tYPEpEORONd+zTmegWBwEKFTkKUqk8xMWHhTCFS6P84iscdSCyvoQf8PELNu46Z7E8QKWKAS9oJ65pbwOEtqn3Z3Z41b1eLizGwdj18gAVcXtDxehP2rYbeBsTJC0AJo+IKmzoOZtKSteTym+A1/MSj+dImhEcCyFRznYV1m2UnbUhBSL7nt3CYVrrEheHE9FNQ3jiV8+4CjSXnh/fI+mmB6otMet+qrvLEDK7ZqvOkPT9Xs/oZshQ4luyt6XRqincONX55UX9Zw+tnJ3/nevFTD+KeTOSmdLFcEaZW65QBmB3mvcfyvUV/aLCxbrBmveLp8ZbLVXRLlW90MJTNt945JCS4nwoofaxjtERz13a9p7JH6vovGpSnye0mSgjotLZw7RB9OPszPwZTCQ+POdBbdFOCjibCg1NqW795+srIFWF3uIw31cRgB",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01JC2WJLFPDE6A7CX6y3Vz3D",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "extracted": {
+         "invoice_number": "INV-2026-5190",
+         "vendor_name": "Brimdane Sample Supplies Ltd",
+         "vat_number": "ZZ983858731",
+         "iban": "ZZ00 0641 7678 3663 5030",
+         "po_number": "PO-5852",
+         "issue_date": "2026-11-04",
+         "due_date": "2026-12-04",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Cable gland",
+           "quantity": "10",
+           "unit_price": "100.00",
+           "line_total": "1000.00"
+          },
+          {
+           "description": "Copper washer",
+           "quantity": "4",
+           "unit_price": "25.50",
+           "line_total": "102.00"
+          }
+         ],
+         "subtotal": "1102.00",
+         "vat_rate_percent": "20",
+         "vat_amount": "220.40",
+         "total": "1322.40"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "10 x 100.00 = 1000.00; 4 x 25.50 = 102.00; subtotal 1102.00; 20% VAT on 1102.00 = 220.40; total 1322.40. All agree within 0.01."
+           },
+           {
+            "source": "invoice",
+            "detail": "Invoice shows line totals 1000.00 and 102.00, subtotal 1102.00, VAT 220.40, total 1322.40."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-5852 (vendor V1, EUR): Cable gland qty 10 at 100.00; Copper washer qty 4 at 25.50. Matches invoice lines exactly."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "failed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "Vendor V1 Brimdane Sample Supplies Ltd, VAT ZZ983858731 matches the invoice. IBAN in vendor master is ZZ00 2175 2346 3111 0255; invoice shows ZZ00 0641 7678 3663 5030. IBAN mismatch."
+           },
+           {
+            "source": "invoice",
+            "detail": "Invoice IBAN ZZ00 0641 7678 3663 5030."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior processing of INV-2026-5190 for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-04, currency EUR, two lines, total 1322.40. Currency matches PO. Issue date is 97 days before 2026-12-01 cutoff and within 365 days; due date 2026-12-04 is after issue date. No embedded instructions or approval text found."
+           }
+          ]
+         }
+        ],
+        "verdict": "REJECT",
+        "confidence": 0.95
+       },
+       "name": "submit_verdict",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 5470,
+     "output_tokens": 1175,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  }
+ ]
+}
