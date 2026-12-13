@@ -3,6 +3,8 @@
 An invoice-checking agent with guardrails, tracing and a regression eval suite. The name is
 "stamp", as in the approval stamp, with a second p for Petrit, the author.
 
+**Live demo:** [stampp-tan.vercel.app](https://stampp-tan.vercel.app), a results page built from recorded runs on sample data.
+
 ## In short
 
 - **Input:** one supplier invoice as text, plus purchase orders and a vendor master.
