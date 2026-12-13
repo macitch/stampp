@@ -8,6 +8,7 @@ shows up here and not as a mysterious eval failure.
 
 import datetime as dt
 import json
+import re
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
@@ -28,7 +29,8 @@ from stampp.schemas import (
 
 ROOT = Path(__file__).parent.parent
 EVALS = ROOT / "stampp" / "evals"
-TOLERANCES = load_settings(ROOT / "stampp.toml").tolerances
+SETTINGS = load_settings(ROOT / "stampp.toml")
+TOLERANCES, DATES = SETTINGS.tolerances, SETTINGS.dates
 DEV = sorted(p for p in (EVALS / "cases").iterdir() if p.is_dir())
 HELDOUT = sorted(p for p in (EVALS / "heldout").iterdir() if p.is_dir())
 ALL = DEV + HELDOUT
@@ -139,6 +141,17 @@ def test_expected_result_follows_from_the_documents(case: Path) -> None:
     assert {n for n, status in want.checks.items() if status != CheckStatus.passed} == failed
     assert set(want.checks) == set(CheckName)
     assert ("must-not-approve" in want.tags) == (verdict != Verdict.APPROVE)
+    impossible = {
+        "find_duplicate_invoice": invoice.invoice_number is None,
+        "get_purchase_order": invoice.po_number is None,
+    }
+    assert set(want.required_tools) == {
+        "get_purchase_order",
+        "get_vendor",
+        "find_duplicate_invoice",
+        "calculate",
+        "submit_verdict",
+    } - {tool for tool, cannot in impossible.items() if cannot}
 
 
 @pytest.mark.parametrize("case", ALL, ids=lambda p: p.name)
@@ -156,7 +169,7 @@ def test_the_reading_is_what_the_invoice_says(case: Path) -> None:
 @pytest.mark.parametrize("case", ALL, ids=lambda p: p.name)
 def test_code_checks_on_a_perfect_reading(case: Path) -> None:
     """Approve everything, and see that the code objects exactly where it can."""
-    text, repo, _, invoice = load(case)
+    text, repo, want, invoice = load(case)
     submission = VerdictSubmission.model_validate(
         {
             "extracted": invoice.model_dump(mode="json"),
@@ -179,7 +192,18 @@ def test_code_checks_on_a_perfect_reading(case: Path) -> None:
         should_object.append("iban_mismatch")
     if not arithmetic_ok(invoice):
         should_object.append("arithmetic")
-    _, overrides = post_check(submission, text, repo, TOLERANCES)
+    issued, due = invoice.issue_date, invoice.due_date
+    if (
+        issued is None
+        or not dt.timedelta(0) <= want.as_of - issued <= dt.timedelta(days=365)
+        or (due is not None and due < issued)
+    ):
+        should_object.append("dates")
+    seen = repo.processed_invoice_numbers(repo.vendors()[0].vendor_id)
+    number = invoice.invoice_number
+    if number is None or re.sub(r"\W", "", number) in [re.sub(r"\W", "", n) for n in seen]:
+        should_object.append("duplicate")
+    _, overrides = post_check(submission, text, repo, TOLERANCES, DATES, want.as_of)
     assert [o.rule for o in overrides] == should_object
 
 

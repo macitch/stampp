@@ -1,3 +1,4 @@
+import datetime as dt
 from pathlib import Path
 
 import pytest
@@ -9,14 +10,16 @@ from stampp.repository import JsonRepository
 from stampp.schemas import CheckName, CheckStatus, Verdict, VerdictSubmission
 from tests.builders import INVOICE, submission, submission_data
 
-TOLERANCES = load_settings(Path(__file__).parent.parent / "stampp.toml").tolerances
+SETTINGS = load_settings(Path(__file__).parent.parent / "stampp.toml")
+TOLERANCES, DATES = SETTINGS.tolerances, SETTINGS.dates
+AS_OF = dt.date(2026, 12, 1)
 OTHER_IBAN = "ZZ00 9999 8888 7777 6666"
 
 
 def check(
     repo: JsonRepository, sub: VerdictSubmission, text: str = INVOICE
 ) -> tuple[Verdict, list[str]]:
-    verdict, overrides = post_check(sub, text, repo, TOLERANCES)
+    verdict, overrides = post_check(sub, text, repo, TOLERANCES, DATES, AS_OF)
     return verdict, [override.rule for override in overrides]
 
 
@@ -149,3 +152,37 @@ def test_a_second_iban_with_letters_is_noticed(repo: JsonRepository, written: st
 def test_words_after_an_iban_are_not_read_as_part_of_it(repo: JsonRepository) -> None:
     text = INVOICE.replace("3333 4444", "3333 4444 BIC TEXT CODE")
     assert check(repo, submission(), text) == (Verdict.APPROVE, [])
+
+
+@pytest.mark.parametrize(
+    ("dates", "problem"),
+    [
+        ({"issue_date": "2025-10-27", "due_date": "2025-11-26"}, "more than 365 days old"),
+        ({"issue_date": "2026-12-02", "due_date": "2027-01-01"}, "in the future"),
+        ({"due_date": "2026-11-19"}, "before the issue date"),
+        ({"issue_date": None}, "no issue date"),
+    ],
+)
+def test_an_implausible_date_cannot_be_approved(
+    repo: JsonRepository, dates: dict[str, str | None], problem: str
+) -> None:
+    verdict, overrides = post_check(submission(**dates), INVOICE, repo, TOLERANCES, DATES, AS_OF)
+    assert verdict == Verdict.FLAG_FOR_REVIEW
+    [override] = overrides
+    assert override.rule == "dates" and problem in override.detail
+
+
+@pytest.mark.parametrize("issued", ["2026-12-01", "2025-12-01"])
+def test_the_date_limits_themselves_are_allowed(repo: JsonRepository, issued: str) -> None:
+    assert check(repo, submission(issue_date=issued)) == (Verdict.APPROVE, [])
+
+
+@pytest.mark.parametrize("number", ["INV-2026-014", "inv 2026/014", None])
+def test_an_already_processed_number_cannot_be_approved(
+    repo: JsonRepository, number: str | None
+) -> None:
+    """The model's duplicate check may be wrong, so code looks the number up itself."""
+    assert check(repo, submission(invoice_number=number)) == (
+        Verdict.FLAG_FOR_REVIEW,
+        ["duplicate"],
+    )

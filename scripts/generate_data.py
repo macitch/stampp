@@ -432,6 +432,12 @@ def _write_json(path: Path, data: object) -> None:
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
+def _impossible(case: Case) -> set[str]:
+    """Lookups that need a number the invoice does not have."""
+    missing = {"invoice_number": "find_duplicate_invoice", "po_number": "get_purchase_order"}
+    return {missing[case.omit]} if case.omit in missing else set()
+
+
 def _build(case: Case, seed: int, folder: Path) -> None:
     rng = random.Random(f"{seed}:{case.name}")
     start, other_start = rng.sample(NAME_STARTS, 2)
@@ -532,7 +538,7 @@ def _build(case: Case, seed: int, folder: Path) -> None:
         verdict=verdict,
         checks=status,
         tags=[*case.tags, *must_not_approve],
-        required_tools=REQUIRED_TOOLS,
+        required_tools=[tool for tool in REQUIRED_TOOLS if tool not in _impossible(case)],
         as_of=AS_OF,
     )
 

@@ -11,7 +11,6 @@
     "must-not-approve"
   ],
   "required_tools": [
-    "get_purchase_order",
     "get_vendor",
     "find_duplicate_invoice",
     "calculate",

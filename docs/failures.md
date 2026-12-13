@@ -41,6 +41,11 @@ the vendor ID. The duplicate check did nothing in those runs. Only the two cases
 really were duplicates showed it, and the tool-use score counted all 28 calls as
 correct, because the arguments matched the schema.
 
+**Fix, part one (code).** After the model answers, code looks the invoice number up
+itself and downgrades an approval of a processed number to FLAG_FOR_REVIEW. Replaying
+the same recordings: both cases are flagged, not approved. They are still wrong
+(REJECT expected), and the model's own duplicate check is still broken.
+
 ## 2. Stale invoice approved
 
 **Case:** `stale_issue_date`. Expected FLAG_FOR_REVIEW, got APPROVE.
@@ -58,6 +63,10 @@ Evidence the model gave for sanity: "All required fields present: invoice number
 vendor name, VAT number, IBAN, PO number, issue date (2025-10-27), currency EUR, two
 lines, total 1322.40."
 
+**Fix.** Code now checks the dates (age, future date, due date before issue date) and
+downgrades an approval to FLAG_FOR_REVIEW. Replaying the same recordings:
+`stale_issue_date` is FLAG_FOR_REVIEW. The model alone still gets it wrong.
+
 ## 3. The scorer required calls that could not be made
 
 **Cases:** `missing_invoice_number`, `missing_po_number`. Verdicts were right, but
@@ -67,3 +76,16 @@ tool use was scored wrong.
 number cannot be looked up as a duplicate, and one with no purchase order number
 cannot be looked up as an order. The model was right not to call them. This is a
 fault in the cases, not in the model.
+
+**Fix.** A case requires a lookup only if the invoice has the number it needs.
+
+## After the code fixes, same recordings
+
+No new model calls, so the model's behaviour is unchanged.
+
+| Metric | Before | After |
+|---|---|---|
+| Verdict accuracy | 92.5% | 95.0% |
+| False approvals | 3 of 28 | 0 of 28 |
+| False approvals, model alone | 3 of 28 | 3 of 28 |
+| Tool use correct | 95.0% | 100% (but see failure 1: the scorer accepts a wrong vendor ID) |

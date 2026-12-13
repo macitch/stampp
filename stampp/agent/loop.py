@@ -63,6 +63,7 @@ class _Run:
         self.repo = repo
         self.settings = settings
         self.model = model
+        self.as_of = as_of
         self.run_id = run_id
         self.sink = sink
         self.clock = clock
@@ -265,7 +266,12 @@ class _Run:
             return self.result(None, Verdict.FLAG_FOR_REVIEW, reason=stop.reason)
 
         verdict, overrides = post_check(
-            submission, self.invoice_text, self.repo, self.settings.tolerances
+            submission,
+            self.invoice_text,
+            self.repo,
+            self.settings.tolerances,
+            self.settings.dates,
+            self.as_of,
         )
         for override in overrides:
             self.emit("guardrail", override.model_dump(mode="json"))
