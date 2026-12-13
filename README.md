@@ -34,7 +34,7 @@ These need no API key and cost nothing:
 ```sh
 uv sync
 uv run pytest
-uv run stampp trace show duplicate_exact --dir docs/traces   # read a real run
+uv run stampp trace show duplicate_exact --dir docs/traces   # a real run that went wrong (failure 1)
 ```
 
 This calls the Claude API and costs money:
@@ -173,3 +173,7 @@ final_verdict  APPROVE
 1. Run each case several times to measure variation.
 2. Add harder cases, ideally written by someone else: these runs found nothing new in verdicts.
 3. Let the nightly workflow run, with a spending limit set at the provider.
+
+## License and contact
+
+[MIT](LICENSE). Questions: [contact@macitch.ch](mailto:contact@macitch.ch).

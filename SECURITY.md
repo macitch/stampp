@@ -7,7 +7,7 @@ It is a portfolio project on synthetic data. It is not ready to handle real invo
 
 ## Reporting a problem
 
-Report it privately to the repository owner through GitHub. Do not put exploit details in a
+Report it privately to [contact@macitch.ch](mailto:contact@macitch.ch). Do not put exploit details in a
 public issue.
 
 ## What is protected
