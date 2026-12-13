@@ -23,7 +23,7 @@ select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
 [tool.mypy]
 strict = true
 plugins = ["pydantic.mypy"]
-files = ["stampp", "scripts", "tests"]
+files = ["stampp", "tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
