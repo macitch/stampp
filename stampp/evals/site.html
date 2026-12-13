@@ -7,80 +7,141 @@
 <title>stampp</title>
 <style>
 :root {
-  --desk: #eef0f4; --sheet: #ffffff; --paper: #ffffff; --ink: #172033; --soft: #586075;
-  --line: #dce0e8; --hover: #f3f5f9; --rail: #172033; --rail-ink: #ffffff; --rail-soft: #b4bdd2;
-  --action: #2948c2; --chosen: #e8edfc; --mark: #fff0bd;
-  --approve: #176339; --flag: #855300; --reject: #b0231c;
+  --bg: #ffffff; --side: #f7f7f8; --line: #e7e7eb; --hover: #f4f4f6; --ink: #18181b; --soft: #63636b;
+  --primary: #18181b; --on-primary: #ffffff;
+  --ok: #146c34; --ok-bg: #e7f6ec; --ok-bar: #1f9d4c;
+  --warn: #8a4b00; --warn-bg: #fdf0dc; --warn-bar: #e08a12;
+  --bad: #b01e1e; --bad-bg: #fdeaea; --bad-bar: #d92d2d;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --desk: #0f131c; --sheet: #171c28; --paper: #f4f2ec; --ink: #e8ebf3; --soft: #a3abbd;
-    --line: #2b3243; --hover: #1f2534; --rail: #0a0d14; --rail-soft: #a3abbd;
-    --action: #93a9ff; --chosen: #232d4d; --approve: #62d197; --flag: #f0b24a; --reject: #ff8a82;
+    --bg: #111113; --side: #18181b; --line: #2c2c31; --hover: #202024; --ink: #f1f1f3; --soft: #a4a4ad;
+    --primary: #f1f1f3; --on-primary: #111113;
+    --ok: #6dd694; --ok-bg: #12301d; --ok-bar: #2fae5f;
+    --warn: #f3b557; --warn-bg: #362708; --warn-bar: #d98c1f;
+    --bad: #ff8f88; --bad-bg: #3b1616; --bad-bar: #e25b55;
   }
 }
 @media (prefers-contrast: more) { :root { --soft: var(--ink); --line: currentColor; } }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--desk); color: var(--ink);
-  font: 0.875rem/1.45 -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 0.875rem/1.45 -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, dl, dd { margin: 0; }
 ul { list-style: none; margin: 0; padding: 0; }
 button, input { font: inherit; color: inherit; }
-button { cursor: pointer; background: none; border: 0; text-align: left; }
-:focus-visible { outline: 2px solid var(--action); outline-offset: -2px; }
+button { cursor: pointer; background: none; border: 0; padding: 0; text-align: left; }
+button:disabled { cursor: default; opacity: 0.4; }
+:focus-visible { outline: 2px solid #3b6cf6; outline-offset: 1px; }
 .num { font-variant-numeric: tabular-nums; }
+.soft { color: var(--soft); }
+[hidden] { display: none !important; }
 
-.app { display: grid; grid-template-columns: 13rem 29rem minmax(0, 1fr); height: 100vh; height: 100dvh; }
-.app > * { min-height: 0; min-width: 0; }
-
-.rail { background: var(--rail); color: var(--rail-ink); padding: 1rem 0.625rem; display: flex;
-  flex-direction: column; gap: 1.25rem; overflow: auto; }
-.brand { font-size: 1.125rem; font-weight: 800; letter-spacing: -0.02em; padding: 0 0.625rem; }
+.app { display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-height: 100vh; }
+.rail { background: var(--side); border-right: 1px solid var(--line); padding: 0.875rem 0.75rem;
+  position: sticky; top: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column;
+  gap: 1.25rem; overflow: auto; }
+.brand { display: flex; align-items: center; gap: 0.625rem; padding: 0 0.375rem; }
+.brand i { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 0.5rem;
+  background: var(--primary); color: var(--on-primary); font-style: normal; font-weight: 800;
+  transform: rotate(-6deg); }
+.brand b { display: block; line-height: 1.2; }
+.brand small { display: block; color: var(--soft); font-size: 0.75rem; }
 .rail ul { display: grid; gap: 0.125rem; }
-.rail button { display: flex; justify-content: space-between; gap: 0.75rem; width: 100%;
-  min-height: 2rem; align-items: center; padding: 0 0.625rem; border-radius: 0.375rem;
-  color: var(--rail-soft); white-space: nowrap; }
-.rail button:hover, .rail button[aria-pressed="true"] { background: rgb(255 255 255 / 0.11);
-  color: var(--rail-ink); }
-.rail .foot { margin-top: auto; }
-.rail :focus-visible { outline-color: #fff; }
+.rail button { display: flex; align-items: center; gap: 0.625rem; width: 100%; min-height: 2.125rem;
+  padding: 0 0.5rem; border-radius: 0.5rem; white-space: nowrap; }
+.rail button:hover, .rail button[aria-current="page"], .rail button[aria-pressed="true"] {
+  background: var(--line); }
+.rail svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.rail .count { margin-left: auto; color: var(--soft); font-size: 0.75rem; }
+.rail .sub { margin: -1rem 0 0 1rem; padding-left: 0.5rem; border-left: 1px solid var(--line); }
+.rail .sub button { min-height: 1.875rem; }
 
-.queue { background: var(--sheet); border-right: 1px solid var(--line); display: flex;
-  flex-direction: column; }
-.queue header { padding: 0.875rem 1rem 0.75rem; border-bottom: 1px solid var(--line); }
-.queue h1 { font-size: 1.0625rem; margin-bottom: 0.625rem; }
-input[type="search"] { width: 100%; height: 2.125rem; padding: 0 0.625rem; background: var(--sheet);
-  border: 1px solid var(--line); border-radius: 0.375rem; }
+main { min-width: 0; }
+.top { display: flex; align-items: center; gap: 0.5rem; height: 3.25rem; padding: 0 1.5rem;
+  border-bottom: 1px solid var(--line); color: var(--soft); }
+.top button:hover { color: var(--ink); text-decoration: underline; }
+.top b { color: var(--ink); font-weight: 500; }
+.page { padding: 1.5rem; max-width: 80rem; }
+h1 { font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1.25; }
+h2 { font-size: 0.9375rem; }
+.page > h1 { margin-bottom: 1.125rem; }
+.card { border: 1px solid var(--line); border-radius: 0.75rem; padding: 1.125rem 1.25rem; min-width: 0; }
+.card > p.soft { margin-top: 0.125rem; font-size: 0.8125rem; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 17.5rem; gap: 1.5rem; align-items: start; }
+.stack { display: grid; gap: 1rem; min-width: 0; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+
+.figures { display: flex; flex-wrap: wrap; gap: 2rem; margin: 1rem 0; }
+.figures strong { display: block; font-size: 1.75rem; letter-spacing: -0.02em; line-height: 1.2; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-bottom: 0.625rem; }
+.legend span { display: inline-flex; gap: 0.5rem; align-items: center; }
+.split-bar { display: flex; gap: 3px; height: 0.5rem; }
+.split-bar span { border-radius: 2px; min-width: 2px; }
+.APPROVE-bar { background: var(--ok-bar); }
+.FLAG_FOR_REVIEW-bar { background: var(--warn-bar); }
+.REJECT-bar { background: var(--bad-bar); }
+.bars { display: grid; gap: 0.625rem; margin-top: 1rem; }
+.bars li { display: grid; grid-template-columns: 10rem minmax(0, 1fr) 1.75rem; gap: 0.75rem;
+  align-items: center; }
+.bars .track span { display: block; height: 1rem; border-radius: 3px; background: var(--warn-bar); }
+.bars.plain .track span { background: var(--soft); }
+.bars b { text-align: right; font-weight: 600; }
+
+.badge { display: inline-block; padding: 0.125rem 0.5rem; border-radius: 99px; font-size: 0.75rem;
+  font-weight: 600; white-space: nowrap; }
+.APPROVE, .passed { color: var(--ok); background: var(--ok-bg); }
+.FLAG_FOR_REVIEW, .cannot_verify { color: var(--warn); background: var(--warn-bg); }
+.REJECT, .failed { color: var(--bad); background: var(--bad-bg); }
+
+.attention li + li { margin-top: 0.625rem; }
+.attention button { display: block; width: 100%; border: 1px solid var(--line); border-radius: 0.625rem;
+  padding: 0.75rem; }
+.attention button:hover, tbody tr:hover, details summary:hover { background: var(--hover); }
+.attention small { display: block; color: var(--soft); margin-bottom: 0.5rem; }
+.attention div { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+
+.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 0.75rem; margin-bottom: 0.875rem; }
+input[type="search"] { width: 18rem; max-width: 100%; height: 2.25rem; padding: 0 0.75rem;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 0.5rem; }
 input::placeholder { color: var(--soft); }
-#list { overflow: auto; }
-#list button { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.75rem;
-  width: 100%; padding: 0.625rem 1rem; border-bottom: 1px solid var(--line); }
-#list button:hover { background: var(--hover); }
-#list button[aria-current="true"] { background: var(--chosen); box-shadow: inset 3px 0 var(--action); }
-#list b { font-weight: 600; overflow-wrap: anywhere; }
-#list small { font-size: 0.8125rem; }
-#list small:not(.state) { color: var(--soft); }
-#list .amount, #list .state { text-align: right; justify-self: end; }
-.state { font-weight: 600; }
-.APPROVE { color: var(--approve); }
-.FLAG_FOR_REVIEW { color: var(--flag); }
-.REJECT { color: var(--reject); }
-.empty { padding: 1rem; color: var(--soft); }
+.chip { display: inline-flex; gap: 0.5rem; align-items: center; border: 1px solid var(--line);
+  border-radius: 99px; padding: 0.25rem 0.75rem; margin-bottom: 0.875rem; }
+.table { border: 1px solid var(--line); border-radius: 0.75rem; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: 500; color: var(--soft); background: var(--side);
+  padding: 0.625rem 0.875rem; white-space: nowrap; }
+td { padding: 0.625rem 0.875rem; border-top: 1px solid var(--line); vertical-align: middle; }
+tbody tr { cursor: pointer; }
+td button { display: block; font-weight: 600; }
+td small { display: block; color: var(--soft); }
+.right { text-align: right; }
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 0.625rem 0.875rem; border-top: 1px solid var(--line); color: var(--soft); }
+.pager div { display: flex; gap: 0.25rem; }
+.pager button { min-width: 2rem; height: 2rem; border-radius: 0.5rem; text-align: center; color: var(--ink); }
+.pager button[aria-current="page"] { background: var(--primary); color: var(--on-primary); }
+.empty { padding: 1.5rem; color: var(--soft); }
 
-.work { overflow: auto; padding: 1.25rem 1.5rem 2.5rem; scroll-margin-top: 0; }
-.work > * { max-width: 46rem; }
-.head { display: flex; justify-content: space-between; gap: 1rem; align-items: start; }
-.head h2 { font-size: 1.25rem; letter-spacing: -0.012em; overflow-wrap: anywhere; }
-.head p { color: var(--soft); }
-.total { font-size: 1.5rem; font-weight: 700; white-space: nowrap; }
-.why { margin: 1rem 0; padding: 0.75rem 0.875rem; background: var(--sheet); border: 1px solid var(--line);
-  border-left: 4px solid currentColor; border-radius: 0.375rem; }
+.title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line);
+  border-radius: 0.75rem; }
+.stats div { padding: 0.75rem 1rem; }
+.stats div + div { border-left: 1px solid var(--line); }
+.stats small { display: block; color: var(--soft); }
+.stats strong { font-size: 1.25rem; white-space: nowrap; }
+.why { border-radius: 0.75rem; padding: 0.875rem 1rem; }
 .why b { display: block; }
-.why p { color: var(--ink); margin-top: 0.125rem; }
-
-/* The invoice as a sheet of paper, stamped. This is the one flourish on the screen. */
-.paper { position: relative; background: var(--paper); color: #172033; border: 1px solid var(--line);
-  padding: 1.75rem 1.5rem 1.5rem; box-shadow: 0 10px 28px -18px rgb(0 0 0 / 0.45); }
+.why p { color: var(--ink); }
+.tabs { display: flex; gap: 0.25rem; background: var(--side); border: 1px solid var(--line);
+  border-radius: 0.625rem; padding: 0.1875rem; justify-self: start; }
+.tabs button { padding: 0.3125rem 0.875rem; border-radius: 0.4375rem; color: var(--soft); }
+.tabs button[aria-selected="true"] { background: var(--bg); color: var(--ink); font-weight: 600;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+.paper { position: relative; background: #fff; color: #172033; border: 1px solid var(--line);
+  border-radius: 0.5rem; padding: 1.75rem 1.5rem 1.5rem; }
 .paper pre { margin: 0; font: 0.8125rem/1.75 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   white-space: pre-wrap; overflow-wrap: anywhere; }
 .paper mark { background: #fff0bd; color: inherit; box-shadow: 0 0 0 2px #fff0bd;
@@ -88,87 +149,72 @@ input::placeholder { color: var(--soft); }
 .stamp { position: absolute; top: 1.25rem; right: 1.25rem; padding: 0.375rem 0.875rem;
   border: 4px double currentColor; border-radius: 0.375rem; transform: rotate(-9deg);
   font-size: 1.125rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
-  background: rgb(255 255 255 / 0.85); animation: land 180ms ease-out; }
-.paper .APPROVE { color: #176339; }
-.paper .FLAG_FOR_REVIEW { color: #855300; }
-.paper .REJECT { color: #b0231c; }
+  animation: land 180ms ease-out; }
+.paper .stamp { background: rgb(255 255 255 / 0.85); }
+.paper .stamp.APPROVE { color: #176339; }
+.paper .stamp.FLAG_FOR_REVIEW { color: #855300; }
+.paper .stamp.REJECT { color: #b0231c; }
 @keyframes land { from { transform: rotate(-9deg) scale(1.35); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .stamp { animation: none; } }
-
-h3 { font-size: 0.9375rem; margin: 1.5rem 0 0.5rem; }
-.block { background: var(--sheet); border: 1px solid var(--line); border-radius: 0.375rem; }
+.list { border: 1px solid var(--line); border-radius: 0.75rem; overflow: hidden; }
 details + details { border-top: 1px solid var(--line); }
-summary { display: flex; gap: 0.75rem; align-items: center; min-height: 2.5rem; padding: 0 0.875rem;
+summary { display: flex; gap: 0.75rem; align-items: center; min-height: 2.75rem; padding: 0 1rem;
   cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
-summary:hover { background: var(--hover); }
 summary span:first-child { flex: 1; }
-summary::after { content: "+"; color: var(--soft); width: 0.75rem; text-align: center; }
+summary::after { content: "+"; color: var(--soft); width: 0.75rem; }
 details[open] summary::after { content: "−"; }
-details p, details pre { padding: 0 0.875rem 0.875rem; color: var(--soft); overflow-wrap: anywhere; }
+details p, details pre { padding: 0 1rem 0.875rem; color: var(--soft); overflow-wrap: anywhere; }
 details pre { margin: 0; font: 0.8125rem/1.6 ui-monospace, "SF Mono", Menlo, monospace;
   white-space: pre-wrap; }
-.passed { color: var(--approve); }
-.failed { color: var(--reject); }
-.cannot_verify { color: var(--flag); }
+.profile div { padding: 0.625rem 0; border-top: 1px solid var(--line); }
+.profile dt { color: var(--soft); font-size: 0.75rem; }
+.profile dd { overflow-wrap: anywhere; }
+.rows div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; }
+.rows div + div { border-top: 1px solid var(--line); }
+.rows dd { font-weight: 700; white-space: nowrap; }
+.rows small { display: block; color: var(--soft); }
+.prose { display: grid; gap: 0.75rem; max-width: 44rem; }
+.prose p { color: var(--soft); }
 
-#report { grid-column: 2 / -1; overflow: auto; padding: 1.75rem 2rem 3rem; }
-#report > * { max-width: 40rem; }
-#report h1 { font-size: 1.25rem; margin-bottom: 1rem; }
-#report dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0.875rem; }
-#report dl div + div { border-top: 1px solid var(--line); }
-#report dd { font-weight: 700; white-space: nowrap; }
-#report dt small { display: block; color: var(--soft); }
-#report p { color: var(--soft); margin-top: 0.75rem; }
-[hidden] { display: none !important; }
-
-@media (max-width: 70rem) {
-  .app { grid-template-columns: 11rem 21rem minmax(0, 1fr); }
-  .work { padding-inline: 1rem; }
+@media (max-width: 72rem) {
+  .cols, .pair { grid-template-columns: minmax(0, 1fr); }
+  .optional { display: none; }
 }
 @media (max-width: 52rem) {
-  .app { display: block; height: auto; }
-  .rail { flex-direction: row; align-items: center; gap: 0.5rem; padding: 0.5rem;
-    position: sticky; top: 0; z-index: 2; overflow-x: auto; }
+  .app { display: block; }
+  .rail { flex-direction: row; align-items: center; height: auto; gap: 0.5rem; padding: 0.5rem;
+    z-index: 2; border: 0; border-bottom: 1px solid var(--line); overflow-x: auto; }
   .rail ul { display: flex; }
-  .rail .foot { margin-top: 0; }
+  .rail .sub { display: none; }
   .rail button { min-height: 2.75rem; }
-  .queue { border: 0; }
-  #list { max-height: 22rem; }
-  .work { scroll-margin-top: 4rem; }
-  #report { padding: 1.25rem 1rem; }
-  .head { flex-direction: column; gap: 0.25rem; }
+  .rail .count, .brand div { display: none; }
+  .page, .top { padding-inline: 1rem; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats div:nth-child(3) { border-left: 0; }
+  .stats div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .bars li { grid-template-columns: 7.5rem minmax(0, 1fr) 1.75rem; }
   .paper { padding-top: 4.5rem; }
+  .hide-small { display: none; }
 }
 </style>
 </head>
 <body>
 <div class="app">
   <nav class="rail" aria-label="Main">
-    <span class="brand">stampp</span>
-    <ul id="filters" aria-label="Folders"></ul>
-    <ul id="views" aria-label="Quality"></ul>
-    <ul class="foot"><li><button type="button" data-view="performance">Performance</button></li></ul>
+    <span class="brand"><i aria-hidden="true">s</i><div><b>stampp</b><small>Invoice review</small></div></span>
+    <ul>
+      <li><button type="button" data-view="dashboard"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z"/></svg>Dashboard</button></li>
+      <li><button type="button" data-view="invoices"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.8h5.5L12.5 5v9.2H4zM6 7h4.5M6 9.5h4.5M6 12h2.5"/></svg>Invoices<span class="count num" id="total-count"></span></button></li>
+    </ul>
+    <ul class="sub" id="filters" aria-label="Invoice views"></ul>
+    <ul>
+      <li><button type="button" data-view="performance"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V8M8 11V3.5M11.500 11V6"/></svg>Performance</button></li>
+    </ul>
   </nav>
-  <section class="queue" id="queue">
-    <header><h1 id="folder"></h1>
-      <input type="search" id="search" placeholder="Search vendor or invoice number" aria-label="Search invoices">
-    </header>
-    <ul id="list"></ul>
-  </section>
-  <main class="work" id="detail" aria-live="polite"></main>
-  <main id="report" hidden>
-    <h1>Performance</h1>
-    <dl class="block" id="numbers"></dl>
-    <h3>How a decision is made</h3>
-    <p>An AI model reads the invoice, looks up the order and vendor, and runs five checks. Fixed rules in
-       code then re-check the critical facts and can only make the decision stricter.</p>
-    <h3>About these figures</h3>
-    <p id="note"></p>
-    <p>All companies, accounts and invoices are synthetic, and bank details are masked. Some safeguards
-       were added after a first run on these same invoices showed what was missed, so these figures are
-       not a test on unseen data. That test has not been run yet.</p>
-    <p>stampp is a portfolio project, not a payment product.</p>
+  <main>
+    <div class="top" id="crumbs"></div>
+    <div class="page" id="page" aria-live="polite"></div>
   </main>
 </div>
 <script id="data" type="application/json">__DATA__</script>
@@ -187,7 +233,9 @@ const make = (tag, className, ...children) => {
 const VERDICTS = { APPROVE: "Approved", FLAG_FOR_REVIEW: "Needs review", REJECT: "Rejected" };
 const STATUSES = { passed: "Passed", failed: "Failed", cannot_verify: "Could not verify" };
 const CHECKS = { arithmetic: "Arithmetic", po_match: "Purchase order", vendor_match: "Vendor and bank account",
-  duplicate: "Duplicate", sanity: "Dates and required fields" };
+  duplicate: "Duplicate", sanity: "Dates and fields" };
+const RULE_CHECK = { iban_mismatch: "vendor_match", iban_unverified: "vendor_match", arithmetic: "arithmetic",
+  dates: "sanity", duplicate: "duplicate" };
 const TOOLS = {
   get_purchase_order: "Looked up the purchase order",
   get_vendor: "Looked up the vendor",
@@ -200,106 +248,161 @@ const words = (name) => {
   const text = name.replaceAll("_", " ").replace(/\biban\b/g, "IBAN").replace(/\bvat\b/g, "VAT");
   return text[0].toUpperCase() + text.slice(1);
 };
-const money = (c) => c.total && c.currency
-  ? new Intl.NumberFormat("en-IE", { style: "currency", currency: c.currency }).format(Number(c.total))
-  : "No total";
+const euros = (value, currency = "EUR") =>
+  new Intl.NumberFormat("en-IE", { style: "currency", currency }).format(value);
+const money = (c) => c.total && c.currency ? euros(Number(c.total), c.currency) : "No total";
+const day = (iso) => iso ? new Intl.DateTimeFormat("en-GB",
+  { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso)) : "Not given";
 const percent = (value) => value === null ? "n/a" : (value * 100).toFixed(1) + "%";
+const badge = (verdict) => make("span", "badge " + (verdict ?? ""), label(verdict));
+const byName = (name) => data.cases.find((c) => c.name === name);
+const button = (className, onclick, ...children) => {
+  const element = make("button", className, ...children);
+  element.type = "button";
+  element.onclick = onclick;
+  return element;
+};
+const heading = (text, note) => [make("h2", "", text), note && make("p", "soft", note)];
+const card = (...children) => make("section", "card", ...children.flat());
 
-const summary = data.summary;
-const modelAlone = Math.round((summary.model_false_approve_rate ?? 0) * summary.must_not_approve_runs);
-$("note").textContent = data.note;
-for (const [title, detail, value] of [
-  ["Right decisions", "Across " + summary.runs + " test invoices", percent(summary.verdict_accuracy)],
-  ["Bad invoices approved", "The AI model on its own approved " + modelAlone,
-    summary.false_approvals + " of " + summary.must_not_approve_runs],
-  ["Cost per invoice", "From measured usage", "$" + Number(summary.cost_per_case_usd).toFixed(4)],
-  ["Time to decide", "19 in 20 are this fast or faster", (summary.latency_p95_ms / 1000).toFixed(1) + " s"],
-]) {
-  $("numbers").append(make("div", "",
-    make("dt", "", title, make("small", "", detail)), make("dd", "num", value)));
-}
-
-const FOLDERS = {
-  "All invoices": () => true,
+const VIEWS = {
   "Needs review": (c) => c.final === "FLAG_FOR_REVIEW",
   "Approved": (c) => c.final === "APPROVE",
   "Rejected": (c) => c.final === "REJECT",
-};
-const VIEWS = {
   "Caught by rules": (c) => c.overrides?.length > 0,
   "Manipulation": (c) => c.tags.includes("injection"),
   "Mistakes": (c) => c.final !== c.expected,
 };
-const FILTERS = { ...FOLDERS, ...VIEWS };
-let filter = "All invoices";
-// Open on an invoice that shows the rules at work and ends correctly, if there is one.
-let selected = (data.cases.find((c) => c.overrides?.length && c.final === c.expected)
-  ?? data.cases[0]).name;
+const PER_PAGE = 10;
+const state = { view: "dashboard", filter: null, query: "", page: 0, name: null, tab: "Document" };
 
-const visible = () => {
-  const query = $("search").value.trim().toLowerCase();
-  return data.cases.filter((c) => FILTERS[filter](c)
+// The checks an invoice did not pass, whether the AI review or a rule said so.
+const problems = (c) => new Set([
+  ...(c.checks ?? []).filter((k) => k.status !== "passed").map((k) => k.check),
+  ...(c.overrides ?? []).map((o) => RULE_CHECK[o.rule]).filter(Boolean),
+]);
+
+function go(change) {
+  Object.assign(state, change);
+  draw();
+  scrollTo(0, 0);
+}
+const open = (name) => go({ view: "invoice", name, tab: "Document" });
+
+function bars(rows, className) {
+  const most = Math.max(...rows.map(([, n]) => n), 1);
+  return make("ul", "bars " + (className ?? ""), ...rows.map(([name, n]) => {
+    const fill = make("span", "");
+    fill.style.width = (n / most * 100) + "%";
+    return make("li", "", make("span", "", name), make("span", "track", fill), make("b", "num", String(n)));
+  }));
+}
+
+function dashboard() {
+  const inEuros = data.cases.filter((c) => c.total && c.currency === "EUR");
+  const sum = (list) => list.reduce((all, c) => all + Number(c.total), 0);
+  const groups = ["APPROVE", "FLAG_FOR_REVIEW", "REJECT"]
+    .map((v) => [v, inEuros.filter((c) => c.final === v)]);
+  const bar = make("div", "split-bar", ...groups.map(([v, list]) => {
+    const part = make("span", v + "-bar");
+    part.style.flexGrow = String(sum(list));
+    return part;
+  }));
+  bar.setAttribute("aria-hidden", "true");
+  const left = data.cases.length - inEuros.length;
+  const overview = card(
+    heading("Invoice overview", "All invoices in this test run"),
+    make("div", "figures",
+      make("div", "", make("strong", "num", euros(sum(inEuros))), make("span", "soft", "Total received")),
+      make("div", "", make("strong", "num", euros(sum(groups[0][1]))), make("span", "soft", "Approved to pay"))),
+    make("div", "legend", ...groups.map(([v, list]) =>
+      make("span", "", make("b", "num", euros(sum(list))), badge(v)))),
+    bar,
+    left > 0 && make("p", "soft", left + " without a euro total not included."));
+
+  const reasons = Object.entries(CHECKS)
+    .map(([key, name]) => [name, data.cases.filter((c) => problems(c).has(key)).length]);
+  const decisions = Object.entries(VERDICTS)
+    .map(([key, name]) => [name, data.cases.filter((c) => c.final === key).length]);
+  const pair = make("div", "pair",
+    card(heading("Why invoices were stopped", "An invoice can fail more than one check"), bars(reasons)),
+    card(heading("Decisions", data.cases.length + " invoices"), bars(decisions, "plain")));
+
+  const urgent = [...data.cases.filter((c) => c.overrides?.length),
+    ...data.cases.filter((c) => c.final === "REJECT" && !c.overrides?.length)].slice(0, 6);
+  const attention = make("aside", "",
+    make("h2", "", "Needs attention"),
+    make("p", "soft", "Rejected, or stopped by a rule"),
+    make("ul", "attention", ...urgent.map((c) => make("li", "", button("", () => open(c.name),
+      make("b", "", c.vendor ?? "Unknown vendor"), make("small", "", c.title),
+      make("div", "", make("span", "num", money(c)), badge(c.final)))))));
+  return [make("h1", "", "Dashboard"),
+    make("div", "cols", make("div", "stack", overview, pair), attention)];
+}
+
+const matching = () => {
+  const query = state.query.trim().toLowerCase();
+  return data.cases.filter((c) => (!state.filter || VIEWS[state.filter](c))
     && [c.vendor, c.number, c.title].join(" ").toLowerCase().includes(query));
 };
 
-function show(view) {
-  $("report").hidden = view !== "performance";
-  $("queue").hidden = $("detail").hidden = view === "performance";
-  for (const button of document.querySelectorAll(".rail button")) {
-    button.setAttribute("aria-pressed",
-      view === "performance" ? button.dataset.view === view : button.dataset.filter === filter);
-  }
+function table() {
+  const rows = matching();
+  const pages = Math.max(1, Math.ceil(rows.length / PER_PAGE));
+  state.page = Math.min(state.page, pages - 1);
+  const shown = rows.slice(state.page * PER_PAGE, (state.page + 1) * PER_PAGE);
+  const columns = [["Vendor"], ["Status"], ["Amount", "right"], ["Issued", "hide-small"],
+    ["Due", "optional hide-small"], ["Finding", "optional hide-small"]];
+  const body = shown.map((c) => {
+    const row = make("tr", "",
+      make("td", "", button("", () => open(c.name), c.vendor ?? "Unknown vendor"),
+        make("small", "num", c.number ?? "No invoice number")),
+      make("td", "", badge(c.final)),
+      make("td", "right num", money(c)),
+      make("td", "hide-small num", day(c.issued)),
+      make("td", "optional hide-small num", day(c.due)),
+      make("td", "optional hide-small soft", c.title));
+    row.dataset.name = c.name;
+    row.onclick = () => open(c.name);
+    return row;
+  });
+  const numbers = make("div", "",
+    ...Array.from({ length: pages }, (_, n) => {
+      const b = button("num", () => { state.page = n; redrawTable(); }, String(n + 1));
+      if (n === state.page) b.setAttribute("aria-current", "page");
+      return b;
+    }));
+  const first = rows.length ? state.page * PER_PAGE + 1 : 0;
+  return make("div", "table",
+    make("table", "",
+      make("thead", "", make("tr", "", ...columns.map(([name, className]) => make("th", className, name)))),
+      make("tbody", "", ...body)),
+    !rows.length && make("p", "empty", "No invoices match your search."),
+    make("div", "pager",
+      make("span", "num", "Showing " + first + " to " + (first ? first + shown.length - 1 : 0) + " of " + rows.length),
+      numbers));
 }
+const redrawTable = () => $("page").querySelector(".table").replaceWith(table());
 
-function select(name, { reveal = false } = {}) {
-  selected = name;
-  drawList();
-  if (reveal && matchMedia("(max-width: 52rem)").matches) $("detail").scrollIntoView();
+function invoices() {
+  const search = make("input", "");
+  search.type = "search";
+  search.id = "search";
+  search.value = state.query;
+  search.placeholder = "Search vendor or invoice number";
+  search.setAttribute("aria-label", "Search invoices");
+  search.oninput = () => { state.query = search.value; state.page = 0; redrawTable(); };
+  const chip = state.filter && button("chip", () => go({ filter: null, page: 0 }),
+    "View: " + state.filter, make("span", "soft", "✕"));
+  chip?.setAttribute("aria-label", "Remove view " + state.filter);
+  return [make("div", "toolbar", make("h1", "", "Invoices"), search), chip, table()];
 }
-
-function drawList() {
-  const shown = visible();
-  if (!shown.some((c) => c.name === selected) && shown.length) selected = shown[0].name;
-  $("folder").textContent = filter;
-  $("list").replaceChildren(...shown.map((c) => {
-    const button = make("button", "",
-      make("b", "", c.vendor ?? "Unknown vendor"), make("span", "amount num", money(c)),
-      make("small", "num", (c.number ?? "No number") + ", " + c.title),
-      make("small", "state " + (c.final ?? ""), label(c.final)));
-    button.type = "button";
-    button.dataset.name = c.name;
-    button.setAttribute("aria-current", c.name === selected);
-    button.onclick = () => select(c.name, { reveal: true });
-    return make("li", "", button);
-  }));
-  if (!shown.length) $("list").append(make("li", "empty", "No invoices match your search."));
-  drawDetail(shown.length ? data.cases.find((c) => c.name === selected) : null);
-}
-
-$("list").addEventListener("keydown", (event) => {
-  const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
-  if (!step) return;
-  event.preventDefault();
-  const names = visible().map((c) => c.name);
-  const next = names[Math.min(names.length - 1, Math.max(0, names.indexOf(selected) + step))];
-  select(next);
-  $("list").querySelector('[data-name="' + next + '"]').focus();
-});
 
 // Which lines of the invoice the problem is on. Text is matched, never parsed as HTML.
-function suspects(c) {
-  const problems = [...(c.overrides ?? []).map((o) => o.rule),
-    ...(c.checks ?? []).filter((k) => k.status !== "passed").map((k) => k.check)];
-  const found = [];
-  if (problems.some((p) => p === "dates")) found.push(c.issued);
-  if (problems.some((p) => p.startsWith("duplicate"))) found.push(c.number);
-  if (problems.some((p) => p.startsWith("iban") || p === "vendor_match")) found.push("IBAN");
-  if (problems.some((p) => p === "arithmetic")) found.push(c.total);
-  return found.filter(Boolean);
-}
-
 function paper(c) {
-  const marks = suspects(c);
+  const bad = problems(c);
+  const marks = [bad.has("sanity") && c.issued, bad.has("duplicate") && c.number,
+    bad.has("vendor_match") && "IBAN", bad.has("arithmetic") && c.total].filter(Boolean);
   const text = make("pre", "");
   c.invoice.split("\n").forEach((line, index) => {
     if (index) text.append("\n");
@@ -314,12 +417,11 @@ function reasons(c) {
   const lines = (c.overrides ?? []).map((o) => words(o.detail) + ".");
   const failed = (c.checks ?? []).filter((k) => k.status !== "passed")
     .map((k) => (CHECKS[k.check] ?? words(k.check)) + ": " + STATUSES[k.status].toLowerCase() + ".");
-  const box = make("div", "why " + (c.final ?? ""));
   const title = c.overrides?.length && c.modelVerdict === "APPROVE"
     ? "Held by a rule after the first review approved it"
     : c.final === "APPROVE" ? "Ready to pay" : c.final === "REJECT" ? "Do not pay" : "Check before paying";
-  box.append(make("b", "", title));
-  for (const line of lines.length ? lines : failed) box.append(make("p", "", line));
+  const box = make("div", "why " + (c.final ?? ""), make("b", "", title),
+    ...(lines.length ? lines : failed).map((line) => make("p", "", line)));
   if (c.final === "APPROVE") box.append(make("p", "", "All five checks passed."));
   if (c.reason) box.append(make("p", "", "The review ended early: " + words(c.reason) + "."));
   if (c.error) box.append(make("p", "", c.error));
@@ -329,41 +431,105 @@ function reasons(c) {
   return box;
 }
 
-const block = (title, rows) => rows.length ? [make("h3", "", title), make("div", "block", ...rows)] : [];
-
-function drawDetail(c) {
-  if (!c) return $("detail").replaceChildren();
-  const head = make("div", "head",
-    make("div", "", make("h2", "", c.vendor ?? "Unknown vendor"),
-      make("p", "num", (c.number ?? "No invoice number") + (c.issued ? ", issued " + c.issued : ""))),
-    make("span", "total num", money(c)));
-  const checks = (c.checks ?? []).map((k) => make("details", "",
+const TABS = {
+  Document: paper,
+  Checks: (c) => make("div", "list", ...(c.checks ?? []).map((k) => make("details", "",
     make("summary", "", make("span", "", CHECKS[k.check] ?? words(k.check)),
-      make("span", "state " + k.status, STATUSES[k.status])),
-    make("p", "", k.evidence.map((e) => e.detail).join(" "))));
-  const steps = (c.steps ?? []).map((step) => make("details", "",
+      make("span", "badge " + k.status, STATUSES[k.status])),
+    make("p", "", k.evidence.map((e) => e.detail).join(" "))))),
+  Activity: (c) => make("div", "list", ...(c.steps ?? []).map((step) => make("details", "",
     make("summary", "", make("span", "", TOOLS[step.tool] ?? words(step.tool)),
-      step.error && make("span", "state failed", "Refused")),
-    make("pre", "", JSON.stringify({ arguments: step.arguments, result: step.result }, null, 2))));
-  $("detail").replaceChildren(head, reasons(c), paper(c),
-    ...block("Checks", checks), ...block("Activity", steps));
-  $("detail").scrollTop = 0;
+      step.error && make("span", "badge failed", "Refused")),
+    make("pre", "", JSON.stringify({ arguments: step.arguments, result: step.result }, null, 2))))),
+};
+
+function invoice() {
+  const c = byName(state.name);
+  const passed = (c.checks ?? []).length
+    ? (5 - problems(c).size) + " of 5" : "None";
+  const stat = (name, value) => make("div", "", make("small", "", name), make("strong", "num", value));
+  const tabs = make("div", "tabs", ...Object.keys(TABS).map((name) => {
+    const tab = button("", () => { state.tab = name; draw(); }, name);
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-selected", name === state.tab);
+    return tab;
+  }));
+  tabs.setAttribute("role", "tablist");
+  const profile = make("dl", "profile", ...[
+    ["Vendor", c.vendor ?? "Unknown vendor"],
+    ["Invoice number", c.number ?? "Not given"],
+    ["Issued", day(c.issued)],
+    ["Due", day(c.due)],
+    ["Currency", c.currency ?? "Not given"],
+    ["Decided by", c.overrides?.length ? "A rule, over the AI review" : "AI review, rules agreed"],
+    ["Time to check", c.ms === undefined ? "Not measured" : (c.ms / 1000).toFixed(1) + " s"],
+    ["Cost to check", c.cost === undefined ? "Not measured" : "$" + c.cost.toFixed(4)],
+  ].map(([name, value]) => make("div", "", make("dt", "", name), make("dd", "", value))));
+  return [
+    make("div", "title", make("h1", "", c.vendor ?? "Unknown vendor"), badge(c.final)),
+    make("div", "cols",
+      make("div", "stack",
+        make("div", "stats", stat("Amount", money(c)), stat("Issued", day(c.issued)),
+          stat("Due", day(c.due)), stat("Checks passed", passed)),
+        reasons(c), tabs, TABS[state.tab](c)),
+      make("aside", "", make("h2", "", "Invoice profile"), make("p", "soft", c.title), profile)),
+  ];
 }
 
-function folder(list, name) {
-  const count = data.cases.filter(FILTERS[name]).length;
-  const button = make("button", "", make("span", "", name), make("span", "num", String(count)));
-  button.type = "button";
-  button.dataset.filter = name;
-  button.onclick = () => { filter = name; show("queue"); drawList(); };
-  $(list).append(make("li", "", button));
+function performance() {
+  const summary = data.summary;
+  const modelAlone = Math.round((summary.model_false_approve_rate ?? 0) * summary.must_not_approve_runs);
+  const rows = make("dl", "rows", ...[
+    ["Right decisions", "Across " + summary.runs + " test invoices", percent(summary.verdict_accuracy)],
+    ["Bad invoices approved", "The AI model on its own approved " + modelAlone,
+      summary.false_approvals + " of " + summary.must_not_approve_runs],
+    ["Cost per invoice", "From measured usage", "$" + Number(summary.cost_per_case_usd).toFixed(4)],
+    ["Time to decide", "19 in 20 are this fast or faster", (summary.latency_p95_ms / 1000).toFixed(1) + " s"],
+  ].map(([name, detail, value]) =>
+    make("div", "", make("dt", "", name, make("small", "", detail)), make("dd", "num", value))));
+  return [make("h1", "", "Performance"), make("div", "prose",
+    card(rows),
+    make("h2", "", "How a decision is made"),
+    make("p", "", "An AI model reads the invoice, looks up the order and vendor, and runs five checks. "
+      + "Fixed rules in code then re-check the critical facts and can only make the decision stricter."),
+    make("h2", "", "About these figures"),
+    make("p", "", data.note),
+    make("p", "", "All companies, accounts and invoices are synthetic, and bank details are masked. Some "
+      + "safeguards were added after a first run on these same invoices showed what was missed, so these "
+      + "figures are not a test on unseen data. That test has not been run yet."),
+    make("p", "", "stampp is a portfolio project, not a payment product."))];
 }
-for (const name of Object.keys(FOLDERS)) folder("filters", name);
-for (const name of Object.keys(VIEWS)) folder("views", name);
-document.querySelector('[data-view="performance"]').onclick = () => show("performance");
-$("search").addEventListener("input", drawList);
-show("queue");
-drawList();
+
+const PAGES = { dashboard, invoices, invoice, performance };
+
+function draw() {
+  $("page").replaceChildren(...PAGES[state.view]().filter(Boolean));
+  const names = { dashboard: "Dashboard", invoices: "Invoices", performance: "Performance" };
+  $("crumbs").replaceChildren(...(state.view === "invoice"
+    ? [button("", () => go({ view: "invoices" }), "Invoices"), "/",
+      make("b", "num", byName(state.name).number ?? "No number")]
+    : [make("b", "", names[state.view])]));
+  const section = state.view === "invoice" ? "invoices" : state.view;
+  for (const b of document.querySelectorAll("[data-view]")) {
+    if (b.dataset.view === section && !state.filter) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  }
+  for (const b of document.querySelectorAll("[data-filter]")) {
+    b.setAttribute("aria-pressed", section === "invoices" && b.dataset.filter === state.filter);
+  }
+}
+
+$("total-count").textContent = data.cases.length;
+for (const [name, matches] of Object.entries(VIEWS)) {
+  const b = button("", () => go({ view: "invoices", filter: name, page: 0, query: "" }),
+    make("span", "", name), make("span", "count num", String(data.cases.filter(matches).length)));
+  b.dataset.filter = name;
+  $("filters").append(make("li", "", b));
+}
+for (const b of document.querySelectorAll("[data-view]")) {
+  b.onclick = () => go({ view: b.dataset.view, filter: null, page: 0, query: "" });
+}
+draw();
 </script>
 </body>
 </html>

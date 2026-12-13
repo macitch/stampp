@@ -93,6 +93,7 @@ def _case(run: CaseRun) -> dict[str, JsonValue]:
         "vendor": invoice.get("vendor_name"),
         "number": invoice.get("invoice_number"),
         "issued": invoice.get("issue_date"),
+        "due": invoice.get("due_date"),
         "total": invoice.get("total"),
         "currency": invoice.get("currency"),
         "name": run.case.name,

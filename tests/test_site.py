@@ -82,6 +82,7 @@ def test_each_invoice_is_presented_as_an_invoice_not_as_a_test_name(tmp_path: Pa
     assert case["number"].startswith("INV-") and case["currency"] == "EUR" and case["total"]
     assert case["title"] == "Matches the order"
     assert case["issued"].startswith("2026-")
+    assert case["due"].startswith("202")
 
 
 def test_every_case_has_a_written_title() -> None:
