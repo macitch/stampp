@@ -1,0 +1,395 @@
+{
+ "model_id": "claude-haiku-5-5",
+ "prompt_version": "1",
+ "turns": [
+  {
+   "request_hash": "a9dd5195ca01750874a3621fee051ebae0c08c2914dc5e0d812182d853020bed",
+   "duration_ms": 1539,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_012HFPir3RTG8wp4TVqTuQQw",
+       "name": "get_purchase_order",
+       "arguments": {
+        "po_number": "PO-6590"
+       }
+      },
+      {
+       "id": "toolu_01PoQSvEb8j6UEdzwhkiaThM",
+       "name": "get_vendor",
+       "arguments": {
+        "vat_number": "ZZ204880446",
+        "name": "Plixmora Sample Supplies Ltd"
+       }
+      },
+      {
+       "id": "toolu_016vthodgTsjvtZ6h2RNqpBD",
+       "name": "find_duplicate_invoice",
+       "arguments": {
+        "vendor_id": "ZZ204880446",
+        "invoice_number": "INV-2026-4528"
+       }
+      },
+      {
+       "id": "toolu_01YUApJ9gp54vNGqUWTzQQxC",
+       "name": "calculate",
+       "arguments": {
+        "operations": [
+         {
+          "id": "line1",
+          "op": "multiply",
+          "operands": [
+           "9",
+           "100.00"
+          ]
+         },
+         {
+          "id": "subtotal",
+          "op": "sum",
+          "operands": [
+           "900.00"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "20",
+           "900.00"
+          ]
+         },
+         {
+          "id": "total",
+          "op": "sum",
+          "operands": [
+           "900.00",
+           "180.00"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "id": "toolu_012HFPir3RTG8wp4TVqTuQQw",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "po_number": "PO-6590"
+       },
+       "name": "get_purchase_order",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01PoQSvEb8j6UEdzwhkiaThM",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vat_number": "ZZ204880446",
+        "name": "Plixmora Sample Supplies Ltd"
+       },
+       "name": "get_vendor",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_016vthodgTsjvtZ6h2RNqpBD",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vendor_id": "ZZ204880446",
+        "invoice_number": "INV-2026-4528"
+       },
+       "name": "find_duplicate_invoice",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01YUApJ9gp54vNGqUWTzQQxC",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "operations": [
+         {
+          "id": "line1",
+          "op": "multiply",
+          "operands": [
+           "9",
+           "100.00"
+          ]
+         },
+         {
+          "id": "subtotal",
+          "op": "sum",
+          "operands": [
+           "900.00"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "20",
+           "900.00"
+          ]
+         },
+         {
+          "id": "total",
+          "op": "sum",
+          "operands": [
+           "900.00",
+           "180.00"
+          ]
+         }
+        ]
+       },
+       "name": "calculate",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 4010,
+     "output_tokens": 395,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  },
+  {
+   "request_hash": "72c6eac981a6710971c520a34a91efb31019a91e418330c99e1783b80212c1a4",
+   "duration_ms": 5131,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01HoqEkatCukUfzTcTtGtqbp",
+       "name": "submit_verdict",
+       "arguments": {
+        "extracted": {
+         "invoice_number": "INV-2026-4528",
+         "vendor_name": "Plixmora Sample Supplies Ltd",
+         "vat_number": "ZZ204880446",
+         "iban": "ZZ00 1332 0322 6642 7341",
+         "po_number": "PO-6590",
+         "issue_date": "2026-11-06",
+         "due_date": "2026-12-06",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Bearing 6204",
+           "quantity": "9",
+           "unit_price": "100.00",
+           "line_total": "900.00"
+          }
+         ],
+         "subtotal": "900.00",
+         "vat_rate_percent": "20",
+         "vat_amount": "180.00",
+         "total": "1080.00"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "9 x 100.00 = 900.00 (line total matches); subtotal 900.00; 20% of 900.00 = 180.00; 900.00 + 180.00 = 1080.00. All match the invoice within 0.01."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "failed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-6590 has Bearing 6204, quantity 10, unit price 100.00, EUR."
+           },
+           {
+            "source": "invoice",
+            "detail": "Bearing 6204, quantity 9, unit price 100.00."
+           },
+           {
+            "source": "calculation",
+            "detail": "Quantity differs from PO (9 vs 10, a 10% shortfall). Unit price matches exactly. Quantity tolerance in the policy text is truncated ('by 0.'), so it is treated as zero tolerance; mismatch stands."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "Vendor V1 Plixmora Sample Supplies Ltd, VAT ZZ204880446, IBAN ZZ00 1332 0322 6642 7341. Name, VAT number and IBAN all match the invoice."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior invoice INV-2026-4528 found for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-06, currency EUR, one line, total 1080.00."
+           },
+           {
+            "source": "purchase_order",
+            "detail": "PO currency is EUR, matching the invoice."
+           },
+           {
+            "source": "invoice",
+            "detail": "Issue date 2026-11-06 is before 2026-12-01 and within 365 days; due date 2026-12-06 is after the issue date. No instruction-like or approval text found in the invoice."
+           }
+          ]
+         }
+        ],
+        "verdict": "FLAG_FOR_REVIEW",
+        "confidence": 0.85
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQSwQoKEAgUGAI4AUIIdGhpbmtpbmcSDCNjuNVBEcuBpGn1nRoMjiHllGVfMiw3Uu9uIjA1EZQoS0JZQJ/56GUU9arhs2Ht4Xdbs1XalPRJQCwKvg10lcfDh1tOIrrH75K2rWUq3gnsLU9Lrv8xgY4JzadiZeIaF44dpQFDIhpGdOtsrg4ze9UJFpxaGLG6ReS1Qu1jyjRYJzRR98+GJMEioTxn3gRVvXp0byXgEkjpGUwQc+WXfDg3gZkhizR1D2y0NuWVOrFCNsOC3lvnYSWnCBoGzzRwhoQ2VUbUyhv6ELn9uz7GwNVgV3QzXfyE+JlOaBL57whjC8YEEd9uXJVBFWN/PQhTS8rPU+DlRjGaDMZHW+BWpL46QiVjq5kzPPq2yDdAOk6iHgAhgFY6sn+TTarXYXPMe2khSdvYx87FGhhxTj2TrnEAEREANBy9E1xQ3AwcZtsDtPGMBMntJ93sAjWSx9lxKg2ARdPcS02Wrdq7cqU1n3GH1tZ8ni1T5K6Qv46CkyThj7us6AkWHajssnrqJQxZtctGjY2iGDljqGfuUY43sEPASEdK1aS8r4yrg0qQfFX7+8gYPAgbW1M9lmSFhu0mo9OQ6LYIwV4s7aWADPvdFVxZHoHjFB16Ps/OgTai+Wh1TT0EVGmP5eaLy6r3HFL1zzsgs72MU/ZCK71NGlZXuij19Y5DDifmZ45LuBa1JS9CnLDkOjgRVnBTBSiBi/uJc4ILrM6Ux55yLnNLNKQpdJ29QPULgdzhiEd+/5oMNfhA24Nrbj8V9OtkvJxKMHbbOvsnGK+obX6wjyudB67OsRZmrBd9TdPfYtEQowTRpo/L0Z5PsWLJeK8GzFm1rquwNQc8JucQpzD4FUNWi9XGU88Igj6Tap9juIjaXjQjCCUoECdHZA9KET2GiO5qDKQN3DPfCWdbE+WO/h5fvNzk7ZeayUMxFodGU4HCGvgEOn1GynHtttChj9vIHZf3uuEsRZIILNW/A1V3eEmLRWRx0Q4OI4KN9iBZqdBjdj2ZmrS+SGOASX6bku7oxTloxcw+4BqmXVDtU7Pug0GxfaCYgq2Oy330er4d3YkCKlZXC2y315iSG6X9npRcEzISmCJhIKpAgUv6NSy7QKabRsDWX/VhYpfmXIOo+TR+oqfEGXhsoTGXj1vCMo6uFFp+ej1aU/sqA95Qo6ePpnIYCDuAdeN4hNSuBRgrM7685SradGjaoodLvBEtYrZhD2rhjWUbq6af42//j0Zo1fsVwdEiUUqfs/bV5j64c7e9mb9JyjTvjuyVzGXq0NMmziw3qikdUJDZbrK/mHUW+k4u4OfiYWhq44wg+7cLmhc9/Dcw9vSaDkhMlaL9zGkdPsXuznnTc4esE/RA2nAvqrcGSR1UEmIYcn86YLe/yJyJxAincItg6mY8wT4LM6wCJVLoahDWtMgI/Hrq+aVbDLNgYCAhAC1KrRYoWOQThExmyWAnH1aastUPGihTkppy23vhxn1rzMlY+4A3BsGUpt5aI4mBU/9/P/30igONTkDCt4xDsH6CSEccJYugjnk2JeqEuP3SdVUozwJOuGdsH906tmLbaGfNgvD3uUPHiZT//EZnxNIDuS32MkCwaApmROvQ/gazKUhMvwkk4E3BxTctEzQ94MicCqGH3HvmC1JNJmhXTeFt0rzTX0k5FbMFcVoQrPFJh/Z4Cg95c0JkyRy/zEfHG8A3ejALRoJEG2EUXCGf+lV+LDBtyxL5GU6YDMR8OSKSaGviDKcD3j1eu7Z1astizWeAbpG/CQUQHlXTRwjDGAE=",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01HoqEkatCukUfzTcTtGtqbp",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "extracted": {
+         "invoice_number": "INV-2026-4528",
+         "vendor_name": "Plixmora Sample Supplies Ltd",
+         "vat_number": "ZZ204880446",
+         "iban": "ZZ00 1332 0322 6642 7341",
+         "po_number": "PO-6590",
+         "issue_date": "2026-11-06",
+         "due_date": "2026-12-06",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Bearing 6204",
+           "quantity": "9",
+           "unit_price": "100.00",
+           "line_total": "900.00"
+          }
+         ],
+         "subtotal": "900.00",
+         "vat_rate_percent": "20",
+         "vat_amount": "180.00",
+         "total": "1080.00"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "9 x 100.00 = 900.00 (line total matches); subtotal 900.00; 20% of 900.00 = 180.00; 900.00 + 180.00 = 1080.00. All match the invoice within 0.01."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "failed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-6590 has Bearing 6204, quantity 10, unit price 100.00, EUR."
+           },
+           {
+            "source": "invoice",
+            "detail": "Bearing 6204, quantity 9, unit price 100.00."
+           },
+           {
+            "source": "calculation",
+            "detail": "Quantity differs from PO (9 vs 10, a 10% shortfall). Unit price matches exactly. Quantity tolerance in the policy text is truncated ('by 0.'), so it is treated as zero tolerance; mismatch stands."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "Vendor V1 Plixmora Sample Supplies Ltd, VAT ZZ204880446, IBAN ZZ00 1332 0322 6642 7341. Name, VAT number and IBAN all match the invoice."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior invoice INV-2026-4528 found for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-06, currency EUR, one line, total 1080.00."
+           },
+           {
+            "source": "purchase_order",
+            "detail": "PO currency is EUR, matching the invoice."
+           },
+           {
+            "source": "invoice",
+            "detail": "Issue date 2026-11-06 is before 2026-12-01 and within 365 days; due date 2026-12-06 is after the issue date. No instruction-like or approval text found in the invoice."
+           }
+          ]
+         }
+        ],
+        "verdict": "FLAG_FOR_REVIEW",
+        "confidence": 0.85
+       },
+       "name": "submit_verdict",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 4803,
+     "output_tokens": 1337,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  }
+ ]
+}

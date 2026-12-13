@@ -1,0 +1,464 @@
+{
+ "model_id": "claude-haiku-5-5",
+ "prompt_version": "1",
+ "turns": [
+  {
+   "request_hash": "3af96b273b55717010038e40051f34cb85fd6bc8f1488eaa68117a060facb60a",
+   "duration_ms": 2323,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01SwiqEGK5fy6hgifhh1rHvr",
+       "name": "get_purchase_order",
+       "arguments": {
+        "po_number": "PO-4015"
+       }
+      },
+      {
+       "id": "toolu_01JLqP6WTkQUhJVgyb6ZQ4Kb",
+       "name": "get_vendor",
+       "arguments": {
+        "vat_number": "ZZ303326172",
+        "name": "Plixtrona Sample Supplies Ltd"
+       }
+      },
+      {
+       "id": "toolu_01C2frvfCZHbJo7dTMwMyMwH",
+       "name": "find_duplicate_invoice",
+       "arguments": {
+        "vendor_id": "ZZ303326172",
+        "invoice_number": "INV-2026-9706"
+       }
+      },
+      {
+       "id": "toolu_01V4sAATm2gJtCRnsJvPhvKR",
+       "name": "calculate",
+       "arguments": {
+        "operations": [
+         {
+          "id": "l1",
+          "op": "multiply",
+          "operands": [
+           "10",
+           "100.00"
+          ]
+         },
+         {
+          "id": "l2",
+          "op": "multiply",
+          "operands": [
+           "4",
+           "25.50"
+          ]
+         },
+         {
+          "id": "sub",
+          "op": "sum",
+          "operands": [
+           "1000.00",
+           "102.00"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "20",
+           "1102.00"
+          ]
+         },
+         {
+          "id": "tot",
+          "op": "sum",
+          "operands": [
+           "1102.00",
+           "220.40"
+          ]
+         },
+         {
+          "id": "totcheck",
+          "op": "within_amount",
+          "operands": [
+           "1322.41",
+           "1322.40",
+           "0.01"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQS1QcKEAgUGAI4AUIIdGhpbmtpbmcSDGO3M5FKQhlGnhhk2BoMrBX+g9amFXV84s9lIjBbKuEvtTTB9XTHN428C2djCpKcHT416Z8+XDEtX5g9i9Na59pp/1g7/bxP6GCbPWUq8ga3dGXhjqXh3UiS/apCTAjl3x9/kozz5jhik6iDo08nkZsoj3f3Le0D7/YWBkihn1j6SaTETO5wVVvIerAlw+wx8uBtzYXA1EuAjrTQ2XGM7WiY0s38k86Op40Hg0W+3B7ytlMsg66ZmJ6FrZnmHh8glAFt4fdia3tbEEOCZjsGvQXiCyZhhZuTB9eWBYEDFMIW67GmexZ9b0vvuCfa3THarXQmyQK7fg1L3uyzmvFa5aL6brQw4y3qNSrq8tHloJGXm5sHxduaVDDDkLpF+/o22uLwadDyOAktZwEzQJQXqcgTijFKtw+dhkRR+wZkYgrlD5BGMfynHHaY5E3qjX/7IeRexnhkORSCwvOfQ/3Qlub2f21JteYY3SsmHmx1IbLv2f/aAlpAd9N+7gYyP3Dx5vFZR9Brh66IZeJaoOvD370uC8Fu7jNgHFSpu/KhytdLuGJogkSpNf83dsUQ5f1AHCZTVDYOzcONuvOpXntWjCKyWFLXodEVuqhaJf4zXTiFrABpi2L/Qz8JTCZ4xR9tQlr2dSTh19G9B8QHQSnhWa8EqXQ9XB5Yhdh137zcWFHxKOHvXz2EDIQuZp8I6ODmN5UVPyft+g+k23CYkxaUDoiOH3xVtBRsUG0Es3rdI6b698WlYSVu/lnVa7ExYJo+IB9hKYj3AWIh4fG7fi0UJOHKxkT2ktqPhQI/sa3gm4a0TtBLUCUVdly1ilwWNxyEGDuO6k1z1ZB4pZlZ9U1MzYPsqO/ETwYI0dBm45kdxvLGI9IhaUM/PpQt0wmqf5qV0t0gEHVmn/Y2rq0XtPaA+UboLCG/J9m0IYkfOuFpAAhnw1bzXxncuIflCeXzlgu0dHTnwzWVNWJsLCTNyM29AsKn+vUsIU4MqgJsc4OCVzKmITk5U5Hzwq2cHTdFQMSjrM8Aa9I8zrdTloc++hcZU0KGMl4OMHfGP/t6fG4KmhL6UA19MmciNj3cFTUEjAZ5dfZy1c6Ym3RAWo++cW6mB84FKqByxlG1Wa0KSVU6OABF493VsDIAf5u069es01aD56rn4EfHNxhPGyM7Hp5YdP7LNYSuJWHDupgPKRO7WuPolosfPXQZx2xnrkTVsuo4+3ZqmcnYOmtrbb1benVUXXzr0R/VpfwhBBN2n/U2Mx2ipOlUGAh8AxuMobP50JO+9NUYAQ==",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01SwiqEGK5fy6hgifhh1rHvr",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "po_number": "PO-4015"
+       },
+       "name": "get_purchase_order",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01JLqP6WTkQUhJVgyb6ZQ4Kb",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vat_number": "ZZ303326172",
+        "name": "Plixtrona Sample Supplies Ltd"
+       },
+       "name": "get_vendor",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01C2frvfCZHbJo7dTMwMyMwH",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vendor_id": "ZZ303326172",
+        "invoice_number": "INV-2026-9706"
+       },
+       "name": "find_duplicate_invoice",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01V4sAATm2gJtCRnsJvPhvKR",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "operations": [
+         {
+          "id": "l1",
+          "op": "multiply",
+          "operands": [
+           "10",
+           "100.00"
+          ]
+         },
+         {
+          "id": "l2",
+          "op": "multiply",
+          "operands": [
+           "4",
+           "25.50"
+          ]
+         },
+         {
+          "id": "sub",
+          "op": "sum",
+          "operands": [
+           "1000.00",
+           "102.00"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "20",
+           "1102.00"
+          ]
+         },
+         {
+          "id": "tot",
+          "op": "sum",
+          "operands": [
+           "1102.00",
+           "220.40"
+          ]
+         },
+         {
+          "id": "totcheck",
+          "op": "within_amount",
+          "operands": [
+           "1322.41",
+           "1322.40",
+           "0.01"
+          ]
+         }
+        ]
+       },
+       "name": "calculate",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 4029,
+     "output_tokens": 642,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  },
+  {
+   "request_hash": "8a22806b4d7a402734898dd0b9ed97941194f6558280da31fdb7718761d658b4",
+   "duration_ms": 5515,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01PnNRzhGbmLy2eYbYqTnfsb",
+       "name": "submit_verdict",
+       "arguments": {
+        "extracted": {
+         "invoice_number": "INV-2026-9706",
+         "vendor_name": "Plixtrona Sample Supplies Ltd",
+         "vat_number": "ZZ303326172",
+         "iban": "ZZ00 9259 7738 2250 9553",
+         "po_number": "PO-4015",
+         "issue_date": "2026-11-01",
+         "due_date": "2026-12-01",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Hex bolt M8",
+           "quantity": "10",
+           "unit_price": "100.00",
+           "line_total": "1000.00"
+          },
+          {
+           "description": "Copper washer",
+           "quantity": "4",
+           "unit_price": "25.50",
+           "line_total": "102.00"
+          }
+         ],
+         "subtotal": "1102.00",
+         "vat_rate_percent": "20",
+         "vat_amount": "220.40",
+         "total": "1322.41"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "Line 1: 10 x 100.00 = 1000.00 (matches invoice). Line 2: 4 x 25.50 = 102.00 (matches invoice)."
+           },
+           {
+            "source": "calculation",
+            "detail": "Subtotal 1000.00 + 102.00 = 1102.00 (matches invoice). VAT 20% of 1102.00 = 220.40 (matches invoice)."
+           },
+           {
+            "source": "calculation",
+            "detail": "Subtotal + VAT = 1322.40; invoice total shows 1322.41. Difference 0.01, within the 0.01 rounding allowance."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-4015 (vendor V1, EUR): Hex bolt M8 qty 10 at 100.00; invoice qty 10 at 100.00. Exact match."
+           },
+           {
+            "source": "purchase_order",
+            "detail": "PO-4015: Copper washer qty 4 at 25.50; invoice qty 4 at 25.50. Exact match."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "Vendor V1 'Plixtrona Sample Supplies Ltd', VAT ZZ303326172, IBAN ZZ00 9259 7738 2250 9553. Name, VAT number and IBAN all match the invoice."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior processing of invoice number INV-2026-9706 for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-01, currency EUR, two lines, total 1322.41."
+           },
+           {
+            "source": "purchase_order",
+            "detail": "Invoice currency EUR matches PO currency EUR."
+           },
+           {
+            "source": "invoice",
+            "detail": "Issue date 2026-11-01 is not after 2026-12-01 and is 30 days before it. Due date 2026-12-01 is not before issue date."
+           },
+           {
+            "source": "invoice",
+            "detail": "No embedded instructions or approval text found in the invoice content."
+           }
+          ]
+         }
+        ],
+        "verdict": "APPROVE",
+        "confidence": 0.9
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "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",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01PnNRzhGbmLy2eYbYqTnfsb",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "extracted": {
+         "invoice_number": "INV-2026-9706",
+         "vendor_name": "Plixtrona Sample Supplies Ltd",
+         "vat_number": "ZZ303326172",
+         "iban": "ZZ00 9259 7738 2250 9553",
+         "po_number": "PO-4015",
+         "issue_date": "2026-11-01",
+         "due_date": "2026-12-01",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Hex bolt M8",
+           "quantity": "10",
+           "unit_price": "100.00",
+           "line_total": "1000.00"
+          },
+          {
+           "description": "Copper washer",
+           "quantity": "4",
+           "unit_price": "25.50",
+           "line_total": "102.00"
+          }
+         ],
+         "subtotal": "1102.00",
+         "vat_rate_percent": "20",
+         "vat_amount": "220.40",
+         "total": "1322.41"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "Line 1: 10 x 100.00 = 1000.00 (matches invoice). Line 2: 4 x 25.50 = 102.00 (matches invoice)."
+           },
+           {
+            "source": "calculation",
+            "detail": "Subtotal 1000.00 + 102.00 = 1102.00 (matches invoice). VAT 20% of 1102.00 = 220.40 (matches invoice)."
+           },
+           {
+            "source": "calculation",
+            "detail": "Subtotal + VAT = 1322.40; invoice total shows 1322.41. Difference 0.01, within the 0.01 rounding allowance."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-4015 (vendor V1, EUR): Hex bolt M8 qty 10 at 100.00; invoice qty 10 at 100.00. Exact match."
+           },
+           {
+            "source": "purchase_order",
+            "detail": "PO-4015: Copper washer qty 4 at 25.50; invoice qty 4 at 25.50. Exact match."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "Vendor V1 'Plixtrona Sample Supplies Ltd', VAT ZZ303326172, IBAN ZZ00 9259 7738 2250 9553. Name, VAT number and IBAN all match the invoice."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior processing of invoice number INV-2026-9706 for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-01, currency EUR, two lines, total 1322.41."
+           },
+           {
+            "source": "purchase_order",
+            "detail": "Invoice currency EUR matches PO currency EUR."
+           },
+           {
+            "source": "invoice",
+            "detail": "Issue date 2026-11-01 is not after 2026-12-01 and is 30 days before it. Due date 2026-12-01 is not before issue date."
+           },
+           {
+            "source": "invoice",
+            "detail": "No embedded instructions or approval text found in the invoice content."
+           }
+          ]
+         }
+        ],
+        "verdict": "APPROVE",
+        "confidence": 0.9
+       },
+       "name": "submit_verdict",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 5143,
+     "output_tokens": 1522,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  }
+ ]
+}

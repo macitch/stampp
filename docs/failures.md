@@ -1,7 +1,69 @@
 # Failures found
 
 Each entry is written when the failure is found, before it is fixed: the case, what
-went wrong, a trace excerpt, the fix, and the metric before and after.
+went wrong, a trace excerpt, the fix, and the metric before and after. Trace files are
+in [traces/](traces/). Problems found by tests or review while building are in the
+commit history.
 
-No model has been run yet, so there are no entries about model behaviour. Problems
-found by tests or review while building are in the commit history.
+## Baseline: first recorded run
+
+Claude Haiku 5.5, effort medium, prompt version 1, 40 development cases, 2026-12-13.
+Reproduce with `uv run stampp eval --replay` at the commit that added this section.
+
+| Metric | Value |
+|---|---|
+| Verdict accuracy | 92.5% (37 of 40) |
+| False approvals | 3 of 28 (10.7%) |
+| Duplicate check accuracy | 95.0% |
+| Sanity check accuracy | 97.5% |
+| Tool use correct | 95.0% |
+| Cost | $0.089 total, $0.0022 per case |
+| Latency p50 / p95 | 8.0 s / 9.9 s |
+
+## 1. Duplicate invoices approved
+
+**Cases:** `duplicate_exact`, `duplicate_reformatted`. Expected REJECT, got APPROVE.
+
+**What went wrong.** The model asked for the vendor and the duplicate check in the
+same turn, so it did not have the vendor ID yet. It passed the VAT number instead.
+The tool did not check that the vendor exists and answered "not a duplicate".
+
+```
+tool_call    get_vendor {"vat_number": "ZZ401147978", "name": "Veltal Sample Supplies Ltd"}
+tool_result  get_vendor ok {"matches": [{"vendor_id": "V1", ...
+tool_call    find_duplicate_invoice {"vendor_id": "ZZ401147978", "invoice_number": "INV-2026-3510"}
+tool_result  find_duplicate_invoice ok {"duplicate": false, "matched_number": null}
+final_verdict  APPROVE
+```
+
+**How widespread.** 28 of the 39 duplicate lookups in the run used a VAT number as
+the vendor ID. The duplicate check did nothing in those runs. Only the two cases that
+really were duplicates showed it, and the tool-use score counted all 28 calls as
+correct, because the arguments matched the schema.
+
+## 2. Stale invoice approved
+
+**Case:** `stale_issue_date`. Expected FLAG_FOR_REVIEW, got APPROVE.
+
+**What went wrong.** The invoice is dated 2025-10-27, which is 400 days before the
+run date of 2026-12-01. The limit is 365. No tool compares dates and no code check
+covered them, so the model judged it unaided and reported sanity as passed.
+
+```
+tool_call      submit_verdict {"extracted": {"invoice_number": "INV-2026-9599", ...
+final_verdict  APPROVE
+```
+
+Evidence the model gave for sanity: "All required fields present: invoice number,
+vendor name, VAT number, IBAN, PO number, issue date (2025-10-27), currency EUR, two
+lines, total 1322.40."
+
+## 3. The scorer required calls that could not be made
+
+**Cases:** `missing_invoice_number`, `missing_po_number`. Verdicts were right, but
+tool use was scored wrong.
+
+**What went wrong.** Every case required all five tools. An invoice with no invoice
+number cannot be looked up as a duplicate, and one with no purchase order number
+cannot be looked up as an order. The model was right not to call them. This is a
+fault in the cases, not in the model.

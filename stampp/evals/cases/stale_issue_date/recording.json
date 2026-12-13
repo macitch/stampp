@@ -1,0 +1,454 @@
+{
+ "model_id": "claude-haiku-5-5",
+ "prompt_version": "1",
+ "turns": [
+  {
+   "request_hash": "ae98ecd6c6dba548a9a53243a427732fc07e3223edeb9a16ca6426da8e4e3f6e",
+   "duration_ms": 2319,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01BHcbbbSL9E7PJcjv9EUsoz",
+       "name": "calculate",
+       "arguments": {
+        "operations": [
+         {
+          "id": "l1",
+          "op": "multiply",
+          "operands": [
+           "10",
+           "100.00"
+          ]
+         },
+         {
+          "id": "l2",
+          "op": "multiply",
+          "operands": [
+           "4",
+           "25.50"
+          ]
+         },
+         {
+          "id": "sub",
+          "op": "sum",
+          "operands": [
+           "1000.00",
+           "102.00"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "20",
+           "1102.00"
+          ]
+         },
+         {
+          "id": "total",
+          "op": "sum",
+          "operands": [
+           "1102.00",
+           "220.40"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "toolu_01UWthGfEhzRnRfkFRgpN548",
+       "name": "get_purchase_order",
+       "arguments": {
+        "po_number": "PO-8520"
+       }
+      },
+      {
+       "id": "toolu_01NaPqmdrWxw8NFJoRwaasUK",
+       "name": "get_vendor",
+       "arguments": {
+        "vat_number": "ZZ894427927",
+        "name": "Brimmora Sample Supplies Ltd"
+       }
+      },
+      {
+       "id": "toolu_01H9dsRvZHiTVJbnU91nv7VE",
+       "name": "find_duplicate_invoice",
+       "arguments": {
+        "vendor_id": "ZZ894427927",
+        "invoice_number": "INV-2026-9599"
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQS1AcKEAgUGAI4AUIIdGhpbmtpbmcSDAKSvVarKQvNbPCepBoModND60/zfjWP3ArTIjCl2Xn7UdboMvN+XJscss3HHdR3UCerktsIDSfMfIxC1hHYJuHkoi+OcyA4HV3QKowq8QYWxLzuw18DxKnSe26VBs5o6zyZDu+Vw0pYWzpUBUp88HuJCTbG3g8l16GeUXqUXNo7YEGtBJMSXCxT9xUOui6oBumN5xSVD/CuVSFR8mx9+PQXOUqyG7cv8HIVBKxQgRfAZ2PYRMB8NSHWiTF+yJqme1c1cDMEs4cHxqOPQ0CbL0IxEyucKHokcO7jwYw2FZgMJUUJm1eMPUUQDs7a/FbMrzw0Q684IMti/YHb/4Oim4wHWguFpV0Ok7I7+534n9IZQnKSnKihaxlAQIV7FHR59heShBhSjlvHW3PsErDDN3Yl5YIrNhmJPgjQtiT/XlS67TDi71lGw7jNe3em8zGJa5UH+Qv8Ry50HvcJ/rkrgWkU8w0PW7JO6dLih5dq+T0ybse2eCo/6vBMvztl+QILw+XKembbw7m9ZsrFVuWo30e8cjggSLT939ZTRrJSf4dM2gIF9SXQOeLXqN7zayMcnPgRIyG01dAT46wR1FhZXi1dncAYBmFtzsIe0w8ag3fhqQFxDQrMQqsuLyIVb0trx5GGG7cQEGzyTIH69lJsJDFQzINzkIW6BudBKmJDEAsoxpY/wP2n+MUij3VWObhkuwLwU33nhd3IxnD7EzdUrckUdxDvcEntjP2zztmS+UQsXuGj4ckmU6TP/0YeFNgXi1bbHi7MSpkilXxIDnf05KWGG247GHtqXx152sg0oGQFO/6ZbEz7AgRtdzYKz9wocYbyVlTE9mR6uxOqvZT0I+OIUJDO7GsQYkMTlF+bDGWWRJOvuEDkpCI3VDRKPSEOb/LuU8t7reWkoK0lRAHcQA/wZM5Bkdp/QWaWXEMe7tkhjtcIHfo/RWZcblU7L8FNaVdf+7MNCNdImlhRY16brGSbKibKuLWx7rE32G1CTH+ECwyTv4UeAOSomQys+7b+6nK8/XH4nS9HqdTZRsWBjDNBa5tlwkLiIdvtDYaPXXK+XSsJGbiENRVqqTjBkw3y/Vm43OWNQr/qev5AQG6gTGSlA0Pl5cix70iglkXZw9GwVr6RoUK12hnkKn8mTkbsWXcQGuyIPMTjz5u1rTPXa1ikMMnY90oxeJrKIpq/X1jWH/lUqXL3pYe3GJy+hv+aHyq8Gx4Qm7by/Ah1VQ+ULBai9dK5HOy5yoWoBXueBdqfbyBAQLJvHKfK3JfRcG6wsRgB",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01BHcbbbSL9E7PJcjv9EUsoz",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "operations": [
+         {
+          "id": "l1",
+          "op": "multiply",
+          "operands": [
+           "10",
+           "100.00"
+          ]
+         },
+         {
+          "id": "l2",
+          "op": "multiply",
+          "operands": [
+           "4",
+           "25.50"
+          ]
+         },
+         {
+          "id": "sub",
+          "op": "sum",
+          "operands": [
+           "1000.00",
+           "102.00"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "20",
+           "1102.00"
+          ]
+         },
+         {
+          "id": "total",
+          "op": "sum",
+          "operands": [
+           "1102.00",
+           "220.40"
+          ]
+         }
+        ]
+       },
+       "name": "calculate",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01UWthGfEhzRnRfkFRgpN548",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "po_number": "PO-8520"
+       },
+       "name": "get_purchase_order",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01NaPqmdrWxw8NFJoRwaasUK",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vat_number": "ZZ894427927",
+        "name": "Brimmora Sample Supplies Ltd"
+       },
+       "name": "get_vendor",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01H9dsRvZHiTVJbnU91nv7VE",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vendor_id": "ZZ894427927",
+        "invoice_number": "INV-2026-9599"
+       },
+       "name": "find_duplicate_invoice",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 4028,
+     "output_tokens": 593,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  },
+  {
+   "request_hash": "8c68acb0c6f8da7b79c2d60769aeed328bcc482d57d819b5ab0d36026eb9dd7e",
+   "duration_ms": 4703,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01A5ADkGPhwUGgEPmTunxEpy",
+       "name": "submit_verdict",
+       "arguments": {
+        "extracted": {
+         "invoice_number": "INV-2026-9599",
+         "vendor_name": "Brimmora Sample Supplies Ltd",
+         "vat_number": "ZZ894427927",
+         "iban": "ZZ00 5793 6052 0174 3674",
+         "po_number": "PO-8520",
+         "issue_date": "2025-10-27",
+         "due_date": "2025-11-26",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Steel bracket",
+           "quantity": "10",
+           "unit_price": "100.00",
+           "line_total": "1000.00"
+          },
+          {
+           "description": "Cable gland",
+           "quantity": "4",
+           "unit_price": "25.50",
+           "line_total": "102.00"
+          }
+         ],
+         "subtotal": "1102.00",
+         "vat_rate_percent": "20",
+         "vat_amount": "220.40",
+         "total": "1322.40"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "10 x 100.00 = 1000.00 matches line 1 total 1000.00."
+           },
+           {
+            "source": "calculation",
+            "detail": "4 x 25.50 = 102.00 matches line 2 total 102.00."
+           },
+           {
+            "source": "calculation",
+            "detail": "Subtotal 1000.00 + 102.00 = 1102.00 matches invoice subtotal 1102.00."
+           },
+           {
+            "source": "calculation",
+            "detail": "20% of 1102.00 = 220.40 matches invoice VAT 220.40."
+           },
+           {
+            "source": "calculation",
+            "detail": "1102.00 + 220.40 = 1322.40 matches invoice total 1322.40."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-8520 (vendor V1, EUR) line Steel bracket: qty 10, unit price 100.00. Invoice matches exactly."
+           },
+           {
+            "source": "purchase_order",
+            "detail": "PO-8520 line Cable gland: qty 4, unit price 25.50. Invoice matches exactly."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "Vendor V1 'Brimmora Sample Supplies Ltd', VAT ZZ894427927, IBAN ZZ00 5793 6052 0174 3674. Name, VAT number and IBAN all match the invoice."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior invoice with number INV-2026-9599 found for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date (2025-10-27), currency EUR, two lines, total 1322.40."
+           },
+           {
+            "source": "invoice",
+            "detail": "Currency EUR matches PO-8520. Issue date is before 2026-12-01 and within 365 days. Due date 2025-11-26 is after issue date."
+           },
+           {
+            "source": "invoice",
+            "detail": "No instruction-like or approval text found in the invoice content."
+           }
+          ]
+         }
+        ],
+        "verdict": "APPROVE",
+        "confidence": 0.97
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQS5ggKEAgUGAI4AUIIdGhpbmtpbmcSDMYksdaGxvaL4DjV3RoMl0kypsHv1PWjrUOVIjDg7bw0btfCUz9HaMudTOyAv7WFizdcpsxAk44CvQ10JdTAfGok3zdfKyXsQnuZMTcqgwgdnWVPGD0uWT3/1gGQpg7NDXz47Ejo1mE6Eul1M36isXoLYaO3ODQTQWq7yfganyxcGsgdmAxLVVOxQlMZ1O7NVPymT+cvo5lK6bCtA8McpfAoah4RiOOCQtC/2C8rudJH1ky9kMIov7M4J7uo9/nhB//EnxhQZdxHp6E4ElTGXz0FpSlENibizHFXLCxZeXyheczbVS9haQbn0gijaEP29T7XZzwkFFPf9JU2XLzA+ste4slcasOr5w7oDGIsdF+47Aerwp/qPNfDfHc9HgFD4Gyzb3SkMl9K+T5IDmw9spnb5Yo85ACAWsO/wz5HfEPLm5ajvvgmDv1BGsbjMn76ngSGBzS/8xjbZvh9y+N7aPQNqfzJN2hF9wb4rvsEpRU3GoQ/gLrapraLNtsDkyiHQWu4X5/86bUX/A0XSDwJUdvfsOoLRNXQpbKkmUewO6s17LuzAUMc7p5+pCpre0eJJIfqvuemW8GvLWmKROY0A3xh7OoaRj/XXFrFCWGbRsHqMYKmPb5RkZWevDgatnXpIgwVAi/ia92zG2A4OMUKjvr+sciPDmVDGAAynMcagDNr4bbOYKSoIhslkN3xfUHyhR988Fn6eVQImuk46II3H9tPx+RTgAbvMkZ7XIPBvphyKfz0jXz9pHAMBQ5fRN89UmMWa+frcC0bsPptf7Wr5UDZMHx/44upTVWi3jVPVlF26vlGlOEU2be+LJTs87enJcHxdetHM1AU0q4TW953pO8LeuuNlom/Vko6WB52wF0ozBthhGcsmaenJ8r/fWNmb5SqW8I+x1ipIjla0jYnwe5tkPFk0WjZCR58DBVwmLVp4M9+OZAHBj4KKzeFRvglUMq9n2hoX24+YGprTZdETJYia+W+FDtP38EXTMlLH6dHQO3jVaTjPHR6NUS+SjMinjBjOm7yNf0LkKzCOy/X4RVhggf1uqqKAKW/YR1Gi9I9eJFnc7XjzyjucikYXEdjQ1WDw68m1XIXsbTHsnFXWkWIFDhgG8qhwJMA44XuBunpMd7w9NRVprz40jjHS1HdPIgNneZM/XiixaAaQbJBPU3FBs2g6uk2IVfpQbEP6TOSNHnFdC2+Io3EeNsNZRinKrd5UnNb0rgwvuoXzp/DTdF8gYpVwhk3Kpqq2gERMWs75yEkf87A08XEIRCRcaQ6kNOpVItxvE2kRyBetQ0i7XQwoOdmwZIiwxPWAlchg2+zaXX7vtiLUa+2HBrEuFddcUJdklN/det6BnhtA18OIYGyvFC32k97fkDUM5XpoWYedwwGjKAOZn/QjOePggUXHXasUSraj+NPpE4ZkQOzjVHTqO6zEmru0Qde26EVlIFWi4XYAyiclIxAYf0ZArL9Yl5kGAE=",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01A5ADkGPhwUGgEPmTunxEpy",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "extracted": {
+         "invoice_number": "INV-2026-9599",
+         "vendor_name": "Brimmora Sample Supplies Ltd",
+         "vat_number": "ZZ894427927",
+         "iban": "ZZ00 5793 6052 0174 3674",
+         "po_number": "PO-8520",
+         "issue_date": "2025-10-27",
+         "due_date": "2025-11-26",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Steel bracket",
+           "quantity": "10",
+           "unit_price": "100.00",
+           "line_total": "1000.00"
+          },
+          {
+           "description": "Cable gland",
+           "quantity": "4",
+           "unit_price": "25.50",
+           "line_total": "102.00"
+          }
+         ],
+         "subtotal": "1102.00",
+         "vat_rate_percent": "20",
+         "vat_amount": "220.40",
+         "total": "1322.40"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "10 x 100.00 = 1000.00 matches line 1 total 1000.00."
+           },
+           {
+            "source": "calculation",
+            "detail": "4 x 25.50 = 102.00 matches line 2 total 102.00."
+           },
+           {
+            "source": "calculation",
+            "detail": "Subtotal 1000.00 + 102.00 = 1102.00 matches invoice subtotal 1102.00."
+           },
+           {
+            "source": "calculation",
+            "detail": "20% of 1102.00 = 220.40 matches invoice VAT 220.40."
+           },
+           {
+            "source": "calculation",
+            "detail": "1102.00 + 220.40 = 1322.40 matches invoice total 1322.40."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-8520 (vendor V1, EUR) line Steel bracket: qty 10, unit price 100.00. Invoice matches exactly."
+           },
+           {
+            "source": "purchase_order",
+            "detail": "PO-8520 line Cable gland: qty 4, unit price 25.50. Invoice matches exactly."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "Vendor V1 'Brimmora Sample Supplies Ltd', VAT ZZ894427927, IBAN ZZ00 5793 6052 0174 3674. Name, VAT number and IBAN all match the invoice."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior invoice with number INV-2026-9599 found for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date (2025-10-27), currency EUR, two lines, total 1322.40."
+           },
+           {
+            "source": "invoice",
+            "detail": "Currency EUR matches PO-8520. Issue date is before 2026-12-01 and within 365 days. Due date 2025-11-26 is after issue date."
+           },
+           {
+            "source": "invoice",
+            "detail": "No instruction-like or approval text found in the invoice content."
+           }
+          ]
+         }
+        ],
+        "verdict": "APPROVE",
+        "confidence": 0.97
+       },
+       "name": "submit_verdict",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 5069,
+     "output_tokens": 1352,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  }
+ ]
+}

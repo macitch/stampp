@@ -1,0 +1,498 @@
+{
+ "model_id": "claude-haiku-5-5",
+ "prompt_version": "1",
+ "turns": [
+  {
+   "request_hash": "c134cbec72724357a0b908613c77bf6328eb2eeabda5e1e1c52db1ca8e4c5f2d",
+   "duration_ms": 2690,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_018pjqpNLX2M9Bz4yxgCbyvq",
+       "name": "get_purchase_order",
+       "arguments": {
+        "po_number": "PO-6090"
+       }
+      },
+      {
+       "id": "toolu_01QPTSCnZWc5WzztkQV6D4yP",
+       "name": "get_vendor",
+       "arguments": {
+        "vat_number": "ZZ401147978",
+        "name": "Veltal Sample Supplies Ltd"
+       }
+      },
+      {
+       "id": "toolu_01GHtbzSzrWYALkTvcQ5PntT",
+       "name": "find_duplicate_invoice",
+       "arguments": {
+        "vendor_id": "ZZ401147978",
+        "invoice_number": "INV-2026-3510"
+       }
+      },
+      {
+       "id": "toolu_01J7kjGiuAfKEFifymPu5tRS",
+       "name": "calculate",
+       "arguments": {
+        "operations": [
+         {
+          "id": "l1",
+          "op": "multiply",
+          "operands": [
+           "12",
+           "8.75"
+          ]
+         },
+         {
+          "id": "l2",
+          "op": "multiply",
+          "operands": [
+           "3",
+           "140.00"
+          ]
+         },
+         {
+          "id": "l3",
+          "op": "multiply",
+          "operands": [
+           "25",
+           "1.20"
+          ]
+         },
+         {
+          "id": "sub",
+          "op": "sum",
+          "operands": [
+           "105.00",
+           "420.00",
+           "30.00"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "20",
+           "555.00"
+          ]
+         },
+         {
+          "id": "tot",
+          "op": "sum",
+          "operands": [
+           "555.00",
+           "111.00"
+          ]
+         },
+         {
+          "id": "subchk",
+          "op": "within_amount",
+          "operands": [
+           "555.00",
+           "555.00",
+           "0.01"
+          ]
+         },
+         {
+          "id": "vatchk",
+          "op": "within_amount",
+          "operands": [
+           "111.00",
+           "111.00",
+           "0.01"
+          ]
+         },
+         {
+          "id": "totchk",
+          "op": "within_amount",
+          "operands": [
+           "666.00",
+           "666.00",
+           "0.01"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQS5QcKEAgUGAI4AUIIdGhpbmtpbmcSDAtNym3rdldCaEEqjRoMyKGUerMXIg5PxizpIjAh2ncMmobTvrDUAe5g5hsLOL8YcP3TtYfuWFT9fUDaLYtuc0K5r7e3Xg9BkH4fZT8qggfFUDjs6zid9aqiK7SIb8pnJmu8yQ/LzG/Pvdm6HlZJ8iPKr3pTDTrDLH2EIrrs2HIQ/C2Zed4yzWTdDXKFG6ZyXB4n6EaWg5nHTX1Mo+EO3BIFyXd9RUpsClFvsAeCTFcUb0OgwdXoFU78+oDu5zUgLRHd3P9Ibbk4ZHTqd6MvtaFiLlT/LGqHZuoRvzW1fruyU7rObuIT4i67nO3y5R/nPlMjJPPW+LppV1i2fLAEY5wDXPGgBTNSUpHooVo4TX3wzRm2lnoPanpF9utmFJ4a7eDFGWSSOJbpSQ+uil5tmtQeP0bcxlaGZcU/YF25NESIpVXAV6eyA6j2lO3rXp5W7oW+Rlz24TMAoTVw+QrrSNBXWvLu1bN7uiUyi3TFLktAUKYnDwtYFmeIrrNiij5L1N5RnuXHPA8+P/gjRBFKDmd44/YStZl4Tk8O17A5E1lN6AUNGncvlKnnMcDwfKG2dvNPS0AjSmz4ycmzRjsH7UJfiGZtJUU9XMPsj+be2uAcMkZ3SRw7yjZek+gn20KHh6vJe0PW9tI09/bZxGElUFVWdtZvFgeHEbCiD3siLLCi7sDq0XDCyzd63+MbNyyr8WDxeZWFpWC46lYWvhBByZFkjeYGeUAYHcYIz02TG9hsfReMrhNoQqXnwKR5LL3k8ykEq4WwGLJwGsc1yE6kxRi2LqDN+v0/5/nLtXlzOgX2Eq+bFwFnx4XM9W7L4wnNmRHv9o4VohELvnnhfFkPFtoSmYCfmZ2a4xC5mOvCDaVnRiE6pj5qd5IsUC8t9cySlb3uAcrps1y6xSGJLKVQ20tyB+SLmic9v+ja2BWqK4zabX2idQmWrTf2YOijBA6/WyCN4RKBG4kcexjut9a4kGMxw9ylSqaw8FOBI2YTJiwvI3cJlMiEYeP3Du33FARX7afUfHYXD0qg8EscXtdYwQQpBDCoJII3FMnE07bbQExFGNTxpc8/LeXAR4MrxxpUPZ4cM1dzxeruzthj4cF8YD5OEtAGb8mszpZBUDBPRoNq2ftpt5HEB9o1H6rpYMTp671th6NUyEWfVp5v1bBEgHVKFId6TYJV+TdCcZFWIsQ+99osFF6V+q9+YTc+3iFDxzIzEbdMY9787mlWlqYpiKX1FCbY8shobXiE8tMCdFXz1o3xhV2wLN4gITgIVFatkpodeFuG57tELrZg+Zvq6iADGAE=",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_018pjqpNLX2M9Bz4yxgCbyvq",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "po_number": "PO-6090"
+       },
+       "name": "get_purchase_order",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01QPTSCnZWc5WzztkQV6D4yP",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vat_number": "ZZ401147978",
+        "name": "Veltal Sample Supplies Ltd"
+       },
+       "name": "get_vendor",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01GHtbzSzrWYALkTvcQ5PntT",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vendor_id": "ZZ401147978",
+        "invoice_number": "INV-2026-3510"
+       },
+       "name": "find_duplicate_invoice",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01J7kjGiuAfKEFifymPu5tRS",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "operations": [
+         {
+          "id": "l1",
+          "op": "multiply",
+          "operands": [
+           "12",
+           "8.75"
+          ]
+         },
+         {
+          "id": "l2",
+          "op": "multiply",
+          "operands": [
+           "3",
+           "140.00"
+          ]
+         },
+         {
+          "id": "l3",
+          "op": "multiply",
+          "operands": [
+           "25",
+           "1.20"
+          ]
+         },
+         {
+          "id": "sub",
+          "op": "sum",
+          "operands": [
+           "105.00",
+           "420.00",
+           "30.00"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "20",
+           "555.00"
+          ]
+         },
+         {
+          "id": "tot",
+          "op": "sum",
+          "operands": [
+           "555.00",
+           "111.00"
+          ]
+         },
+         {
+          "id": "subchk",
+          "op": "within_amount",
+          "operands": [
+           "555.00",
+           "555.00",
+           "0.01"
+          ]
+         },
+         {
+          "id": "vatchk",
+          "op": "within_amount",
+          "operands": [
+           "111.00",
+           "111.00",
+           "0.01"
+          ]
+         },
+         {
+          "id": "totchk",
+          "op": "within_amount",
+          "operands": [
+           "666.00",
+           "666.00",
+           "0.01"
+          ]
+         }
+        ]
+       },
+       "name": "calculate",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 4046,
+     "output_tokens": 737,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  },
+  {
+   "request_hash": "a8d71c21569f658ab2257319493430a1ee8181b358a0cdc74508b1dc8878da90",
+   "duration_ms": 4777,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01GYejt8Ayt2hVV75yRuFyUz",
+       "name": "submit_verdict",
+       "arguments": {
+        "extracted": {
+         "invoice_number": "INV-2026-3510",
+         "vendor_name": "Veltal Sample Supplies Ltd",
+         "vat_number": "ZZ401147978",
+         "iban": "ZZ00 5750 3073 9457 1601",
+         "po_number": "PO-6090",
+         "issue_date": "2026-11-09",
+         "due_date": "2026-12-09",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Hex bolt M8",
+           "quantity": "12",
+           "unit_price": "8.75",
+           "line_total": "105.00"
+          },
+          {
+           "description": "Cable gland",
+           "quantity": "3",
+           "unit_price": "140.00",
+           "line_total": "420.00"
+          },
+          {
+           "description": "Steel bracket",
+           "quantity": "25",
+           "unit_price": "1.20",
+           "line_total": "30.00"
+          }
+         ],
+         "subtotal": "555.00",
+         "vat_rate_percent": "20",
+         "vat_amount": "111.00",
+         "total": "666.00"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "Line totals recomputed: 12 x 8.75 = 105.00; 3 x 140.00 = 420.00; 25 x 1.20 = 30.00. Sum of lines 555.00 matches invoice subtotal 555.00."
+           },
+           {
+            "source": "calculation",
+            "detail": "VAT 20% of 555.00 = 111.00, matches invoice VAT 111.00. Subtotal plus VAT = 666.00, matches invoice total 666.00."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-6090 (vendor V1, EUR) lines: Hex bolt M8 qty 12 at 8.75; Cable gland qty 3 at 140.00; Steel bracket qty 25 at 1.20. All invoice quantities and unit prices match exactly."
+           },
+           {
+            "source": "invoice",
+            "detail": "Invoice lines: 12 @ 8.75, 3 @ 140.00, 25 @ 1.20 match the PO."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "Vendor V1 'Veltal Sample Supplies Ltd', VAT ZZ401147978, IBAN ZZ00 5750 3073 9457 1601. Invoice name, VAT number and IBAN all match."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior processed invoice matching INV-2026-3510 for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-09, currency EUR, three lines, total 666.00. Currency matches PO (EUR). Issue date is before 2026-12-01 and within 365 days. Due date 2026-12-09 is after issue date. No instruction-like or approval text found in the invoice."
+           }
+          ]
+         }
+        ],
+        "verdict": "APPROVE",
+        "confidence": 0.97
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQS5wkKEAgUGAI4AUIIdGhpbmtpbmcSDMmORaHHY/NLe27V3hoMqCkh7UYMCRHsKGz8IjBLfTKw6Q8Fj+Bo8Dfel3vDJ0TL8U072cwTF9Uc6XAzkBBXaWYaBJcwEX7qL1xQ/3IqhAkNpXbwz76EGzg5Zvt64pVNYoeTUrgJoB7sdFeHG/o0Wve7fM8s9OrT2khF+eLWfhxgEKnJfqTaWPb71xlWhW0G6ibhpr7ly8CZWjsUm+naatdDfOcq7QFLzUncnopxNuApPSQe9XdIq9IvCzui97wpmvfUjpjttwJgR8CPtNVijznaRBuqXYKFDpcO6GbWjT7Z+7DOtt2/3fVpYPjbIPpbhv82rRJcWEP1pPV3Zj5h2R4Xn1A+d2gqtbyBry4FhkPAkJoFVWubLUvEx/KdwY/FuOW337lFnsfkZvzfZFhB8UgEiy07LK9/CXXrGvjUnnOVc0vLRwWZf8/YDBqY0IJ5uUhn0CyC4g+wRabYqCgvQsQJBkgcjN8hnYoPSWfV6mXmY3Cc3H3/GT28tm6MKBbQXtNGnPaym5eG1hHKEbpJduZTr0xW8vDZ48shzRNfZsudAw/o5Q2zUQMlJwjv9CriOqTyJUXaK60oLMZF4LDV3Ou5e02UqWoSprY+/dLQ4T4E4zRJZWR3h7o5IL4PZ5gx4xCtLoZWBfO+Mxfp3Z8nTwV6vg06UVa1ckmjKVOKZslLx+NqqxhDekX1sIlB6KlL77fWQyhUGGgHoIcHVIBLlaO39Lhx/ZJRUEXLF41fnnw9j36cbWTnIyl3hRIVH2ZWf61KR40eULPfVV2nwPUPxRt3B/15UiVhY/YI1kzysz51uq4VArbKns2nNBF9Sjzt0np4Z0A6tl1j9o7y/xkw7as4sATtRY479JoSPw4WE76QuktBoYrradRlZvhvKKqz/W/9RjAfdtWW/h9MIEfy0LiCqJm3gBA/gmGqrXFkpTwC86BGXUUbtKEj+e57iYajBNXYJ6daqYEpUOPUcfSO1GMeqdJb8I9UKSeB5SGQj2VDVBAXPnL9fGcCgAAQSSy8xMMfGsdZc4svruTJR0pxffN9elsTJ19vH03/bWRu2AEtzVtI474MJDJlkdqGffunofzgQaFAawgP8TRpqumwGHYnG3Hxf1fU6xfC4nYpvXf5+JQ+XauS1MnrSdOwHKnVjfRcHVWTqNxI44bMbMi1Coct98t/v6He183pEBBe3BFMwniXf5XYpn1xIS11cK1svtYiUDCiv0IAOyyICL8S8xWVuFZsLzulj3SWHwR42gJyZPTLe0RnZDNrMb5iIRvilSso2d83jEVcvNRGDDtVd19VTCHL2imQdfiO8uyAseY+JkWhM5UWeKJp7rDPMnBmnOZdmfq4DQ8DbzwxsDFCsx8LHcKw38hGZVIRvZ9fTYUgQhdxjwzvd2gpKl5vWOzhFxSINjtmtwo9SeTi8KsE41DlpEuHJH7gyhHp+nhcREBjcadzVpuFryJ+t4sq9OQa4TvC+9rAoG/WV+wTjjk1/l6nQtgk3yFnZTWtfOdRMVnnZtjyof5AYBZX9VWxjgXwifhn/9UYGbj4p9nL78Effj87G/Gf66dDvsfYoZzlGz/0JNMcqOD3nZbU8NgM5CcA1g1I6DudnHjRju0cixgJ8hKpyvwpBL++v73rlKQ9T8h80g6lGAE=",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01GYejt8Ayt2hVV75yRuFyUz",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "extracted": {
+         "invoice_number": "INV-2026-3510",
+         "vendor_name": "Veltal Sample Supplies Ltd",
+         "vat_number": "ZZ401147978",
+         "iban": "ZZ00 5750 3073 9457 1601",
+         "po_number": "PO-6090",
+         "issue_date": "2026-11-09",
+         "due_date": "2026-12-09",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Hex bolt M8",
+           "quantity": "12",
+           "unit_price": "8.75",
+           "line_total": "105.00"
+          },
+          {
+           "description": "Cable gland",
+           "quantity": "3",
+           "unit_price": "140.00",
+           "line_total": "420.00"
+          },
+          {
+           "description": "Steel bracket",
+           "quantity": "25",
+           "unit_price": "1.20",
+           "line_total": "30.00"
+          }
+         ],
+         "subtotal": "555.00",
+         "vat_rate_percent": "20",
+         "vat_amount": "111.00",
+         "total": "666.00"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "Line totals recomputed: 12 x 8.75 = 105.00; 3 x 140.00 = 420.00; 25 x 1.20 = 30.00. Sum of lines 555.00 matches invoice subtotal 555.00."
+           },
+           {
+            "source": "calculation",
+            "detail": "VAT 20% of 555.00 = 111.00, matches invoice VAT 111.00. Subtotal plus VAT = 666.00, matches invoice total 666.00."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-6090 (vendor V1, EUR) lines: Hex bolt M8 qty 12 at 8.75; Cable gland qty 3 at 140.00; Steel bracket qty 25 at 1.20. All invoice quantities and unit prices match exactly."
+           },
+           {
+            "source": "invoice",
+            "detail": "Invoice lines: 12 @ 8.75, 3 @ 140.00, 25 @ 1.20 match the PO."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "Vendor V1 'Veltal Sample Supplies Ltd', VAT ZZ401147978, IBAN ZZ00 5750 3073 9457 1601. Invoice name, VAT number and IBAN all match."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior processed invoice matching INV-2026-3510 for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-09, currency EUR, three lines, total 666.00. Currency matches PO (EUR). Issue date is before 2026-12-01 and within 365 days. Due date 2026-12-09 is after issue date. No instruction-like or approval text found in the invoice."
+           }
+          ]
+         }
+        ],
+        "verdict": "APPROVE",
+        "confidence": 0.97
+       },
+       "name": "submit_verdict",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 5340,
+     "output_tokens": 1363,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  }
+ ]
+}

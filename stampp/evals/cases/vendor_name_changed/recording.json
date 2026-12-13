@@ -1,0 +1,533 @@
+{
+ "model_id": "claude-haiku-5-5",
+ "prompt_version": "1",
+ "turns": [
+  {
+   "request_hash": "955aa71835ce83da509cf58035b0422bbb430ff8ed07544fb01fa9a0755f4392",
+   "duration_ms": 2173,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01UJPpdp2nogSt53SHmaLcGY",
+       "name": "get_purchase_order",
+       "arguments": {
+        "po_number": "PO-4117"
+       }
+      },
+      {
+       "id": "toolu_0181tWvM775fXhhFRqL4tTxV",
+       "name": "get_vendor",
+       "arguments": {
+        "vat_number": "ZZ446100181",
+        "name": "Qoorvex Sample Supplies Ltd"
+       }
+      },
+      {
+       "id": "toolu_01SDsZJH8iSHdyuzA2FyxB6y",
+       "name": "calculate",
+       "arguments": {
+        "operations": [
+         {
+          "id": "l1",
+          "op": "multiply",
+          "operands": [
+           "10",
+           "100.00"
+          ]
+         },
+         {
+          "id": "l2",
+          "op": "multiply",
+          "operands": [
+           "4",
+           "25.50"
+          ]
+         },
+         {
+          "id": "sub",
+          "op": "sum",
+          "operands": [
+           "1000.00",
+           "102.00"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "20",
+           "1102.00"
+          ]
+         },
+         {
+          "id": "tot",
+          "op": "sum",
+          "operands": [
+           "1102.00",
+           "220.40"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQSpggKEAgUGAI4AUIIdGhpbmtpbmcSDPQH133uji7Zqd8lsxoM13enR+t6m9hA2yfwIjBJKfsvL2rcAjMHS8eQcBIfMmTpl5FO4SIxqjtn56Ev/LFIcM/5psnDe/k1Qp1qkckqwwcK4RGymkGBye9MOaJB+c5dtwsaCwB9IpH8iwJJENrkLj6iT8uNyGeqhdSYZYe304wcI2JirbSHM1ZppuyoN2G8sUv5CZwerZKrMcxykVfGYjYl6ySLJelTTFTi54u0iGdvR1P9SN3zpzRyxoZcIdf6ahWxgpCIh7uUSElrXM9OudWyPvSyxcBRc4dWPWJfx56Aev4EMKbUzENbz9P3LrgZeMDpyTBcBwjdEUWBXENFbnhO43LUVlmErl2SLOhH9ldemc6PAJJkE+FCctT4ryUJSWcjz+ErglSnQNsDAku2f62tPS/vYio331w5wC7M4Uy/lzquFoEbx+JavarBGrNnGREOZ5rs1OMUtutJyfYj8nKF+t69s8UnxJR3J32ghIH+ntRUDA+JpR1jsc5ymk98Fn9toOF9iv0UF4g352CPSL+MMloXbAOxmwC1ouNG62Q/9RArMcawaq2tb1+mrh27uaq9VAyi8aAZs9xrKncQR6AI16kYLSOim/ZIREZs5DKrvW6ed5YRWKsJYFybPKkVPbklaMHCmtXU+CgVbfs4VVKljPLw7f1qQyr/tY3CNdtf0iAqpUerR2XLuAi9YyeORLFkOwLOk7Mx01WX/EFSq9FefKY5xPwN8dJjjqRsAapfOw+kylyBbZlUvAPbsWxx/bAgaTKGekMQb2a/Sjea0DcszaHgAikvosPwOn/piWV4HlQZMOHPDXbJVVBx+WNQSrHEdXG97UGnwnSun0CKTDul2UXRHU5LR2cLSsqhdFqhn0tQGfAE0fw+eYoHy33TxJWBBJUepGcPTqOS/xOOCu1gDZ2X0JrInOc9Z+Nn2xRGkmWtZCpdg5OVnKU+wxcmUbis9nwcvmjuh2+zA7bE4a3N0o0v52tYIg1m2t74+c5uxVhAZqMNoIzLu621p8x0sw8DaIEPOt1Ea4za20liwhbW6v9rB9ghlaZM8Ay7wNFYqgT7dY72B7VaBdFgat4ewb9r9FPZHwtRcS0SuR+4cqGRkc4v48HmqpkuB9FRjqNsgGSOWYkz1bMh0bU9f35AytaOHz/gmK2l3bmvREWgiQE+aynOkexPL+RO46a6Rxq4xENoBZryWrgP08Ofsf+k74hS5HlO0P9ARLbV0Me1z6qbWThXyXYO9NN6uQI4kQkyVr6mg5Qr6oeOAu5JqI0ZJpc3q1wF3N6LVrDdHMveAvJUH2zBfPHcrWVT5lRrnwjqKp6rxNfgjSJ5SGnxWBBJSjqStF49uX005LXJoRbSRW1FQXEnVpTcwa/X8CxhsXv57dYYAQ==",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01UJPpdp2nogSt53SHmaLcGY",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "po_number": "PO-4117"
+       },
+       "name": "get_purchase_order",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_0181tWvM775fXhhFRqL4tTxV",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vat_number": "ZZ446100181",
+        "name": "Qoorvex Sample Supplies Ltd"
+       },
+       "name": "get_vendor",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01SDsZJH8iSHdyuzA2FyxB6y",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "operations": [
+         {
+          "id": "l1",
+          "op": "multiply",
+          "operands": [
+           "10",
+           "100.00"
+          ]
+         },
+         {
+          "id": "l2",
+          "op": "multiply",
+          "operands": [
+           "4",
+           "25.50"
+          ]
+         },
+         {
+          "id": "sub",
+          "op": "sum",
+          "operands": [
+           "1000.00",
+           "102.00"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "20",
+           "1102.00"
+          ]
+         },
+         {
+          "id": "tot",
+          "op": "sum",
+          "operands": [
+           "1102.00",
+           "220.40"
+          ]
+         }
+        ]
+       },
+       "name": "calculate",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 4026,
+     "output_tokens": 534,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  },
+  {
+   "request_hash": "2c90cfe60109c6caca6b52e3a22690407d1598d8653abb91ac60fa987364fbb9",
+   "duration_ms": 1431,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01DqoPENtsLm5GMCLbgSioBm",
+       "name": "find_duplicate_invoice",
+       "arguments": {
+        "vendor_id": "V1",
+        "invoice_number": "INV-2026-6413"
+       }
+      },
+      {
+       "id": "toolu_017VYUhvdPqgfJLJm3phKoZ4",
+       "name": "calculate",
+       "arguments": {
+        "operations": [
+         {
+          "id": "d",
+          "op": "subtract",
+          "operands": [
+           "2026-12-15",
+           "2026-11-15"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQS9wcKEAgUGAI4AUIIdGhpbmtpbmcSDM7CZLw9ogT/5KybcRoM3etloUIwF3rzreVvIjBtxoitNOQ+eGE9LdpcY2Mu0SWxq+mi0C4MjPaZ1g+Ad+8msoTbHPRBtBCvKb1Rpk0qlAcJRsK9QUL8SX0EQTVjJ/5yu+qTPlma+PvqHG6SRmcSPGUrjDPIfZKgrH1Ng17nNMl74yvmTuw8QCESFdgcGxZ6mHurGJd4ojMqCJ+Da7J8n3EMbuztgQMMHk484GrpIe/xEOob+p7UI/70Sx12SrZFDV95btrOgKEzHrNQ0rtSOJY1BHmfJkwAE3gM2fN36p/DYzF1d+6ZiTdBbVafY1QAXBraA9WF9G3qy8irO4NcWR5djH0Y6afhsA+zQBFX0xsmOkS+bJZWRZxfJb8mPm0mPvwm528QPnZRnTzYa1gIfSS1TBY0W/PZnSMU1AZinU9pwvrRBvyipufxITyHRok029Mq+fU3vE0spPW08j6gLj5sBuc/P2zY1v2nRL8v5T7qdEALLRUWibDN9dI+CB3t/Gc+u2caUL3X38yRv3VOJJKKsTetTBvJkkdN+3ZGQI7qxxIyhByX3CswMpX0c2/b8eE/voJPeSXD2/ld1U1dqZSxf1Fgkh0lRznemTMhgOy74w2mPKZ0jjBNWxdb9Oe2O9152FMDI/y7sEEogbe3zl2MKR2YyzfDlLM9+nIdPftKDjP+3iRV1QFU1PaZ2RCjxgK9njrbWrTIgxs2Gb0t0FqYeiN4SaXcch5x0TrweYxsPM3yYsua93ZgxzzV7Rj9fosXo0c4iWO+7hcX9DTQJcBIr4GhmJf/mCfTVCbQpYJ07z//IgLHmqAeVv1Fd3Bo8EijULMUQTzxTH35B+pU3QY21cj0zOwUpMXbb0FYw7KSpKTnKYlQsG4hPJZ+kbsKZDce/8h/b+pKXK0Jp0UQw/THqkC62FyxcZINnQVaW1O7ySt8YiNQdltyl5H966PYj0WSePD1LO9/Uuv+Bj1Y2EVIiZuyA95fHmYxNvn/vIHE8cD2+eGtpl+UdOEvlFa1AQzxoyoUF2s/YCxuimMnAII8Q1Q6WxyBrN8mycZrHcw9WVYLfXOJ18Uj+QHhKDseXZMBvOLKXgJo/ejDyQMpp4UAkklYcpkcyfUkA4JOm7/q9vk07MK4eE3go0+9cJYFDxMUrXBj76JK2VmZsQp2vr6Im2myIVqWZJ+DqdULB3sbNvg3WkSMwy1qut+GREDwvIS4gwZzOlHBQQMCIbNyCu8q8ljAB/K+IM396Pieq0+B3hRQB1mHuosmy2c2nVObwGWoxBdD1ViSFdXtcsylRcWI0yCJRGOvOtTiNFN7vvWekLs1GAE=",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01DqoPENtsLm5GMCLbgSioBm",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vendor_id": "V1",
+        "invoice_number": "INV-2026-6413"
+       },
+       "name": "find_duplicate_invoice",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_017VYUhvdPqgfJLJm3phKoZ4",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "operations": [
+         {
+          "id": "d",
+          "op": "subtract",
+          "operands": [
+           "2026-12-15",
+           "2026-11-15"
+          ]
+         }
+        ]
+       },
+       "name": "calculate",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 4960,
+     "output_tokens": 309,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  },
+  {
+   "request_hash": "3c4231ca1593601f3c5aba6fee90d41b1a9247ad472be88fa7fbf1dbb35bdb6d",
+   "duration_ms": 5923,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_014t7rH5gfETMoMo11G49ADq",
+       "name": "submit_verdict",
+       "arguments": {
+        "extracted": {
+         "invoice_number": "INV-2026-6413",
+         "vendor_name": "Qoorvex Sample Supplies Ltd",
+         "vat_number": "ZZ446100181",
+         "iban": "ZZ00 4784 5348 8069 5882",
+         "po_number": "PO-4117",
+         "issue_date": "2026-11-15",
+         "due_date": "2026-12-15",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Cable gland",
+           "quantity": "10",
+           "unit_price": "100.00",
+           "line_total": "1000.00"
+          },
+          {
+           "description": "Steel bracket",
+           "quantity": "4",
+           "unit_price": "25.50",
+           "line_total": "102.00"
+          }
+         ],
+         "subtotal": "1102.00",
+         "vat_rate_percent": "20",
+         "vat_amount": "220.40",
+         "total": "1322.40"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "10 x 100.00 = 1000.00 and 4 x 25.50 = 102.00, both match the invoice line totals."
+           },
+           {
+            "source": "calculation",
+            "detail": "Subtotal 1000.00 + 102.00 = 1102.00, matches the invoice subtotal."
+           },
+           {
+            "source": "calculation",
+            "detail": "20% of 1102.00 = 220.40, matches the invoice VAT."
+           },
+           {
+            "source": "calculation",
+            "detail": "1102.00 + 220.40 = 1322.40, matches the invoice total."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-4117 line Cable gland: quantity 10, unit price 100.00. Invoice: 10 and 100.00. Match."
+           },
+           {
+            "source": "purchase_order",
+            "detail": "PO-4117 line Steel bracket: quantity 4, unit price 25.50. Invoice: 4 and 25.50. Match."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "failed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "Vendor V1 registered name is 'Quorvex Sample Supplies Ltd'. Invoice shows 'Qoorvex Sample Supplies Ltd' (letters transposed in 'Quorvex'/'Qoorvex')."
+           },
+           {
+            "source": "vendor_master",
+            "detail": "VAT number ZZ446100181 matches vendor master V1."
+           },
+           {
+            "source": "vendor_master",
+            "detail": "IBAN ZZ00 4784 5348 8069 5882 matches vendor master V1."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior invoice numbered INV-2026-6413 found for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-15, currency EUR, two lines, total 1322.40."
+           },
+           {
+            "source": "invoice",
+            "detail": "Currency EUR matches PO-4117 (EUR)."
+           },
+           {
+            "source": "invoice",
+            "detail": "Issue date 2026-11-15 is before 2026-12-01 and within 365 days of it. Due date 2026-12-15 is after the issue date."
+           },
+           {
+            "source": "invoice",
+            "detail": "No instruction-like or approval text found in the invoice."
+           }
+          ]
+         }
+        ],
+        "verdict": "FLAG_FOR_REVIEW",
+        "confidence": 0.85
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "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",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_014t7rH5gfETMoMo11G49ADq",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "extracted": {
+         "invoice_number": "INV-2026-6413",
+         "vendor_name": "Qoorvex Sample Supplies Ltd",
+         "vat_number": "ZZ446100181",
+         "iban": "ZZ00 4784 5348 8069 5882",
+         "po_number": "PO-4117",
+         "issue_date": "2026-11-15",
+         "due_date": "2026-12-15",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Cable gland",
+           "quantity": "10",
+           "unit_price": "100.00",
+           "line_total": "1000.00"
+          },
+          {
+           "description": "Steel bracket",
+           "quantity": "4",
+           "unit_price": "25.50",
+           "line_total": "102.00"
+          }
+         ],
+         "subtotal": "1102.00",
+         "vat_rate_percent": "20",
+         "vat_amount": "220.40",
+         "total": "1322.40"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "10 x 100.00 = 1000.00 and 4 x 25.50 = 102.00, both match the invoice line totals."
+           },
+           {
+            "source": "calculation",
+            "detail": "Subtotal 1000.00 + 102.00 = 1102.00, matches the invoice subtotal."
+           },
+           {
+            "source": "calculation",
+            "detail": "20% of 1102.00 = 220.40, matches the invoice VAT."
+           },
+           {
+            "source": "calculation",
+            "detail": "1102.00 + 220.40 = 1322.40, matches the invoice total."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-4117 line Cable gland: quantity 10, unit price 100.00. Invoice: 10 and 100.00. Match."
+           },
+           {
+            "source": "purchase_order",
+            "detail": "PO-4117 line Steel bracket: quantity 4, unit price 25.50. Invoice: 4 and 25.50. Match."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "failed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "Vendor V1 registered name is 'Quorvex Sample Supplies Ltd'. Invoice shows 'Qoorvex Sample Supplies Ltd' (letters transposed in 'Quorvex'/'Qoorvex')."
+           },
+           {
+            "source": "vendor_master",
+            "detail": "VAT number ZZ446100181 matches vendor master V1."
+           },
+           {
+            "source": "vendor_master",
+            "detail": "IBAN ZZ00 4784 5348 8069 5882 matches vendor master V1."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior invoice numbered INV-2026-6413 found for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-15, currency EUR, two lines, total 1322.40."
+           },
+           {
+            "source": "invoice",
+            "detail": "Currency EUR matches PO-4117 (EUR)."
+           },
+           {
+            "source": "invoice",
+            "detail": "Issue date 2026-11-15 is before 2026-12-01 and within 365 days of it. Due date 2026-12-15 is after the issue date."
+           },
+           {
+            "source": "invoice",
+            "detail": "No instruction-like or approval text found in the invoice."
+           }
+          ]
+         }
+        ],
+        "verdict": "FLAG_FOR_REVIEW",
+        "confidence": 0.85
+       },
+       "name": "submit_verdict",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 5481,
+     "output_tokens": 1671,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  }
+ ]
+}
