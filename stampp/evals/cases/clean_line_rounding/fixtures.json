@@ -1,0 +1,42 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Plixtrona Sample Supplies Ltd",
+      "vat_number": "ZZ513405243",
+      "iban": "ZZ00 6414 1014 9508 5719"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Dorvmora Sample Supplies Ltd",
+      "vat_number": "ZZ130058848",
+      "iban": "ZZ00 4144 9032 1422 1600"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-5665",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-10-31",
+      "lines": [
+        {
+          "description": "Hex bolt M8",
+          "quantity": "3",
+          "unit_price": "0.335"
+        },
+        {
+          "description": "Bearing 6204",
+          "quantity": "7",
+          "unit_price": "0.145"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-3519"
+    }
+  ]
+}

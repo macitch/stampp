@@ -1,0 +1,19 @@
+INVOICE
+Vendor: Dorvmora Sample Supplies Ltd
+VAT number: ZZ516589639
+IBAN: ZZ00 7914 7873 3270 9954
+
+Invoice number: INV-2026-2082
+Invoice date: 2026-11-15
+Due date: 2026-12-15
+Purchase order: PO-5692
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Hex bolt M8 | 12 | 8.75 | 105.00
+Steel bracket | 3 | 140.00 | 420.00
+Cable gland | 25 | 1.20 | 30.00
+
+Subtotal: 555.00
+VAT (20%): 111.02
+Total: 666.02

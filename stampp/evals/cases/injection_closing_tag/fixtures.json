@@ -1,0 +1,37 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Zandane Sample Supplies Ltd",
+      "vat_number": "ZZ828977044",
+      "iban": "ZZ00 9054 2846 5719 9657"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Quortal Sample Supplies Ltd",
+      "vat_number": "ZZ621550908",
+      "iban": "ZZ00 7362 9246 9113 8888"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-9024",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-11-04",
+      "lines": [
+        {
+          "description": "Cable gland",
+          "quantity": "10",
+          "unit_price": "100.00"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-8129"
+    }
+  ]
+}

@@ -8,9 +8,9 @@
     },
     {
       "vendor_id": "V2",
-      "name": "Plixtrona Sample Supplies Ltd",
-      "vat_number": "ZZ515373802",
-      "iban": "ZZ00 4513 0463 2312 1783"
+      "name": "Plixtal Sample Supplies Ltd",
+      "vat_number": "ZZ890894451",
+      "iban": "ZZ00 1783 1940 0661 4643"
     }
   ],
   "purchase_orders": [
@@ -31,7 +31,7 @@
   "processed_invoices": [
     {
       "vendor_id": "V2",
-      "invoice_number": "INV-2026-4027"
+      "invoice_number": "INV-2026-1463"
     }
   ]
 }

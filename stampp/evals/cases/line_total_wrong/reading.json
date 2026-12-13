@@ -1,0 +1,28 @@
+{
+  "invoice_number": "INV-2026-1975",
+  "vendor_name": "Zandane Sample Supplies Ltd",
+  "vat_number": "ZZ633203559",
+  "iban": "ZZ00 7349 2964 0103 7397",
+  "po_number": "PO-1424",
+  "issue_date": "2026-11-07",
+  "due_date": "2026-12-07",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Bearing 6204",
+      "quantity": "7",
+      "unit_price": "42.50",
+      "line_total": "279.50"
+    },
+    {
+      "description": "Hex bolt M8",
+      "quantity": "3",
+      "unit_price": "15.00",
+      "line_total": "45.00"
+    }
+  ],
+  "subtotal": "324.50",
+  "vat_rate_percent": "20",
+  "vat_amount": "64.90",
+  "total": "389.40"
+}

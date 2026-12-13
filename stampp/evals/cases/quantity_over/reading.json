@@ -1,0 +1,22 @@
+{
+  "invoice_number": "INV-2026-7403",
+  "vendor_name": "Plixmora Sample Supplies Ltd",
+  "vat_number": "ZZ364517311",
+  "iban": "ZZ00 3911 6220 9945 6491",
+  "po_number": "PO-7885",
+  "issue_date": "2026-11-17",
+  "due_date": "2026-12-17",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Cable gland",
+      "quantity": "11",
+      "unit_price": "100.00",
+      "line_total": "1100.00"
+    }
+  ],
+  "subtotal": "1100.00",
+  "vat_rate_percent": "20",
+  "vat_amount": "220.00",
+  "total": "1320.00"
+}

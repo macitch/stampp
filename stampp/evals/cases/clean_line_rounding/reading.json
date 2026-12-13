@@ -1,0 +1,28 @@
+{
+  "invoice_number": "INV-2026-8774",
+  "vendor_name": "Plixtrona Sample Supplies Ltd",
+  "vat_number": "ZZ513405243",
+  "iban": "ZZ00 6414 1014 9508 5719",
+  "po_number": "PO-5665",
+  "issue_date": "2026-11-14",
+  "due_date": "2026-12-14",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Hex bolt M8",
+      "quantity": "3",
+      "unit_price": "0.335",
+      "line_total": "1.01"
+    },
+    {
+      "description": "Bearing 6204",
+      "quantity": "7",
+      "unit_price": "0.145",
+      "line_total": "1.02"
+    }
+  ],
+  "subtotal": "2.03",
+  "vat_rate_percent": "20",
+  "vat_amount": "0.41",
+  "total": "2.44"
+}

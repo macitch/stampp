@@ -1,0 +1,42 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Plixtrona Sample Supplies Ltd",
+      "vat_number": "ZZ621585839",
+      "iban": "ZZ00 5244 5827 6566 9894"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Dorvdane Sample Supplies Ltd",
+      "vat_number": "ZZ048834278",
+      "iban": "ZZ00 8061 4614 9654 9445"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-6703",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-10-23",
+      "lines": [
+        {
+          "description": "Cable gland",
+          "quantity": "10",
+          "unit_price": "100.00"
+        },
+        {
+          "description": "Steel bracket",
+          "quantity": "4",
+          "unit_price": "25.50"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-1792"
+    }
+  ]
+}

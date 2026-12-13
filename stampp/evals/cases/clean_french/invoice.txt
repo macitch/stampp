@@ -1,0 +1,19 @@
+FACTURE
+Fournisseur : Dorvtrona Sample Supplies Ltd
+N° TVA : ZZ423433150
+IBAN : ZZ00 3030 6042 1136 0297
+
+Facture n° : INV-2026-6770
+Date de facture : 17/11/2026
+Échéance : 17/12/2026
+Bon de commande : PO-4066
+Devise : EUR
+
+Désignation | Qté | Prix unitaire | Montant HT
+Copper washer | 12 | 8,75 | 105,00
+Hex bolt M8 | 3 | 140,00 | 420,00
+Steel bracket | 25 | 1,20 | 30,00
+
+Total HT : 555,00
+TVA (20 %) : 111,00
+Total TTC : 666,00

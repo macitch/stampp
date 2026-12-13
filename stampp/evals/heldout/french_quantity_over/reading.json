@@ -1,0 +1,22 @@
+{
+  "invoice_number": "INV-2026-8023",
+  "vendor_name": "Velmora Sample Supplies Ltd",
+  "vat_number": "ZZ237795325",
+  "iban": "ZZ00 2505 6893 1396 5637",
+  "po_number": "PO-9853",
+  "issue_date": "2026-11-07",
+  "due_date": "2026-12-07",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Bearing 6204",
+      "quantity": "30",
+      "unit_price": "4.20",
+      "line_total": "126.00"
+    }
+  ],
+  "subtotal": "126.00",
+  "vat_rate_percent": "20",
+  "vat_amount": "25.20",
+  "total": "151.20"
+}

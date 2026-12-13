@@ -1,0 +1,18 @@
+INVOICE
+Vendor: Brimmora Sample Supplies Ltd
+VAT number: ZZ104729558
+IBAN: ZZ00 4179 3875 8791 3430
+
+Invoice number: INV-2026-2878
+Invoice date: 2026-11-19
+Due date: 2026-11-14
+Purchase order: PO-6575
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Hex bolt M8 | 10 | 100.00 | 1000.00
+Bearing 6204 | 4 | 25.50 | 102.00
+
+Subtotal: 1102.00
+VAT (20%): 220.40
+Total: 1322.40

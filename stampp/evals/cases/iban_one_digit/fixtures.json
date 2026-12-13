@@ -1,0 +1,47 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Dorvtal Sample Supplies Ltd",
+      "vat_number": "ZZ776114059",
+      "iban": "ZZ00 9212 2886 1835 3509"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Plixdane Sample Supplies Ltd",
+      "vat_number": "ZZ567690800",
+      "iban": "ZZ00 5749 5766 6550 4190"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-9013",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-10-21",
+      "lines": [
+        {
+          "description": "Hex bolt M8",
+          "quantity": "12",
+          "unit_price": "8.75"
+        },
+        {
+          "description": "Bearing 6204",
+          "quantity": "3",
+          "unit_price": "140.00"
+        },
+        {
+          "description": "Copper washer",
+          "quantity": "25",
+          "unit_price": "1.20"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-1759"
+    }
+  ]
+}

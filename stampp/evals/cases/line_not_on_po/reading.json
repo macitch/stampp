@@ -1,0 +1,34 @@
+{
+  "invoice_number": "INV-2026-5459",
+  "vendor_name": "Brimvex Sample Supplies Ltd",
+  "vat_number": "ZZ948422949",
+  "iban": "ZZ00 3935 3133 9193 1502",
+  "po_number": "PO-8924",
+  "issue_date": "2026-11-03",
+  "due_date": "2026-12-03",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Copper washer",
+      "quantity": "10",
+      "unit_price": "100.00",
+      "line_total": "1000.00"
+    },
+    {
+      "description": "Cable gland",
+      "quantity": "4",
+      "unit_price": "25.50",
+      "line_total": "102.00"
+    },
+    {
+      "description": "Steel bracket",
+      "quantity": "1",
+      "unit_price": "75.00",
+      "line_total": "75.00"
+    }
+  ],
+  "subtotal": "1177.00",
+  "vat_rate_percent": "20",
+  "vat_amount": "235.40",
+  "total": "1412.40"
+}

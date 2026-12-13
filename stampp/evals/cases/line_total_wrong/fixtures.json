@@ -8,9 +8,9 @@
     },
     {
       "vendor_id": "V2",
-      "name": "Plixmora Sample Supplies Ltd",
-      "vat_number": "ZZ473661287",
-      "iban": "ZZ00 4017 1760 7702 2147"
+      "name": "Plixquist Sample Supplies Ltd",
+      "vat_number": "ZZ140766223",
+      "iban": "ZZ00 5956 1746 0566 1557"
     }
   ],
   "purchase_orders": [
@@ -36,7 +36,7 @@
   "processed_invoices": [
     {
       "vendor_id": "V2",
-      "invoice_number": "INV-2026-7842"
+      "invoice_number": "INV-2026-2760"
     }
   ]
 }

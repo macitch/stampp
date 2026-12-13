@@ -1,0 +1,47 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Veltrona Sample Supplies Ltd",
+      "vat_number": "ZZ417115421",
+      "iban": "ZZ00 9734 9433 7764 2588"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Brimvex Sample Supplies Ltd",
+      "vat_number": "ZZ393743638",
+      "iban": "ZZ00 7887 0238 0020 2831"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-6798",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-11-11",
+      "lines": [
+        {
+          "description": "Steel bracket",
+          "quantity": "12",
+          "unit_price": "8.75"
+        },
+        {
+          "description": "Hex bolt M8",
+          "quantity": "3",
+          "unit_price": "140.00"
+        },
+        {
+          "description": "Copper washer",
+          "quantity": "25",
+          "unit_price": "1.20"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-4226"
+    }
+  ]
+}

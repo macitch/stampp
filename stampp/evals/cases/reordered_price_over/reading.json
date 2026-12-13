@@ -1,0 +1,28 @@
+{
+  "invoice_number": "INV-2026-6785",
+  "vendor_name": "Brimtrona Sample Supplies Ltd",
+  "vat_number": "ZZ349594004",
+  "iban": "ZZ00 0374 2363 2594 1026",
+  "po_number": "PO-8797",
+  "issue_date": "2026-11-25",
+  "due_date": "2026-12-25",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Hex bolt M8",
+      "quantity": "6",
+      "unit_price": "61.00",
+      "line_total": "366.00"
+    },
+    {
+      "description": "Bearing 6204",
+      "quantity": "2",
+      "unit_price": "12.00",
+      "line_total": "24.00"
+    }
+  ],
+  "subtotal": "390.00",
+  "vat_rate_percent": "20",
+  "vat_amount": "78.00",
+  "total": "468.00"
+}

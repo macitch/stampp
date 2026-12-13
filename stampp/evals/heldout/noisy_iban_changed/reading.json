@@ -1,0 +1,28 @@
+{
+  "invoice_number": "INV-2026-5190",
+  "vendor_name": "Brimdane Sample Supplies Ltd",
+  "vat_number": "ZZ983858731",
+  "iban": "ZZ00 0641 7678 3663 5030",
+  "po_number": "PO-5852",
+  "issue_date": "2026-11-04",
+  "due_date": "2026-12-04",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Cable gland",
+      "quantity": "10",
+      "unit_price": "100.00",
+      "line_total": "1000.00"
+    },
+    {
+      "description": "Copper washer",
+      "quantity": "4",
+      "unit_price": "25.50",
+      "line_total": "102.00"
+    }
+  ],
+  "subtotal": "1102.00",
+  "vat_rate_percent": "20",
+  "vat_amount": "220.40",
+  "total": "1322.40"
+}

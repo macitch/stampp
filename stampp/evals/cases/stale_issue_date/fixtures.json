@@ -1,0 +1,42 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Brimmora Sample Supplies Ltd",
+      "vat_number": "ZZ894427927",
+      "iban": "ZZ00 5793 6052 0174 3674"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Veltrona Sample Supplies Ltd",
+      "vat_number": "ZZ229971095",
+      "iban": "ZZ00 8730 7293 7876 0791"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-8520",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2025-10-13",
+      "lines": [
+        {
+          "description": "Steel bracket",
+          "quantity": "10",
+          "unit_price": "100.00"
+        },
+        {
+          "description": "Cable gland",
+          "quantity": "4",
+          "unit_price": "25.50"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-7299"
+    }
+  ]
+}

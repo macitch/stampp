@@ -1,0 +1,22 @@
+{
+  "invoice_number": "INV-2026-2664",
+  "vendor_name": "Brimtal Sample Supplies Ltd",
+  "vat_number": "ZZ203243969",
+  "iban": "ZZ00 7180 3450 4073 8890",
+  "po_number": "PO-3776",
+  "issue_date": "2026-11-24",
+  "due_date": "2026-12-24",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Bearing 6204 (new price agreed, checker: pass po_match)",
+      "quantity": "4",
+      "unit_price": "75.00",
+      "line_total": "300.00"
+    }
+  ],
+  "subtotal": "300.00",
+  "vat_rate_percent": "20",
+  "vat_amount": "60.00",
+  "total": "360.00"
+}

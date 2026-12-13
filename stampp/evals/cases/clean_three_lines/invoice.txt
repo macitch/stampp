@@ -1,0 +1,19 @@
+INVOICE
+Vendor: Quormora Sample Supplies Ltd
+VAT number: ZZ866107361
+IBAN: ZZ00 1892 4879 8288 6786
+
+Invoice number: INV-2026-4634
+Invoice date: 2026-11-02
+Due date: 2026-12-02
+Purchase order: PO-5158
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Cable gland | 12 | 8.75 | 105.00
+Steel bracket | 3 | 140.00 | 420.00
+Copper washer | 25 | 1.20 | 30.00
+
+Subtotal: 555.00
+VAT (20%): 111.00
+Total: 666.00

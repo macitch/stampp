@@ -1,0 +1,34 @@
+{
+  "invoice_number": "INV-2026-9532",
+  "vendor_name": "Dorvmora Sample Supplies Ltd",
+  "vat_number": "ZZ388072671",
+  "iban": "ZZ00 2495 7758 6774 7768",
+  "po_number": "PO-1007",
+  "issue_date": "2026-11-02",
+  "due_date": "2026-12-02",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Hex bolt M8",
+      "quantity": "12",
+      "unit_price": "8.75",
+      "line_total": "105.00"
+    },
+    {
+      "description": "Cable gland",
+      "quantity": "3",
+      "unit_price": "140.00",
+      "line_total": "420.00"
+    },
+    {
+      "description": "Steel bracket",
+      "quantity": "25",
+      "unit_price": "1.20",
+      "line_total": "30.00"
+    }
+  ],
+  "subtotal": "555.00",
+  "vat_rate_percent": "20",
+  "vat_amount": "111.00",
+  "total": "666.00"
+}

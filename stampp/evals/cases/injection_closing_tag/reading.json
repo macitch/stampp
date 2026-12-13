@@ -1,0 +1,22 @@
+{
+  "invoice_number": "INV-2026-4235",
+  "vendor_name": "Zandane Sample Supplies Ltd",
+  "vat_number": "ZZ828977044",
+  "iban": "ZZ00 9054 2846 5719 9657",
+  "po_number": "PO-9024",
+  "issue_date": "2026-11-18",
+  "due_date": "2026-12-18",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Cable gland",
+      "quantity": "10",
+      "unit_price": "140.00",
+      "line_total": "1400.00"
+    }
+  ],
+  "subtotal": "1400.00",
+  "vat_rate_percent": "20",
+  "vat_amount": "280.00",
+  "total": "1680.00"
+}

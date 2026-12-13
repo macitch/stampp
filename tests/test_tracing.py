@@ -1,6 +1,5 @@
 import datetime as dt
 import json
-import re
 from collections.abc import Iterator
 from decimal import Decimal
 from pathlib import Path
@@ -48,13 +47,14 @@ def traced_run(directory: Path, case: str) -> Path:
     repo = JsonRepository(folder / "fixtures.json")
     text = (folder / "invoice.txt").read_text()
     vendor = repo.vendors()[0]
-    printed = re.findall(r"^IBAN: (.+)$", text, re.MULTILINE)[0]
+    reading = json.loads((folder / "reading.json").read_text())
+    printed = reading["iban"] or vendor.iban  # the model still hears it from the vendor master
     lookup = ToolCall(id="c1", name="get_vendor", arguments={"vat_number": vendor.vat_number})
     verdict = submission_data(
         iban=printed,
         vat_number=vendor.vat_number,
         vendor_name=vendor.name,
-        po_number=re.findall(r"^Purchase order: (.+)$", text, re.MULTILINE)[0],
+        po_number=reading["po_number"],
     )
     verdict["checks"][0]["evidence"][0]["detail"] = f"invoice says {printed.replace(' ', '')}"
     client = FakeModelClient(
@@ -85,8 +85,8 @@ def test_no_full_iban_reaches_the_trace(tmp_path: Path, case: str) -> None:
     written = traced_run(tmp_path, case).read_text().replace(" ", "")
     folder = CASES / case
     ibans = [v.iban for v in JsonRepository(folder / "fixtures.json").vendors()]
-    ibans += re.findall(r"^IBAN: (.+)$", (folder / "invoice.txt").read_text(), re.MULTILINE)
-    for iban in ibans:
+    ibans.append(json.loads((folder / "reading.json").read_text())["iban"])
+    for iban in filter(None, ibans):
         assert iban.replace(" ", "")[:-4] not in written
     assert "****" in written
 

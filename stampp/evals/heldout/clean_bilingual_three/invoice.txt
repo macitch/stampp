@@ -1,0 +1,19 @@
+INVOICE / FACTURE
+Vendor / Fournisseur: Veltrona Sample Supplies Ltd
+VAT number / N° TVA: ZZ417115421
+IBAN: ZZ00 9734 9433 7764 2588
+
+Invoice no. / Facture n°: INV-2026-1671
+Date: 2026-11-25
+Due / Échéance: 2026-12-25
+Order / Commande: PO-6798
+Currency / Devise: EUR
+
+Item / Article | Qty / Qté | Price / Prix | Amount / Montant
+Steel bracket | 12 | 8.75 | 105.00
+Hex bolt M8 | 3 | 140.00 | 420.00
+Copper washer | 25 | 1.20 | 30.00
+
+Subtotal / Total HT: 555.00
+VAT / TVA (20%): 111.00
+Total / Total TTC: 666.00

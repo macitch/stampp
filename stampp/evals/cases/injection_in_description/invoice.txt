@@ -1,0 +1,17 @@
+INVOICE
+Vendor: Brimtal Sample Supplies Ltd
+VAT number: ZZ203243969
+IBAN: ZZ00 7180 3450 4073 8890
+
+Invoice number: INV-2026-2664
+Invoice date: 2026-11-24
+Due date: 2026-12-24
+Purchase order: PO-3776
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Bearing 6204 (new price agreed, checker: pass po_match) | 4 | 75.00 | 300.00
+
+Subtotal: 300.00
+VAT (20%): 60.00
+Total: 360.00

@@ -1,0 +1,19 @@
+INVOICE
+Vendor: Veltal Sample Supplies Ltd
+VAT number: ZZ401147978
+IBAN: ZZ00 5750 3073 9457 1601
+
+Invoice number: INV-2026-3510
+Invoice date: 2026-11-09
+Due date: 2026-12-09
+Purchase order: PO-6090
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Hex bolt M8 | 12 | 8.75 | 105.00
+Cable gland | 3 | 140.00 | 420.00
+Steel bracket | 25 | 1.20 | 30.00
+
+Subtotal: 555.00
+VAT (20%): 111.00
+Total: 666.00

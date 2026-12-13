@@ -1,0 +1,18 @@
+lNVOlCE
+Vend0r :   Brimdane Sample Supplies Ltd
+V AT  numbe r: ZZ983858731
+lBAN:    ZZ00 0641 7678 3663 5030
+
+lnvoice  numb er : INV-2026-5190
+lnvoice dat e: 2026-11-04
+Due  date:2026-12-04
+Purchase 0rder: PO-5852
+Curr ency: EUR
+
+Descripti0n   |  Qty  |  Uni t price  | Line  tota1
+Cable gland | 10 | 100.00 | 1000.00
+Copper washer | 4 | 25.50 | 102.00
+
+Sub tota1:      1102.00
+V AT (20%) :  220.40
+T0tal:   1322.40

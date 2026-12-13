@@ -1,0 +1,37 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Plixmora Sample Supplies Ltd",
+      "vat_number": "ZZ204880446",
+      "iban": "ZZ00 1332 0322 6642 7341"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Dorvtrona Sample Supplies Ltd",
+      "vat_number": "ZZ243834075",
+      "iban": "ZZ00 0319 2206 1293 3724"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-6590",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-10-23",
+      "lines": [
+        {
+          "description": "Bearing 6204",
+          "quantity": "10",
+          "unit_price": "100.00"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-1450"
+    }
+  ]
+}

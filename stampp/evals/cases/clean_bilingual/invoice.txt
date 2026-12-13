@@ -1,0 +1,18 @@
+INVOICE / FACTURE
+Vendor / Fournisseur: Veltrona Sample Supplies Ltd
+VAT number / N° TVA: ZZ586755825
+IBAN: ZZ00 0814 8361 8392 0992
+
+Invoice no. / Facture n°: INV-2026-4143
+Date: 2026-11-11
+Due / Échéance: 2026-12-11
+Order / Commande: PO-8824
+Currency / Devise: EUR
+
+Item / Article | Qty / Qté | Price / Prix | Amount / Montant
+Hex bolt M8 | 10 | 100.00 | 1000.00
+Cable gland | 4 | 25.50 | 102.00
+
+Subtotal / Total HT: 1102.00
+VAT / TVA (20%): 220.40
+Total / Total TTC: 1322.40

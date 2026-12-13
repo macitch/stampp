@@ -1,0 +1,42 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Velmora Sample Supplies Ltd",
+      "vat_number": "ZZ430852536",
+      "iban": "ZZ00 0967 9462 2667 5022"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Quorvex Sample Supplies Ltd",
+      "vat_number": "ZZ725712755",
+      "iban": "ZZ00 0283 6674 2913 2858"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-5490",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-11-09",
+      "lines": [
+        {
+          "description": "Cable gland",
+          "quantity": "10",
+          "unit_price": "100.00"
+        },
+        {
+          "description": "Bearing 6204",
+          "quantity": "4",
+          "unit_price": "25.50"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-2259"
+    }
+  ]
+}

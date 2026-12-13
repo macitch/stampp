@@ -1,0 +1,47 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Quormora Sample Supplies Ltd",
+      "vat_number": "ZZ866107361",
+      "iban": "ZZ00 1892 4879 8288 6786"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Plixdane Sample Supplies Ltd",
+      "vat_number": "ZZ469568437",
+      "iban": "ZZ00 4430 6799 9847 8379"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-5158",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-10-19",
+      "lines": [
+        {
+          "description": "Cable gland",
+          "quantity": "12",
+          "unit_price": "8.75"
+        },
+        {
+          "description": "Steel bracket",
+          "quantity": "3",
+          "unit_price": "140.00"
+        },
+        {
+          "description": "Copper washer",
+          "quantity": "25",
+          "unit_price": "1.20"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-1784"
+    }
+  ]
+}

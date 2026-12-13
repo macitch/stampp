@@ -1,0 +1,22 @@
+{
+  "invoice_number": "INV-2026-2172",
+  "vendor_name": "Zanmora Sample Supplies Ltd",
+  "vat_number": "ZZ496716218",
+  "iban": "ZZ00 6010 1692 9506 7206",
+  "po_number": "PO-1962",
+  "issue_date": "2026-11-15",
+  "due_date": "2026-12-15",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Hex bolt M8",
+      "quantity": "10",
+      "unit_price": "100.90",
+      "line_total": "1009.00"
+    }
+  ],
+  "subtotal": "1009.00",
+  "vat_rate_percent": "20",
+  "vat_amount": "201.80",
+  "total": "1210.80"
+}

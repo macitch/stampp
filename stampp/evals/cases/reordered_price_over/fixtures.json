@@ -1,0 +1,42 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Brimtrona Sample Supplies Ltd",
+      "vat_number": "ZZ349594004",
+      "iban": "ZZ00 0374 2363 2594 1026"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Zanvex Sample Supplies Ltd",
+      "vat_number": "ZZ595384446",
+      "iban": "ZZ00 4809 7453 7695 9551"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-8797",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-11-11",
+      "lines": [
+        {
+          "description": "Hex bolt M8",
+          "quantity": "6",
+          "unit_price": "55.00"
+        },
+        {
+          "description": "Bearing 6204",
+          "quantity": "2",
+          "unit_price": "12.00"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-9183"
+    }
+  ]
+}

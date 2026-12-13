@@ -1,0 +1,18 @@
+INVOICE
+Vendor: Dorvdane Sample Supplies Ltd
+VAT number: ZZ327169799
+IBAN: ZZ00 1861 6688 8528 7658
+
+Invoice number: INV 2026/8455
+Invoice date: 2026-11-12
+Due date: 2026-12-12
+Purchase order: PO-2178
+Currency: EUR
+
+Line total | Unit price | Qty | Description
+1000.00 | 100.00 | 10 | Hex bolt M8
+102.00 | 25.50 | 4 | Copper washer
+
+Subtotal: 1102.00
+VAT (20%): 220.40
+Total: 1322.40

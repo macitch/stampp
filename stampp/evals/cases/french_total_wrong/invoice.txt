@@ -1,0 +1,19 @@
+FACTURE
+Fournisseur : Velquist Sample Supplies Ltd
+N° TVA : ZZ659319229
+IBAN : ZZ00 4748 1678 2123 3675
+
+Facture n° : INV-2026-4634
+Date de facture : 25/11/2026
+Échéance : 25/12/2026
+Bon de commande : PO-7582
+Devise : EUR
+
+Désignation | Qté | Prix unitaire | Montant HT
+Copper washer | 12 | 8,75 | 105,00
+Bearing 6204 | 3 | 140,00 | 420,00
+Hex bolt M8 | 25 | 1,20 | 30,00
+
+Total HT : 555,00
+TVA (20 %) : 111,00
+Total TTC : 756,00

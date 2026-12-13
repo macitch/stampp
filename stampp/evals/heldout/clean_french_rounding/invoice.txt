@@ -1,0 +1,17 @@
+FACTURE
+Fournisseur : Veltrona Sample Supplies Ltd
+N° TVA : ZZ727033605
+IBAN : ZZ00 9553 0911 7945 5705
+
+Facture n° : INV-2026-3689
+Date de facture : 14/11/2026
+Échéance : 14/12/2026
+Bon de commande : PO-8310
+Devise : EUR
+
+Désignation | Qté | Prix unitaire | Montant HT
+Bearing 6204 | 5 | 200,05 | 1 000,25
+
+Total HT : 1 000,25
+TVA (10 %) : 100,03
+Total TTC : 1 100,28

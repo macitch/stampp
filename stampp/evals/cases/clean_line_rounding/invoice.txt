@@ -1,0 +1,18 @@
+INVOICE
+Vendor: Plixtrona Sample Supplies Ltd
+VAT number: ZZ513405243
+IBAN: ZZ00 6414 1014 9508 5719
+
+Invoice number: INV-2026-8774
+Invoice date: 2026-11-14
+Due date: 2026-12-14
+Purchase order: PO-5665
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Hex bolt M8 | 3 | 0.335 | 1.01
+Bearing 6204 | 7 | 0.145 | 1.02
+
+Subtotal: 2.03
+VAT (20%): 0.41
+Total: 2.44

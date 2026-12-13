@@ -1,0 +1,42 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Brimquist Sample Supplies Ltd",
+      "vat_number": "ZZ888209748",
+      "iban": "ZZ00 8252 3229 9946 0868"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Velquist Sample Supplies Ltd",
+      "vat_number": "ZZ922792465",
+      "iban": "ZZ00 3316 1611 2259 9382"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-3277",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-11-08",
+      "lines": [
+        {
+          "description": "Hex bolt M8",
+          "quantity": "10",
+          "unit_price": "100.00"
+        },
+        {
+          "description": "Copper washer",
+          "quantity": "4",
+          "unit_price": "25.50"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-7421"
+    }
+  ]
+}

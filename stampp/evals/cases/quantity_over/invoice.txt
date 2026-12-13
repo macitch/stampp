@@ -1,0 +1,17 @@
+INVOICE
+Vendor: Plixmora Sample Supplies Ltd
+VAT number: ZZ364517311
+IBAN: ZZ00 3911 6220 9945 6491
+
+Invoice number: INV-2026-7403
+Invoice date: 2026-11-17
+Due date: 2026-12-17
+Purchase order: PO-7885
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Cable gland | 11 | 100.00 | 1100.00
+
+Subtotal: 1100.00
+VAT (20%): 220.00
+Total: 1320.00

@@ -1,0 +1,47 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Dorvmora Sample Supplies Ltd",
+      "vat_number": "ZZ516589639",
+      "iban": "ZZ00 7914 7873 3270 9954"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Quortal Sample Supplies Ltd",
+      "vat_number": "ZZ947272901",
+      "iban": "ZZ00 4807 0550 4399 6670"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-5692",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-11-01",
+      "lines": [
+        {
+          "description": "Hex bolt M8",
+          "quantity": "12",
+          "unit_price": "8.75"
+        },
+        {
+          "description": "Steel bracket",
+          "quantity": "3",
+          "unit_price": "140.00"
+        },
+        {
+          "description": "Cable gland",
+          "quantity": "25",
+          "unit_price": "1.20"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-2193"
+    }
+  ]
+}

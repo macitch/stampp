@@ -1,0 +1,18 @@
+INVOICE
+Vendor: Veldane Sample Supplies Ltd
+VAT number: ZZ478785294
+IBAN: ZZ00 9689 7941 1350 3560
+
+Invoice number: INV-2026-3297
+Invoice date: 2026-12-21
+Due date: 2027-01-20
+Purchase order: PO-1241
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Copper washer | 10 | 100.00 | 1000.00
+Hex bolt M8 | 4 | 25.50 | 102.00
+
+Subtotal: 1102.00
+VAT (20%): 220.40
+Total: 1322.40
