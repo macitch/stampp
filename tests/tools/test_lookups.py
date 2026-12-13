@@ -2,6 +2,7 @@ import pytest
 from pydantic import ValidationError
 
 from stampp.agent.tools import find_duplicate_invoice, get_purchase_order, get_vendor
+from stampp.agent.tools.errors import ToolInputError
 from stampp.repository import JsonRepository
 
 
@@ -65,3 +66,11 @@ def test_a_different_number_is_not_a_duplicate(repo: JsonRepository) -> None:
 def test_an_invoice_number_without_letters_or_digits_is_rejected() -> None:
     with pytest.raises(ValidationError):
         find_duplicate_invoice.Input(vendor_id="V1", invoice_number="--/--")
+
+
+@pytest.mark.parametrize("vendor_id", ["ZZ123456789", "Quorvex Sample Supplies Ltd", "V9", ""])
+def test_duplicate_lookup_for_an_unknown_vendor_is_an_error_not_a_no(
+    repo: JsonRepository, vendor_id: str
+) -> None:
+    with pytest.raises(ToolInputError, match="get_vendor"):
+        duplicate(repo, vendor_id, "INV-2026-014")

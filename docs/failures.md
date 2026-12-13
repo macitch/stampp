@@ -46,6 +46,12 @@ itself and downgrades an approval of a processed number to FLAG_FOR_REVIEW. Repl
 the same recordings: both cases are flagged, not approved. They are still wrong
 (REJECT expected), and the model's own duplicate check is still broken.
 
+**Fix, part two (tool).** `find_duplicate_invoice` now refuses a vendor ID that no
+vendor has and tells the model to call `get_vendor` first. The parameter description
+says the same. A refused call counts as invalid arguments, so the tool-use score sees
+it too. This changes what the model is sent, so the recordings above are stale.
+Metrics after this fix: not measured yet.
+
 ## 2. Stale invoice approved
 
 **Case:** `stale_issue_date`. Expected FLAG_FOR_REVIEW, got APPROVE.
