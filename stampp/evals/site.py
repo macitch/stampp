@@ -6,6 +6,7 @@ from typing import cast
 
 from pydantic import JsonValue
 
+from stampp.evals.history import HistoryEntry
 from stampp.evals.runner import CaseRun
 from stampp.evals.scorers import score
 from stampp.iban import redact
@@ -117,10 +118,24 @@ def _case(run: CaseRun) -> dict[str, JsonValue]:
     }
 
 
-def build_page(runs: list[CaseRun], model_id: str, note: str) -> str:
+def _heldout(entry: HistoryEntry) -> JsonValue:
+    summary = entry.summary
+    return {
+        "date": entry.date.date().isoformat(),
+        "invoices": summary.cases,
+        "accuracy": summary.verdict_accuracy,
+        "falseApprovals": summary.false_approvals,
+        "mustNotApprove": summary.must_not_approve_runs,
+    }
+
+
+def build_page(
+    runs: list[CaseRun], model_id: str, note: str, heldout: HistoryEntry | None = None
+) -> str:
     data: dict[str, JsonValue] = {
         "model": model_id,
         "note": note,
+        "heldout": _heldout(heldout) if heldout else None,
         "summary": score(runs).model_dump(mode="json"),
         "cases": [_case(run) for run in runs],
     }

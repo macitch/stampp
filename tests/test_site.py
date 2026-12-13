@@ -1,13 +1,17 @@
 """The static results page."""
 
+import datetime as dt
 import json
 import re
 import shutil
 from pathlib import Path
 
+from stampp.agent.prompts import PROMPT_VERSION
 from stampp.config import load_settings
 from stampp.evals.cases import EVALS_DIR, load_cases
+from stampp.evals.history import HistoryEntry
 from stampp.evals.runner import CaseRun, record, replay
+from stampp.evals.scorers import score
 from stampp.evals.site import TITLES, build_page
 from tests.perfect import PerfectModel
 
@@ -102,3 +106,30 @@ def test_the_page_is_ready_to_be_put_online(tmp_path: Path) -> None:
     assert "Sample data" in page, "a visitor must not mistake these for real companies"
     assert "Phosphor Icons" in page and "MIT License" in page, "the licence travels with the icons"
     assert "<script src" not in page and 'rel="stylesheet"' not in page
+
+
+def test_the_page_quotes_the_held_out_run_only_if_there_was_one(tmp_path: Path) -> None:
+    """A sentence about testing on unseen invoices must come from the history, not be typed."""
+    only = runs(tmp_path, "clean_basic")
+    assert data(build_page(only, MODEL.id, ""))["heldout"] is None
+
+    entry = HistoryEntry(
+        date=dt.datetime(2026, 12, 13, tzinfo=dt.UTC),
+        commit="abc1234",
+        dirty=False,
+        model_id=MODEL.id,
+        prompt_version=PROMPT_VERSION,
+        split="heldout",
+        repeat=1,
+        passed=True,
+        summary=score(only),
+        case_pass_rate={},
+    )
+    shown = data(build_page(only, MODEL.id, "", heldout=entry))["heldout"]
+    assert shown == {
+        "date": "2026-12-13",
+        "invoices": 1,
+        "accuracy": 1.0,
+        "falseApprovals": 0,
+        "mustNotApprove": 0,
+    }

@@ -117,9 +117,24 @@ def _site(args: argparse.Namespace, settings: Settings, client_factory: ClientFa
         f"Recorded responses from {settings.model.id}, replayed by the code at commit "
         f"{commit[:7]}{'+' if dirty else ''}. {len(runs)} development invoices."
     )
+    try:
+        history = read_history(args.cases_root / "history.jsonl")
+    except ValueError as error:
+        print(f"the history is damaged: {error}", file=sys.stderr)
+        return 1
+    # The newest held-out run that says something about this model and prompt.
+    current = (settings.model.id, PROMPT_VERSION)
+    heldout = next(
+        (
+            entry
+            for entry in reversed(history)
+            if entry.split == "heldout" and (entry.model_id, entry.prompt_version) == current
+        ),
+        None,
+    )
     args.out.mkdir(parents=True, exist_ok=True)
     page = args.out / "index.html"
-    page.write_text(build_page(runs, settings.model.id, note), encoding="utf-8")
+    page.write_text(build_page(runs, settings.model.id, note, heldout), encoding="utf-8")
     missing = sum(run.result is None for run in runs)
     if missing:
         print(f"{missing} case(s) have no usable recording; the page says so", file=sys.stderr)

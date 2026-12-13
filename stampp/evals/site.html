@@ -602,6 +602,15 @@ function invoice() {
   ];
 }
 
+function unseen() {
+  const test = data.heldout;
+  if (!test) return "A test on invoices kept out of that work has not been run.";
+  return test.invoices + " other invoices were kept out of that work. On " + day(test.date)
+    + " the checker got " + percent(test.accuracy) + " of its decisions on them right and approved "
+    + test.falseApprovals + " of the " + test.mustNotApprove + " it should not have. A set this "
+    + "small cannot rule out mistakes.";
+}
+
 function performance() {
   const summary = data.summary;
   const modelAlone = Math.round((summary.model_false_approve_rate ?? 0) * summary.must_not_approve_runs);
@@ -622,7 +631,8 @@ function performance() {
     make("p", "", data.note),
     make("p", "", "All companies, accounts and invoices are synthetic, and bank details are masked. Some "
       + "safeguards were added after a first run on these same invoices showed what was missed, so these "
-      + "figures are not a test on unseen data. That test has not been run yet."),
+      + "figures are not a test on unseen data."),
+    make("p", "", unseen()),
     make("p", "", "stampp is a portfolio project, not a payment product."))];
 }
 
