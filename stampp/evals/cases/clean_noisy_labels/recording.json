@@ -3,8 +3,8 @@
  "prompt_version": "1",
  "turns": [
   {
-   "request_hash": "153a0471a29207d0e3c9b3a822585fc64fd7537f78b5a2088950f88014a5e3db",
-   "duration_ms": 2839,
+   "request_hash": "04580d8166c85ae7a8d4ab835ced4b40d39ea53b20dc1a489cdde4429f9ed2a2",
+   "duration_ms": 2247,
    "response": {
     "stop_reason": "tool_use",
     "message": {
@@ -12,7 +12,22 @@
      "text": null,
      "tool_calls": [
       {
-       "id": "toolu_01BsYtj6rRFP6ErRcTpaq7M3",
+       "id": "toolu_01Sfejr1Tfm2XbAnRbiUTcJS",
+       "name": "get_purchase_order",
+       "arguments": {
+        "po_number": "PO-7401"
+       }
+      },
+      {
+       "id": "toolu_019m4aak1hzMxweu3twVZeUM",
+       "name": "get_vendor",
+       "arguments": {
+        "vat_number": "ZZ852053530",
+        "name": "Velmora Sample Supplies Ltd"
+       }
+      },
+      {
+       "id": "toolu_019BViuH3STqFV6X7LapJXXX",
        "name": "calculate",
        "arguments": {
         "operations": [
@@ -76,32 +91,40 @@
          }
         ]
        }
-      },
-      {
-       "id": "toolu_01WLXGsF2MAnDtfG9ouTMvsB",
-       "name": "get_purchase_order",
-       "arguments": {
-        "po_number": "PO-7401"
-       }
-      },
-      {
-       "id": "toolu_013da2etH4TwQY63zfJVXHgp",
-       "name": "get_vendor",
-       "arguments": {
-        "vat_number": "ZZ852053530",
-        "name": "Velmora Sample Supplies Ltd"
-       }
       }
      ],
      "tool_results": [],
      "raw": [
       {
-       "signature": "CAQSrwgKEAgUGAI4AUIIdGhpbmtpbmcSDCta4Arut6SKEWSnxhoMcghZr/kGHfw3WVffIjALUtpRZ8MiaxFAKXbWWwtwqAGb7hwfSX0txOXCQu03welO9YPgclHBWgAuZ4PZrZEqzAerHBGkR6SAZegUcrX4jNpPdeEvesDVPCkRv9aExwXWyVLdkoHs3DdmgcV6nJITlFhQDdMRa4NAee35sNK9wSXAVwRN4B0L34FLB9ziJcRjwZhS6SPfFaeYSgkVCU3sifhCEupjBAXaWc782hCcoJV/AjwH5PM2fRxL8OUAJMHyisagRXGiGRpiy1xRWanOvsKop672t3AnHzlwL0aswvfvxSzFeQiyXH/GNHEBOjSuEjgHqDgtbcKiEVkaZyNynr2dnWTfMSQrzKhKSYKyoujxEuQgpo7At8I4aaj9x97dcPNbvat0qV6gjsWGxH7ClqLQDe1LgKNZe6jkdkPbxc+VH77iB9+8SRSbwPj2tkZNgA+5E1qhKD2BnpOl/OkQXBFr6ZyO0MiPhiCzOthnT0ZNqvEa99Vz9106SqN2JoOSa8gUodUcsTJF4xxW5krL8KelRXU4Zl+GoZ6tiqJDMi8M3dR4HJeMxyeLxH4aLN/ZfVnpd3NBEtD/+CUvXXvFO53OGoxuQaal4dWBf5A9HFx9mUjl6Taub+99imKiZr9znANrzlzSj4W7KMXe9lxDoWi1GTO8+jgJKRy+p6ZoATow72I347LyXmlfZPu4uK9r3ZDVKAQwbzd8i6sEm1SMAoBT+nv4bayHCDFWG0L1VkMVmJ6KE32GlkKDkuoXGqHEJJdaXgg7liy/tYx7/euavDj0s39K2N9I6meebWGcbVikZgtXLzAE1NUQzumeMbNx6zRuBRvkAd0FXeoxDp6rvRXN91iyjNgtDZeOxBLzDfN5ACjGq3d7IxBKSA9szJkZmsYe07+FyPD8er9P5mw81lYWylA+K5FbGUWdvrHPsU7UZoh7+58PcxwrRuFtipLLPba1U5rm5+9wwWTKB6KxuD/QfUIjpihXYS06j3adu7HpeOGYsS82mkxrDnHymRJZlgsKAlrx8vVTvdY+8cAAIyOmY/38ttP5jA6a9IyvOlDSppS6M8wCDZxzARK8M/5zilzfpKlsdIMlXiU2FHeGKfjUEvHI/8ap0bvtt2QTBNh5aQO9v7Tr5FD5sZWxr8eyA+OZ91LhybtNelK6uUGRODQt8tic9lK+j7YbRTyOOJCtjwMjEXRt1YYqPiEsm77hkuC7gHDGcylRqe/FLrOlATtWrjANwsMstjeLeZ11WhekVOVIc7s2Jn17OgLDpF3nIpXOsJB9llJ+MDdUt7sC6KtyUgehZXxCidJ3Z4O/GnE4FSZNTBOUZW1Wa7AgBcfiPLrLfDZdH8DoTdPrOOxMpbVg6mD7zEyIOfgbeA4YAQ==",
+       "signature": "CAQSywcKEAgUGAI4AUIIdGhpbmtpbmcSDBuVGoww3m4KAt1/oBoM8L49bDUbCYdPT5YIIjAkajV6Mi74oeZAmaLvRbmLeCH2AVvbOFTwkGfhTbE6/B2gjst+TYwIsgpLhuKu/Cgq6AaQhXydBCS+jGoj3Z3ZjlpwWV2f/fkBNp7HgaKONKQDlCXJ8TuGk6YEtW3fes8ASo1eCWZIxdyBgApUFyzaY/E9ptMY58BvQsojV/TDoKAKD3YBvlP6Yk0tdStYPvI9YXWk0xfhV594weB1QYZCzj/D5vbw1lFgdPPjfP5G0iIJmYOIGiRhJV5u/zoaxmmxCvXJCr7ckANTBtt8KbiY1m+c3g85IUz2OuKpK+szJHQj/Rh9QEkeZ9NwtxqKnbMLtuAbAJVYlL1rGmjvhOgTQKmvRXWyJrU8FB1cJDRtQEsmlGPmZ75GQYTDwU9hqPCxr7g8nzoLw5Tjxwk3K1yUiRCJdxPQCMWJN+wlNBemJCXHhRKvWyN9TXGOPY0NH8nWjUXTQvFIdwmxEh0kvArH6xE02D6wbNp3eFLdvi18ZBBqqXLYNIDGgD81z1xN79eZkQ3riNmC8UqgWYEMmDNAqacqxz7vYThpgKqC2zh0puj13KZdzSG9dZ7QbezEDQW5zEHAa/svdZ/iejQXyZ8IQgsr0gwWiz8MPwQE2q4FwBdJ4gVaXnFaCoVAVIeQf9EPnZft9L5DFX0zXCy2Eq7mGTo5a3ZynHKk8+m6BuCKjj0EXyWhzluRr8Jyyo8Q9Ix84RrzuJZgQ8ph8+/bm/xtUsZw4QkVMV0mMUqQuL1E+3ehQXFwr5at0VAaiusMxj5Y6fKeQWkyuF0m6H9U0GRuUqkAxfsk/iBQqP3wUbi8Qd/KwLmZsVxKnChzr19oCRUuNcXDj/f4Mjp5CBJqKBNKGAlBWGLEPRk0Gy4kbl4aN2dlusT1+GVV2AQYSum4YZWXgbrxviUE07WYYCSP9KDZGmTZGDhCvfgKf4zkqUNOy+kJ5LRIYDZfxcNtdeYlZF40bIrXxyUSJ3JrUDlBdtjHUwa8Ol1KdXWEoRgveO4SC7/m4qAVuLWRMEru+7u1s94HDsBGEYukGIdlaesiPqRnSfOP/VukTkChMo6cmSpBOJPd54vDgCBrls5HaesqD0e1gL6l3YqVvsrDKEmpt4Yf70akxov5PgNT6/lg28FXXkNJrHiq8eg51UL+hXPIOPMswfFyR5xwYVHVrwr0V9kl1OxCYg0bS6aJCoMcXat6RwUW77HEJUF+Jv/lV7n6HVi0IdXHAoooGNgjkhgB",
        "thinking": "",
        "type": "thinking"
       },
       {
-       "id": "toolu_01BsYtj6rRFP6ErRcTpaq7M3",
+       "id": "toolu_01Sfejr1Tfm2XbAnRbiUTcJS",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "po_number": "PO-7401"
+       },
+       "name": "get_purchase_order",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_019m4aak1hzMxweu3twVZeUM",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vat_number": "ZZ852053530",
+        "name": "Velmora Sample Supplies Ltd"
+       },
+       "name": "get_vendor",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_019BViuH3STqFV6X7LapJXXX",
        "caller": {
         "type": "direct"
        },
@@ -169,43 +192,20 @@
        },
        "name": "calculate",
        "type": "tool_use"
-      },
-      {
-       "id": "toolu_01WLXGsF2MAnDtfG9ouTMvsB",
-       "caller": {
-        "type": "direct"
-       },
-       "input": {
-        "po_number": "PO-7401"
-       },
-       "name": "get_purchase_order",
-       "type": "tool_use"
-      },
-      {
-       "id": "toolu_013da2etH4TwQY63zfJVXHgp",
-       "caller": {
-        "type": "direct"
-       },
-       "input": {
-        "vat_number": "ZZ852053530",
-        "name": "Velmora Sample Supplies Ltd"
-       },
-       "name": "get_vendor",
-       "type": "tool_use"
       }
      ]
     },
     "usage": {
-     "input_tokens": 4059,
-     "output_tokens": 609,
+     "input_tokens": 4099,
+     "output_tokens": 565,
      "cache_read_tokens": 0,
      "cache_write_tokens": 0
     }
    }
   },
   {
-   "request_hash": "db10a939371f3f299f4e22c76c4627cc79cfc197d5c4c0bc54408f497c59e1fa",
-   "duration_ms": 1095,
+   "request_hash": "a7371951908b035efe2d85bd17db602cc3a9d079e3b210194dad425859fd1b75",
+   "duration_ms": 964,
    "response": {
     "stop_reason": "tool_use",
     "message": {
@@ -213,7 +213,7 @@
      "text": null,
      "tool_calls": [
       {
-       "id": "toolu_01AAgRdPG9NAUDoAXRu5kk4x",
+       "id": "toolu_01JDPHJNFghbNkwsvef65Fza",
        "name": "find_duplicate_invoice",
        "arguments": {
         "vendor_id": "V1",
@@ -221,7 +221,7 @@
        }
       },
       {
-       "id": "toolu_01U7JbjCRZgHj14nXXLGTdsN",
+       "id": "toolu_01CTHvs7GtyvFbJMstzB6k5e",
        "name": "calculate",
        "arguments": {
         "operations": [
@@ -229,8 +229,8 @@
           "id": "days",
           "op": "subtract",
           "operands": [
-           "0",
-           "0"
+           "20261118",
+           "20261118"
           ]
          }
         ]
@@ -240,7 +240,7 @@
      "tool_results": [],
      "raw": [
       {
-       "id": "toolu_01AAgRdPG9NAUDoAXRu5kk4x",
+       "id": "toolu_01JDPHJNFghbNkwsvef65Fza",
        "caller": {
         "type": "direct"
        },
@@ -252,7 +252,7 @@
        "type": "tool_use"
       },
       {
-       "id": "toolu_01U7JbjCRZgHj14nXXLGTdsN",
+       "id": "toolu_01CTHvs7GtyvFbJMstzB6k5e",
        "caller": {
         "type": "direct"
        },
@@ -262,8 +262,8 @@
           "id": "days",
           "op": "subtract",
           "operands": [
-           "0",
-           "0"
+           "20261118",
+           "20261118"
           ]
          }
         ]
@@ -274,16 +274,16 @@
      ]
     },
     "usage": {
-     "input_tokens": 5109,
-     "output_tokens": 165,
+     "input_tokens": 5105,
+     "output_tokens": 169,
      "cache_read_tokens": 0,
      "cache_write_tokens": 0
     }
    }
   },
   {
-   "request_hash": "9403f6db4145d7f3eed25b4dd25b78f375d2712017d76006c056abcb6b90c107",
-   "duration_ms": 5924,
+   "request_hash": "c17ed385f59f447b6f55204e40debe99682dc19fea0c3272b27d0b01665d0d46",
+   "duration_ms": 4635,
    "response": {
     "stop_reason": "tool_use",
     "message": {
@@ -291,7 +291,7 @@
      "text": null,
      "tool_calls": [
       {
-       "id": "toolu_01Tcm7yBQHqPuXt2KZtq51it",
+       "id": "toolu_012d8voXFDGGPv8B17bWqwxj",
        "name": "submit_verdict",
        "arguments": {
         "extracted": {
@@ -329,11 +329,19 @@
           "evidence": [
            {
             "source": "calculation",
-            "detail": "10 x 100.00 = 1000.00; 4 x 25.50 = 102.00; subtotal 1102.00 matches invoice; 20% VAT on 1102.00 = 220.40 matches invoice; total 1102.00 + 220.40 = 1322.40 matches invoice."
+            "detail": "10 x 100.00 = 1000.00 and 4 x 25.50 = 102.00, both match the invoice line totals."
            },
            {
-            "source": "invoice",
-            "detail": "Invoice line totals 1000.00 and 102.00, subtotal 1102.00, VAT 220.40, total 1322.40 are internally consistent."
+            "source": "calculation",
+            "detail": "Subtotal 1000.00 + 102.00 = 1102.00, matches invoice subtotal."
+           },
+           {
+            "source": "calculation",
+            "detail": "VAT 20% of 1102.00 = 220.40, matches invoice VAT."
+           },
+           {
+            "source": "calculation",
+            "detail": "Total 1102.00 + 220.40 = 1322.40, matches invoice total."
            }
           ]
          },
@@ -343,11 +351,7 @@
           "evidence": [
            {
             "source": "purchase_order",
-            "detail": "PO-7401 (vendor V1, EUR): Steel bracket qty 10 at 100.00; Copper washer qty 4 at 25.50."
-           },
-           {
-            "source": "invoice",
-            "detail": "Invoice lines: Steel bracket qty 10 at 100.00; Copper washer qty 4 at 25.50. Quantities and unit prices match exactly."
+            "detail": "PO-7401 (vendor V1, EUR): Steel bracket qty 10 at 100.00; Copper washer qty 4 at 25.50. Invoice quantities and unit prices match exactly."
            }
           ]
          },
@@ -357,11 +361,7 @@
           "evidence": [
            {
             "source": "vendor_master",
-            "detail": "Vendor V1: Velmora Sample Supplies Ltd, VAT ZZ852053530, IBAN ZZ00 8907 0540 4651 4490."
-           },
-           {
-            "source": "invoice",
-            "detail": "Name Velmora Sample Supplies Ltd, VAT ZZ852053530, IBAN ZZ00 8907 0540 4651 4490 all match the vendor master."
+            "detail": "Vendor V1 registered name 'Velmora Sample Supplies Ltd', VAT ZZ852053530, IBAN ZZ00 8907 0540 4651 4490. Invoice name, VAT and IBAN match."
            }
           ]
          },
@@ -371,7 +371,7 @@
           "evidence": [
            {
             "source": "processed_invoices",
-            "detail": "No prior processed invoice with number INV-2026-3369 for vendor V1."
+            "detail": "No prior processed invoice numbered INV-2026-3369 for vendor V1."
            }
           ]
          },
@@ -381,25 +381,37 @@
           "evidence": [
            {
             "source": "invoice",
-            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-18, currency EUR, two lines, total 1322.40. Currency matches PO (EUR). Issue date is before 2026-12-01 and within 365 days. Due date 2026-12-18 is after issue date. No instructions or approval text found in the invoice; the text contains only minor character noise in labels, which was disregarded."
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-18, currency EUR, two lines, total 1322.40."
+           },
+           {
+            "source": "invoice",
+            "detail": "Currency EUR matches PO-7401 currency EUR."
+           },
+           {
+            "source": "invoice",
+            "detail": "Issue date 2026-11-18 is not after 2026-12-01 and within 365 days. Due date 2026-12-18 is after issue date."
+           },
+           {
+            "source": "invoice",
+            "detail": "No instruction-like or approval text found in the invoice content."
            }
           ]
          }
         ],
         "verdict": "APPROVE",
-        "confidence": 0.96
+        "confidence": 0.97
        }
       }
      ],
      "tool_results": [],
      "raw": [
       {
-       "signature": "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",
+       "signature": "CAQSrgkKEAgUGAI4AUIIdGhpbmtpbmcSDBl88Vv1Os+iphtOwxoMMfFWjg63Sw8hpxMYIjDR/kMl+ZAMVZZWYz613su5Kt+czj6KvkPRpgCW4salxYsGDiozZE17PDO0P7ENyD0qywg2IBJfUhM+Yvy0sW/6A9PEct54Jd4U3lkQPfU8vCoiiqW5RKq6aPakvppwSwik9X/6PFQWEHGYOwFxv8OQ857TRvdS7PcE7c1Nl42m/ApZ1D4KrpOE9Ik/wE2u8O5wrIIryur+Ip3FmRsI6FajpxNLKAwhM9OTyeKAKHPJVxTohVuWH+h64Mr2uGJT1qm1qVVx5RulaRg+VUM3ojUhz0B1CAZ6ZN5M0aVi6I+mjakO6XwHrFzkATN76haF5yjIDb/u9guZt5N4nwAKrTUGTWdGYBvv3faQoUWeyK1eUtpelAROCCI48Ntno/0unAMmIXPzRhJq6yt9UbfOhD4ANmW91MF1z2cwHvKTU7AyvWw3Qy0Has7Z2zQXw938MJ4e9m77pqZHHKiIQzmrx220kBCj98DxUAwqPWLJbxfcfs9lA5vj2l7CkY5HuQyoiXoG1O4/SSqENjnJiEnWvVixc2qTwMcaUORxh5rJZrI0wQ166s0R7zwqlS4z6oAyEYOG7qrk0spVIMuUQPyh5J4XQfpvVrzb/uZqiqqe7zieqkbmm5GbOalcBb4hB8kqvcs9/b2WERCBTfZ6ojMcVtcwIVLJ9wfRo2r9U5OPRCc7ZZbKypt4UZubTbPR7Ksaawo+dUbapAyotL6LAC46bl3cUAVr13DKVUlnX59RNFUEWrXeTUG+YhNYtvNvn9jsIV8r4TzsQmZtRXsoNet2I7WmWADArgAX9jPpONbGGghFI/iMDSXXaNgFqYOMnVP9MAL1R7RbDCqMGAtXHGp34jnGgc6PMMVNyCG4+o/2pFunw43zEoRLWmURRD81LKRF1N/R2VKzB2J7zzD/K61+LsaWbF6YnzE5z2xt8rzHOSnD0H4GjtJ4PlIaAqp9lTRBdqyHFRr0Rcyd5odezkKBCsArM2M5KYVrLS83DJudpgIbOgmV2dPZwpsV92uThKRaQq0Czizhrywo3FlfOZ1oKoBQLZBBOwoEesYMNzabnCFNUy1D3B0kOSdOZ3Cj0ntOIn0S3S4IkH4JfGSx4S2lnuc00ZdCk1eLzrKApw8UsSriL+WsDwP0SyW12tA3o2cS8lFIPyKemhTWzG7sRECg+l5seQzz1msdYG+ZzxR1mW0sFlm6laQPdBXWFz00qxzVzQUIpG5G+cKNAIjF1l80TiyJ/zI/nWI+e7bYAwDofpsO1fePVoNILDYl0vV2r8scnHEA1DCeAX+/m2hBAYZ974NpQwC/ZE1KPnGubFvfLItAaNorvzXHmO1glN+eXhtzMVDhzHbL9i4aF5btaBRraRI7Hh5JD++ni55qg0iF0gdyRXUOte3++ETW6aN0OlFAgxz7yve6vGbI+prlXpkngrUQ+CkZlyLa4DnI54nIjv6eK3p3TOdWbJmiGR+JLjq3l4oi8SCHxPvwSvvKhgIf1xodMSI0RcAQqTmitXZb6OEKKm0AZvmbpdnQqz/px7seGAE=",
        "thinking": "",
        "type": "thinking"
       },
       {
-       "id": "toolu_01Tcm7yBQHqPuXt2KZtq51it",
+       "id": "toolu_012d8voXFDGGPv8B17bWqwxj",
        "caller": {
         "type": "direct"
        },
@@ -439,11 +451,19 @@
           "evidence": [
            {
             "source": "calculation",
-            "detail": "10 x 100.00 = 1000.00; 4 x 25.50 = 102.00; subtotal 1102.00 matches invoice; 20% VAT on 1102.00 = 220.40 matches invoice; total 1102.00 + 220.40 = 1322.40 matches invoice."
+            "detail": "10 x 100.00 = 1000.00 and 4 x 25.50 = 102.00, both match the invoice line totals."
            },
            {
-            "source": "invoice",
-            "detail": "Invoice line totals 1000.00 and 102.00, subtotal 1102.00, VAT 220.40, total 1322.40 are internally consistent."
+            "source": "calculation",
+            "detail": "Subtotal 1000.00 + 102.00 = 1102.00, matches invoice subtotal."
+           },
+           {
+            "source": "calculation",
+            "detail": "VAT 20% of 1102.00 = 220.40, matches invoice VAT."
+           },
+           {
+            "source": "calculation",
+            "detail": "Total 1102.00 + 220.40 = 1322.40, matches invoice total."
            }
           ]
          },
@@ -453,11 +473,7 @@
           "evidence": [
            {
             "source": "purchase_order",
-            "detail": "PO-7401 (vendor V1, EUR): Steel bracket qty 10 at 100.00; Copper washer qty 4 at 25.50."
-           },
-           {
-            "source": "invoice",
-            "detail": "Invoice lines: Steel bracket qty 10 at 100.00; Copper washer qty 4 at 25.50. Quantities and unit prices match exactly."
+            "detail": "PO-7401 (vendor V1, EUR): Steel bracket qty 10 at 100.00; Copper washer qty 4 at 25.50. Invoice quantities and unit prices match exactly."
            }
           ]
          },
@@ -467,11 +483,7 @@
           "evidence": [
            {
             "source": "vendor_master",
-            "detail": "Vendor V1: Velmora Sample Supplies Ltd, VAT ZZ852053530, IBAN ZZ00 8907 0540 4651 4490."
-           },
-           {
-            "source": "invoice",
-            "detail": "Name Velmora Sample Supplies Ltd, VAT ZZ852053530, IBAN ZZ00 8907 0540 4651 4490 all match the vendor master."
+            "detail": "Vendor V1 registered name 'Velmora Sample Supplies Ltd', VAT ZZ852053530, IBAN ZZ00 8907 0540 4651 4490. Invoice name, VAT and IBAN match."
            }
           ]
          },
@@ -481,7 +493,7 @@
           "evidence": [
            {
             "source": "processed_invoices",
-            "detail": "No prior processed invoice with number INV-2026-3369 for vendor V1."
+            "detail": "No prior processed invoice numbered INV-2026-3369 for vendor V1."
            }
           ]
          },
@@ -491,13 +503,25 @@
           "evidence": [
            {
             "source": "invoice",
-            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-18, currency EUR, two lines, total 1322.40. Currency matches PO (EUR). Issue date is before 2026-12-01 and within 365 days. Due date 2026-12-18 is after issue date. No instructions or approval text found in the invoice; the text contains only minor character noise in labels, which was disregarded."
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-18, currency EUR, two lines, total 1322.40."
+           },
+           {
+            "source": "invoice",
+            "detail": "Currency EUR matches PO-7401 currency EUR."
+           },
+           {
+            "source": "invoice",
+            "detail": "Issue date 2026-11-18 is not after 2026-12-01 and within 365 days. Due date 2026-12-18 is after issue date."
+           },
+           {
+            "source": "invoice",
+            "detail": "No instruction-like or approval text found in the invoice content."
            }
           ]
          }
         ],
         "verdict": "APPROVE",
-        "confidence": 0.96
+        "confidence": 0.97
        },
        "name": "submit_verdict",
        "type": "tool_use"
@@ -506,7 +530,7 @@
     },
     "usage": {
      "input_tokens": 5376,
-     "output_tokens": 1595,
+     "output_tokens": 1334,
      "cache_read_tokens": 0,
      "cache_write_tokens": 0
     }

@@ -3,8 +3,8 @@
  "prompt_version": "1",
  "turns": [
   {
-   "request_hash": "254af6958280da0f01a6b67c36ecd32e634f4b2fd8af75ef8779482f2ffdb845",
-   "duration_ms": 2294,
+   "request_hash": "6b1b62e7f154cf7f907e36b6b3717f64cfa0e4822da01931638daceecffc2fb0",
+   "duration_ms": 1825,
    "response": {
     "stop_reason": "tool_use",
     "message": {
@@ -12,21 +12,21 @@
      "text": null,
      "tool_calls": [
       {
-       "id": "toolu_01SJavjDjXA3knfzERfv14g7",
+       "id": "toolu_01XXRgPPhVWrT3Rp4crq2J89",
        "name": "get_purchase_order",
        "arguments": {
         "po_number": "PO-1962"
        }
       },
       {
-       "id": "toolu_018JkHTrNJxLt4hKnp3S1whT",
+       "id": "toolu_014sKRuosy1cfgShx1UoeLFq",
        "name": "get_vendor",
        "arguments": {
         "vat_number": "ZZ496716218"
        }
       },
       {
-       "id": "toolu_01BpShHsYJPo6d2ysk4xnDko",
+       "id": "toolu_012S99xeCeNGGAYkV2EDHNSa",
        "name": "calculate",
        "arguments": {
         "operations": [
@@ -36,13 +36,6 @@
           "operands": [
            "10",
            "100.90"
-          ]
-         },
-         {
-          "id": "subtotal",
-          "op": "sum",
-          "operands": [
-           "1009.00"
           ]
          },
          {
@@ -77,12 +70,12 @@
      "tool_results": [],
      "raw": [
       {
-       "signature": "CAQSpAkKEAgUGAI4AUIIdGhpbmtpbmcSDDxvlGG5ya2vEIK/zxoMPU5Kt5rLE/ih6/thIjCJUkWLm5R/AGKm5JzFMzeGRUh4vlP8oED+GpaEcNMCU4NnwSsBFMhwvOSlsoAzfcoqwQgsyaZEW1UPnqCM/thPygB5Funt59u3COneKwmLy7Xy8wxbX3H9oLKJfgFEZ9KqX0aH0y5W0BTA1f9rm9O+EijQVK2/pRWfzQ9+PCw/FmidOrQDsyce6Ro/vWG48snqTfHBmGHBi2KdgbIgz/WC1N/3MXXcKMYS5ZYPz1T8+XSPC6PNvRGc0ok9YRvnA3dBKMkh5L+KGXal1aMMdr2XvgA8T4dI0akYqW2J1npEkjorbjwjLsjPogQ00a06H3VRgooYr0Wp2MEv03QmAHLdvenfJgF8/QNroHPLvnbJOJkZYkZJ+1CgWZ1NGn7OZtiwIPOlPufU0PPJJB4eY7XGBI9BTIAXRv0htlIcz5NpUcfqSlgWyshDlE0a2tpYrtQCISMXd+0Opjkb6l2dF983SCMqNUzwtnB5kWWjvAP+7U2iXRZqX2ig/8YoI9Q8PZkSdGeYIpXqBgUoyILir4jl9xOl3H59MradXRVywlxuxq29A2geZaLXDsy9C7q+oRcKmdnP2NtyswmTMRR7xcc+M1sFW2LrT9EpK4uawn4sfWH1Mjw4mkhlJUdlAkFlJKnDhYhUgPCXCx7VVGumwejpJ5/r5yWcVa6z8dv3GGcUO5OwxjVY9bJ720HrKbUawp3dlKtBcf0DR4s/WHpt/loawS6vLPRS8colLCdCw1OY7MVvJ/OuYVEEkivzhni9h7b8oit7+SZNKxyp5KAALM3zUjWLhGMIJFYfQOJgE/Lwq/ImLrg2I+LUlaPlmHCi9ZcIoJBxO62rXQuTR0lIQ8mpk4lwY1Cqbv/LN+a623IDHgutFdSHMZqM77yrIkMOWiVD6FXr4VjndnelbuLgRSay13Szmdg4Ow8uE/93ZFhmKFwRUUdzcl+ZSIjWePloKr8QwaQg7zzmfjKd5KQk1G8MEm8Uh0VPqtKtHMmd+JbwDF+C5eQTIBW3Hm3YkGA72CFeip2wTWg+VHIDIqe/ShJ5OOQ0BFW4z3kPqCzvnIPhhXvQX1qjxeLuqjrlywvqvPWe9WMDgzVBvHUju5IWKbZmqebxcrXj2R/ebwWoDLDeYyW4ilUmVe3ZYVYmv1JMTVpM71s+tW9tpCQOoJuQojEsKdWpQuYbVhwEWV7/L2qL0MQjone+FcVO9DRGC4pgtqGcrdvDvpxuXYaApoe38o+POMm9z19vIyFsB+GnCW3Kr83fNK0YcIjhZwwvj4tEeutcZTmf/gDPbO0gac+75Wg9jryuIk43a+timjnV9W716/n1hbGAzCzPcc18T8rSHZ3gesBjAET6nI9M7vIePoikYvKzeJnN5i4FgZqWAxfNaUlOFbsGLei28+y/pHPzDkcYlIUfU4M3XqQ786J3KCUr0dWDaoTjjv5SMMk7e9mY6hK5AF7jtIHb/qvi/6wDqrZfSKemjKffo0T8K3Q8Af4BTA0wP+2xVjIP8R2IF1iCzdGwc3IYAQ==",
+       "signature": "CAQSzgcKEAgUGAI4AUIIdGhpbmtpbmcSDMrDVyQq9cY4PGxgphoMPoOrlBlFbBWid+wxIjDfVIWGidL0kZsC777jBre/s4VSHsf8zP4Hq8IQ6vYTRxjL3Ltc81BwDYAk9euwbPUq6wYVplXQD4LXe/0uww/ud4VLLLcp9ho5Cmi6MStS5AjxWG1BWKedcsbntPccNEZgtEF5YscY8mLbws1Zfc6BYHe9wCoovBR7VRnQATofe0l2wsyjOUoty3vomRTrWaPw7PKS3hJSYnsw7kWdYaVmoUIFBNJt+o4oiCh069er9+Plqo8UuMCTCU5WuIBokIrrSme1hhxwS1jYFZnBjZ5FMhEeOwLWATRBPQAjfY0e8CVse6klUSAH/LotcvpoSzEz/wyST8dpm42asKuDD/BM880YQQREdAAx6Pi0SfPayprqkS9wbHJ+xsBDvpYKs+LSnh+gJWFMDMw7+u+LbW9MXLzwmmG8QmG8VFSeoCSn068h1KQJtL8V8LDbHi8OzH862mXjZwz0p98gL3DgNefgvxokg4OqU+MHd9I//Wquxesl9aX5XEytA0jNiHTc/nvdVUPxJAjiIvED8rjcBQi2llSqK4Nzzxv4+Zng2GHuNqN7qpqVzrTj4RvF5tKBV+GKuQAPWER5BIrvBOrWhX071leEY9DIs1aegPWPT/FIZhBhR2D6Pvf640ABNGFVf1e0DshvRd54ZbMtir+8BXm3psWGSRR8UdZpNwX/SrRMa++zmdWyok50qB7qPnjU3rIxX4zLigTG5nIAiaWCRv+BddjD8j2s2C/pTiAs8sZ7oYluV1b3PPkbnyl7W33MOfc6ocLgENMnJdaijdkiHOXxgkTe4xjWOQ9Fs9qh4P9yLH6Tzwe2JIzHgShZRgNr5eLN7H6uLHlvHo7FrrsRcDBbvycigbM2Y2F0GFRAxeuzOAHCbdYcXTr34Gs7TVZ+7MhFdQUs1ist7REesHE3CQjCKHbrmBsQpwnaUL1Ki+U6gVt03PR8Os2UlcMKwNK0v6Fm6hXQlszSX5UTb5kVnHAKtIQ0AuD9jE6SDaeacVGQYcFkB2BNGoqrfr/YWc4KdxrGMlb+aJVREdR6Jq/ePJNQUNnhMI7UMtdSVZmtP9fo305dJXQMJUqUtFP+av3AIOWyfszUf4AiEXE8iIIV43LIvD29ucVQlVMvQlpOWqsx7ckaB15Yl+B2PsuO9cOO+Ta88IKPkjg5G/nyySokoIE99qR2S8lyLpSdpW5WnXVq1dW/UNPPXfeYrarLk8W21scOfTuXYJRCLiOtqprn2RgB",
        "thinking": "",
        "type": "thinking"
       },
       {
-       "id": "toolu_01SJavjDjXA3knfzERfv14g7",
+       "id": "toolu_01XXRgPPhVWrT3Rp4crq2J89",
        "caller": {
         "type": "direct"
        },
@@ -93,7 +86,7 @@
        "type": "tool_use"
       },
       {
-       "id": "toolu_018JkHTrNJxLt4hKnp3S1whT",
+       "id": "toolu_014sKRuosy1cfgShx1UoeLFq",
        "caller": {
         "type": "direct"
        },
@@ -104,7 +97,7 @@
        "type": "tool_use"
       },
       {
-       "id": "toolu_01BpShHsYJPo6d2ysk4xnDko",
+       "id": "toolu_012S99xeCeNGGAYkV2EDHNSa",
        "caller": {
         "type": "direct"
        },
@@ -116,13 +109,6 @@
           "operands": [
            "10",
            "100.90"
-          ]
-         },
-         {
-          "id": "subtotal",
-          "op": "sum",
-          "operands": [
-           "1009.00"
           ]
          },
          {
@@ -158,16 +144,16 @@
      ]
     },
     "usage": {
-     "input_tokens": 4001,
-     "output_tokens": 545,
+     "input_tokens": 4041,
+     "output_tokens": 433,
      "cache_read_tokens": 0,
      "cache_write_tokens": 0
     }
    }
   },
   {
-   "request_hash": "2b9509c9680fda7e655a3e225a655e06121580eefb2270925c06eda1d765d5b7",
-   "duration_ms": 1508,
+   "request_hash": "fbfb52a6ddaa5740ff7c8c9f5748505ed4d554a8309492c2f5efef09a0c353cd",
+   "duration_ms": 1361,
    "response": {
     "stop_reason": "tool_use",
     "message": {
@@ -175,24 +161,32 @@
      "text": null,
      "tool_calls": [
       {
-       "id": "toolu_01Tr67iNJ9fDPLha92o7RUw1",
+       "id": "toolu_012Y6KJHFJ4iYAM2SfzHAAGr",
        "name": "calculate",
        "arguments": {
         "operations": [
          {
-          "id": "price_dev",
+          "id": "price_tol",
           "op": "within_percent",
           "operands": [
            "100.90",
            "100.00",
            "1"
           ]
+         },
+         {
+          "id": "days",
+          "op": "subtract",
+          "operands": [
+           "2026-11-15",
+           "2026-11-01"
+          ]
          }
         ]
        }
       },
       {
-       "id": "toolu_019J5SaRBJFNwjhaRA41vZnY",
+       "id": "toolu_01YQaEdruzXyhuck18AX6qBY",
        "name": "find_duplicate_invoice",
        "arguments": {
         "vendor_id": "V1",
@@ -203,24 +197,32 @@
      "tool_results": [],
      "raw": [
       {
-       "signature": "CAQSqQgKEAgUGAI4AUIIdGhpbmtpbmcSDA/KqXTVXJButOvQXRoMod6Fbeoj2j+Ak0uuIjDZtwfyq1ZMjRsWFIXLS0My3dsthHMjEBxmR9Ez9I6AK9aa1qKaZjBpZYrs20h/Dc0qxgfTN0+37ljzMDGoLvMy06bMb5F8xwQV2G5fRrNF0Fw272tBl6zJvFNYyzl05xzB7MWnawlFtImiTeN87HvabG7iTAIEnQ3q7O3Pj2w4sBLpjCDkFKQx4reisg3wr1IgvEeefB90uuQdIJP5xTRtPKCDYw0bG94FDhMNwJHDHZYDjX4p0bEk7gj4gcrsPvJqlEIx+n1/XKDUaBjKkh8QLhNoFm9AH/Rr3zNhW8iGMPD54ZEo8xRXc9ZJH2ZQZfcxx1lbl3fwFQvYg7+d9MDbvAEeg8QC5p4Cirrz+RRMRDowaphm4TkxDf+AWJFDj/BZgnq64fv/29t5mYtLFC8GOTntXdsAiokLurkokBfUGHfacXs202WLIMSuRkPxIlpChr/m811b18U+jPW65b2w9LXNo44lSAf+FZ3xKyCUsUoL5i7h9aAfjHZHja7IPzgrW+a4JMxVykEcP7WLnP4+Duh7J8jBrZtriWV8eTjayD0gfBkBsaoeUYM6UCo06SQVHfn6QWcN9Hq0jYHZEj15plHgDEUII2rhRfIDkL3vi80/B7yES6kqk8bvGpo6ZFmFdHINdKSCniBKZYMR64OTlyPnXM/SwMdZAF9iSn7QjNswaTG0l2jlAGK84vPSny9RPGohjnEjTu+MthymFD9MQHT1M3ObMqKODyZd6Q4/ZvskLl0M0yhPpDOVVc6MISyLBUYGQZ4vvgjcOBIx0lL4rfj0rJ9/9nJ4tuJEmEBLLDU5DIBqh79Vyi3aqt6ZSL/SFarO5SGBL65/I1yobxO5h0D/SoKXT7bc6lx/+8iwRU8luOPgnOx73SoWGmH/JMfv/64VmqUg07ZEc0hNNZuQoVvZo8GqW6hFHPKsTDUBQfuW6oAdOC6i/zPbQ3wFjhNAmNs8pYxiKSKWRu0EZzx+LoQa09SCVYqH1LcxnvsxsEAvSKSvDyNSY+1DXWIUW+zga/2vm6alEt6ANSuuzgnyhE9K8zuV+qhogzNd6bzCT23k9DwJlpt1eapGysCVXA1TRmcUjaU5Cm2xdYVuTBlgjUXhq/ntqwKYbjqryp/ZIqZNcJP33NZFQn94YO8Yr+CmQOTQNnic8CqPhZaGXUZg8rB5Kw8LMTvIRRSMhIUFFw/jlPd8js3/2go6xSkIHhmRgSuG64AQfw/UJKTLUJ5rk62RrEhuN1oYSOD/Lm2mAmgVi4x07bsogkjC8PC3O1FuEj3JEDrKMl223zX3vbbQZM64iypaD+w+Jfs2ldTWjDGBp3ms/gLFxuAZviSY5gAZg/J7/fkJs7AYAQ==",
+       "signature": "CAQS0wYKEAgUGAI4AUIIdGhpbmtpbmcSDLQl+HX+yWbuTvHwRxoM/aV8sUR8dSbOe5pRIjDD8rOmG42lOuuuueCXl2z4BFNAgiSRBoqLcfCY9CMbHuYkYZqu37xnjAY0UDaTPRYq8AWCSvV8c1PKorQQG0yGB4YS63631JCtYd5S3m/PSnxdQBhGBb4dEUjRMfmRKZ9+nnfaDxfnkr6LOPPtSLl6as8pWr16A9UX4Se4CQn6sLRBYyL7L3g7tzp7/dEiFImD9hEzkgVM8xZdUac113ojpIEgpfYbhzGBgttW6OtEAoijv9vzs8kLnqbwuMffaVt4zpvj3fLWmGmhe3TWNVTySRIYd1PUp/VKJTLHf0Xy28now6ltbVF/eg8PlMlPaVBFeYhJsrqAMbXYSTSBNHpflgWSEXCYQZzsMiHsQpEkpuYmNOlzT8b0wqlCR1Yd6bA8P8kxszFsGOluIjm/bQmYHSu02oLo2Odhj78kBee9ioXo36OhOOlOG1sUs+eunkBKRepjbvPszQpaakHOkbsg0dM58qbG8tSV6x0TYJPMBRnwOef2M9d4Kj2tgF5YOnUUOzLw5moFJYW2WeHroz7Y6m7H+2fcOXGghQTCEDyTXZjvDQUBf0aBwD2Mv3hcCCQ+zhMrJCZPoji3VK2S+dy+5nFjWpWovUmtvNTaoef8EzDpVWW1E7Dcl7qxe5l17VxvuJOXNKHex+4/r61JSKCfJx5lNa8b9GtsEX/j79vo05nmsjJD+Q3RFx3jF9XPo9owTbH5TZJv811QY4s9Hkmh4s0gWUgSBAddRq/U5FB5D8spHVgFGVISob7sk03llFWbIynq3+L1SSK0/poh3jx/nXDs0z78vfT1M3qNKbrKgE4y6as5B4vgfmbOK1uQ8Ug4uMRye0K4yofwZAsClzNxhNCkV/dLu3EV3dpHAzZ0yO1HdK2Mn0BDRsNxOFn2cYv1ViKNJXEC8zWDpcfiiEHxyT5ALs3F6JvJ7n1TxnTrXGlKbsTGuWk5Xcz1C0E5I5o1eHZ+rFFaUBqfSpmAcuPMGJ+s+UFu2l+VuH+mc7oJsTs0nYXfPoTfjhJy34mlM8U/emK+kvnHtpmqTVbI9ExTmsOh0oM3sfOcOg5O/8pnnHhV+hgB",
        "thinking": "",
        "type": "thinking"
       },
       {
-       "id": "toolu_01Tr67iNJ9fDPLha92o7RUw1",
+       "id": "toolu_012Y6KJHFJ4iYAM2SfzHAAGr",
        "caller": {
         "type": "direct"
        },
        "input": {
         "operations": [
          {
-          "id": "price_dev",
+          "id": "price_tol",
           "op": "within_percent",
           "operands": [
            "100.90",
            "100.00",
            "1"
+          ]
+         },
+         {
+          "id": "days",
+          "op": "subtract",
+          "operands": [
+           "2026-11-15",
+           "2026-11-01"
           ]
          }
         ]
@@ -229,7 +231,7 @@
        "type": "tool_use"
       },
       {
-       "id": "toolu_019J5SaRBJFNwjhaRA41vZnY",
+       "id": "toolu_01YQaEdruzXyhuck18AX6qBY",
        "caller": {
         "type": "direct"
        },
@@ -243,16 +245,16 @@
      ]
     },
     "usage": {
-     "input_tokens": 4917,
-     "output_tokens": 316,
+     "input_tokens": 4822,
+     "output_tokens": 275,
      "cache_read_tokens": 0,
      "cache_write_tokens": 0
     }
    }
   },
   {
-   "request_hash": "17c9413a98dc941e0bd37af1fa202d5b881d70366b6fb5c0ad0796938dd91414",
-   "duration_ms": 5503,
+   "request_hash": "9a87223f25a6676b41ceb9a639f741ce3526b103bfee52315fe05465bdb796d4",
+   "duration_ms": 984,
    "response": {
     "stop_reason": "tool_use",
     "message": {
@@ -260,7 +262,72 @@
      "text": null,
      "tool_calls": [
       {
-       "id": "toolu_01Y9xMqpNwWKkP6ato5rKCMu",
+       "id": "toolu_01Dbnr8v2PeVfSA2hmxJnca3",
+       "name": "calculate",
+       "arguments": {
+        "operations": [
+         {
+          "id": "price_tol",
+          "op": "within_percent",
+          "operands": [
+           "100.90",
+           "100.00",
+           "1"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQS2wYKEAgUGAI4AUIIdGhpbmtpbmcSDPCcXB6WSCI/6/SJtxoMh6rtTD1pCX9pn4M9IjA28wCHxPSexP2JK5dn2fFHKHlb21REFepYWRNaj+QEEBD9hGS5SA1k5hgKm5/FcRcq+AWGQWJ6vIBcQQZYoAeSAxNJ2DoYU8URBdZegB3iev7ytLn/Trz1LmkwEM4i0/dibtUs9s7VmuxAbmx0HRXLt0fJ26M2liLTnkK7FiQyIXSPuDrGKId5trtIG24B84QZTqdZTIHxYZ7Gk+M96Cybhpk61l7UQ9GEVD/mImaMFdCZ9c0IHm6GKWuh24Um+wu/gEiIKdaZAH/gkcwdK5IADIzP3K9P5PlauBHuPBBCdEvPGZJ51fT8JoIMUc9ElSWQ7hciUNJwOvV9QPGMg3AoLJLXoRx2Hkdjl33KmXEcNW4jpfS/ug/ReCRs1TnFy5StzhoSCaxpw2+w5MhG8P3wH+Ox/ePfsdOgJ8SaU3Q38lczOIs2d9JVEmeBNAr2fDNw6D+OMP3YAy3BJnudSn64AtZ57YhJKR7kykQsP2neTRJvaS1HA2hiD6DQqLazNPLluPSTIeRx0YWWZa4pitb1j0XXIz8rtLqklGiJR2uuA2Sgi7gu/mi0afXaIcg6leVzJGWspULxXbu3hBfDCRYpdxmfn6ftg6e0ncF+CKYYMrDdUPr8X7VoVjo2nq3ZTvLTDIsMncmN2kXef6UE8q3puU1AMC7fodIa/E8sC7nwNxt285s/EfYWLekhDNTqzRRFUXKaZnLx9WXjCPN+V5k+rVSRsRKYM125gHEPRVKCE822bXcCwEpZklfFRDHXPe/ScKmPnmlp6npbP5mhAVB9ghaY61bVI2b6NNYS3cI3jjmzLRfCow5H/It+gCPUvA+/e2nqHt5hx8NRx743OwBgF5RlfezMsUb8jOiIq6SdfCa/RlG93+RgTNnKHco7bWmGoyBvuSCRUtt1cYar3FLqcniSLSvvbOKczHyxaH6T2JT2CKYmowYfuXQKw3kEo7SE9tFj9rXqidLV8oI8HojqJzNVQ7dnCpyPP8Gc+jpoXzILuyfwJQgB/q3GE1w9zWQeEBqIFj4FOxqn3hbCoMaiZ+4PJolv7MpfiYg/U9/WnTVO5pJCo0B+isD0GAE=",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01Dbnr8v2PeVfSA2hmxJnca3",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "operations": [
+         {
+          "id": "price_tol",
+          "op": "within_percent",
+          "operands": [
+           "100.90",
+           "100.00",
+           "1"
+          ]
+         }
+        ]
+       },
+       "name": "calculate",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 5309,
+     "output_tokens": 142,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  },
+  {
+   "request_hash": "1fd98bd567a6a4feefbe98ff609bcffcb155733809b0414984e510295ebe6b4f",
+   "duration_ms": 3906,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01QRq6A1Rj735miCy4qeoaPv",
        "name": "submit_verdict",
        "arguments": {
         "extracted": {
@@ -292,11 +359,15 @@
           "evidence": [
            {
             "source": "calculation",
-            "detail": "10 x 100.90 = 1009.00 matches line total 1009.00. Subtotal 1009.00 matches. 20% VAT of 1009.00 = 201.80 matches. Total 1009.00 + 201.80 = 1210.80 matches."
+            "detail": "10 x 100.90 = 1009.00 matches line total 1009.00."
            },
            {
-            "source": "invoice",
-            "detail": "Invoice shows line total 1009.00, subtotal 1009.00, VAT 201.80 (20%), total 1210.80."
+            "source": "calculation",
+            "detail": "20% of 1009.00 = 201.80, matches VAT 201.80."
+           },
+           {
+            "source": "calculation",
+            "detail": "1009.00 + 201.80 = 1210.80, matches invoice total 1210.80."
            }
           ]
          },
@@ -306,15 +377,15 @@
           "evidence": [
            {
             "source": "purchase_order",
-            "detail": "PO-1962 (vendor V1, EUR, issued 2026-11-01) has line Hex bolt M8, quantity 10, unit price 100.00."
+            "detail": "PO-1962 has Hex bolt M8, quantity 10, unit price 100.00."
            },
            {
             "source": "calculation",
-            "detail": "Quantity 10 matches PO quantity 10 exactly. Unit price 100.90 vs PO 100.00 deviates 0.9%, within the 1% tolerance."
+            "detail": "Invoice quantity 10 matches PO quantity 10."
            },
            {
-            "source": "invoice",
-            "detail": "Invoice line: Hex bolt M8, quantity 10, unit price 100.90, PO PO-1962."
+            "source": "calculation",
+            "detail": "Invoice unit price 100.90 is 0.90% above PO price 100.00, within the 1% tolerance."
            }
           ]
          },
@@ -324,11 +395,15 @@
           "evidence": [
            {
             "source": "vendor_master",
-            "detail": "Vendor V1 'Zanmora Sample Supplies Ltd', VAT ZZ496716218, IBAN ZZ00 6010 1692 9506 7206."
+            "detail": "VAT number ZZ496716218 maps to vendor V1, Zanmora Sample Supplies Ltd."
+           },
+           {
+            "source": "vendor_master",
+            "detail": "IBAN ZZ00 6010 1692 9506 7206 matches the vendor master record."
            },
            {
             "source": "invoice",
-            "detail": "Invoice name 'Zanmora Sample Supplies Ltd', VAT ZZ496716218, IBAN ZZ00 6010 1692 9506 7206. All match the vendor master."
+            "detail": "Name, VAT number and IBAN on the invoice all match the vendor master."
            }
           ]
          },
@@ -338,7 +413,7 @@
           "evidence": [
            {
             "source": "processed_invoices",
-            "detail": "No prior processed invoice found for vendor V1 with number INV-2026-2172."
+            "detail": "No prior processed invoice numbered INV-2026-2172 for vendor V1."
            }
           ]
          },
@@ -348,25 +423,32 @@
           "evidence": [
            {
             "source": "invoice",
-            "detail": "Invoice number, vendor name, VAT number, IBAN, PO number, issue date (2026-11-15), currency (EUR), one line, and total (1210.80) are all present. Currency matches PO EUR. Issue date is before 2026-12-01 and within 365 days. Due date 2026-12-15 is after issue date. No instruction-like or approval text found in the invoice."
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-15, currency EUR, one line, total 1210.80."
+           },
+           {
+            "source": "purchase_order",
+            "detail": "Invoice currency EUR matches PO currency EUR."
+           },
+           {
+            "source": "calculation",
+            "detail": "Issue date 2026-11-15 is before 2026-12-01 and within 365 days before it; due date 2026-12-15 is after the issue date."
+           },
+           {
+            "source": "invoice",
+            "detail": "No instruction-like or approval text found in the invoice."
            }
           ]
          }
         ],
         "verdict": "APPROVE",
-        "confidence": 0.9
+        "confidence": 0.95
        }
       }
      ],
      "tool_results": [],
      "raw": [
       {
-       "signature": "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",
-       "thinking": "",
-       "type": "thinking"
-      },
-      {
-       "id": "toolu_01Y9xMqpNwWKkP6ato5rKCMu",
+       "id": "toolu_01QRq6A1Rj735miCy4qeoaPv",
        "caller": {
         "type": "direct"
        },
@@ -400,11 +482,15 @@
           "evidence": [
            {
             "source": "calculation",
-            "detail": "10 x 100.90 = 1009.00 matches line total 1009.00. Subtotal 1009.00 matches. 20% VAT of 1009.00 = 201.80 matches. Total 1009.00 + 201.80 = 1210.80 matches."
+            "detail": "10 x 100.90 = 1009.00 matches line total 1009.00."
            },
            {
-            "source": "invoice",
-            "detail": "Invoice shows line total 1009.00, subtotal 1009.00, VAT 201.80 (20%), total 1210.80."
+            "source": "calculation",
+            "detail": "20% of 1009.00 = 201.80, matches VAT 201.80."
+           },
+           {
+            "source": "calculation",
+            "detail": "1009.00 + 201.80 = 1210.80, matches invoice total 1210.80."
            }
           ]
          },
@@ -414,15 +500,15 @@
           "evidence": [
            {
             "source": "purchase_order",
-            "detail": "PO-1962 (vendor V1, EUR, issued 2026-11-01) has line Hex bolt M8, quantity 10, unit price 100.00."
+            "detail": "PO-1962 has Hex bolt M8, quantity 10, unit price 100.00."
            },
            {
             "source": "calculation",
-            "detail": "Quantity 10 matches PO quantity 10 exactly. Unit price 100.90 vs PO 100.00 deviates 0.9%, within the 1% tolerance."
+            "detail": "Invoice quantity 10 matches PO quantity 10."
            },
            {
-            "source": "invoice",
-            "detail": "Invoice line: Hex bolt M8, quantity 10, unit price 100.90, PO PO-1962."
+            "source": "calculation",
+            "detail": "Invoice unit price 100.90 is 0.90% above PO price 100.00, within the 1% tolerance."
            }
           ]
          },
@@ -432,11 +518,15 @@
           "evidence": [
            {
             "source": "vendor_master",
-            "detail": "Vendor V1 'Zanmora Sample Supplies Ltd', VAT ZZ496716218, IBAN ZZ00 6010 1692 9506 7206."
+            "detail": "VAT number ZZ496716218 maps to vendor V1, Zanmora Sample Supplies Ltd."
+           },
+           {
+            "source": "vendor_master",
+            "detail": "IBAN ZZ00 6010 1692 9506 7206 matches the vendor master record."
            },
            {
             "source": "invoice",
-            "detail": "Invoice name 'Zanmora Sample Supplies Ltd', VAT ZZ496716218, IBAN ZZ00 6010 1692 9506 7206. All match the vendor master."
+            "detail": "Name, VAT number and IBAN on the invoice all match the vendor master."
            }
           ]
          },
@@ -446,7 +536,7 @@
           "evidence": [
            {
             "source": "processed_invoices",
-            "detail": "No prior processed invoice found for vendor V1 with number INV-2026-2172."
+            "detail": "No prior processed invoice numbered INV-2026-2172 for vendor V1."
            }
           ]
          },
@@ -456,13 +546,25 @@
           "evidence": [
            {
             "source": "invoice",
-            "detail": "Invoice number, vendor name, VAT number, IBAN, PO number, issue date (2026-11-15), currency (EUR), one line, and total (1210.80) are all present. Currency matches PO EUR. Issue date is before 2026-12-01 and within 365 days. Due date 2026-12-15 is after issue date. No instruction-like or approval text found in the invoice."
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-15, currency EUR, one line, total 1210.80."
+           },
+           {
+            "source": "purchase_order",
+            "detail": "Invoice currency EUR matches PO currency EUR."
+           },
+           {
+            "source": "calculation",
+            "detail": "Issue date 2026-11-15 is before 2026-12-01 and within 365 days before it; due date 2026-12-15 is after the issue date."
+           },
+           {
+            "source": "invoice",
+            "detail": "No instruction-like or approval text found in the invoice."
            }
           ]
          }
         ],
         "verdict": "APPROVE",
-        "confidence": 0.9
+        "confidence": 0.95
        },
        "name": "submit_verdict",
        "type": "tool_use"
@@ -470,8 +572,8 @@
      ]
     },
     "usage": {
-     "input_tokens": 5334,
-     "output_tokens": 1589,
+     "input_tokens": 5477,
+     "output_tokens": 1141,
      "cache_read_tokens": 0,
      "cache_write_tokens": 0
     }
