@@ -26,6 +26,7 @@ Only commands that call the model need this.
 | `stampp eval --live` | Runs the golden cases against the model | Yes |
 | `stampp eval --record` | Like `--live`, and saves the responses for replay | Yes |
 | `stampp eval report` | Writes the results table and chart from history | No |
+| `stampp site` | Writes the results page to `site/index.html` | No |
 | `stampp trace show RUN_ID` | Prints a readable timeline of one run | No |
 
 Put `uv run` in front of each.
@@ -51,6 +52,15 @@ The synthetic cases are written for 1 December 2026, hence `--as-of` above.
 | `--split dev` or `heldout` | Which cases; `dev` is the default |
 | `--case NAME` | Only this case; can be repeated |
 | `--repeat N` | Runs per case, with `--live` |
+
+### site
+
+```sh
+uv run stampp site
+```
+
+Writes one self-contained page from the recorded development runs, with the held-out figures
+from the history. `--out DIR` changes where. Any static host can serve it.
 
 ### trace show
 

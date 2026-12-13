@@ -8,7 +8,7 @@
 stampp/
   agent/        the loop, tools, code checks, retries, tracing and prompt
   llm/          the model interface, the Claude adapter and a fake
-  evals/        cases, recording, runner, scorers, history and reports
+  evals/        cases, recording, runner, scorers, history, reports and the results page
   cli.py        the stampp command
   terminal.py   makes outside text safe to print
   config.py     typed settings

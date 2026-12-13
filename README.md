@@ -11,6 +11,8 @@ An invoice-checking agent with guardrails, tracing and a regression eval suite. 
 - **Focus:** what surrounds the model: code checks, limits, retries, traces and evals in CI.
 - **Data:** entirely synthetic. No real company, person or bank account appears.
 
+![One rejected invoice on the results page: the changed bank account is highlighted](docs/screenshot.png)
+
 ## Documentation
 
 | Page | Read it to learn |
@@ -48,10 +50,8 @@ uv run stampp check stampp/evals/cases/iban_changed/invoice.txt --as-of 2026-12-
 |---|---|
 | Agent, guardrails, retries, tracing | Built and tested |
 | Eval runner, gate, history, report | Built and tested |
-| Recorded run with Claude Haiku 5.5 | Done once and analysed |
-| Replay of the committed recordings | **Fails as stale:** a tool was fixed after they were made |
-| Results history | Empty |
-| Held-out cases | Not yet run |
+| Recorded runs with Claude Haiku 5.5 | 40 development and 10 held-out cases |
+| Replay of the committed recordings | Passes, and runs in CI without a key |
 | Nightly workflow | Written; has not run yet |
 
 ## Architecture
@@ -83,13 +83,34 @@ flowchart LR
 
 ## Results
 
-No run is in the results history yet. After the next recorded run, the table and chart made by
-`stampp eval report` go here.
+Claude Haiku 5.5, effort medium, prompt version 1, one run per case on 2026-12-13. Every
+figure here is in [`history.jsonl`](stampp/evals/history.jsonl), and the
+[full table](stampp/evals/report.md) is made from it.
+
+| Metric | Development (40 cases) | Held out (10 cases) |
+|---|---|---|
+| Verdict accuracy | 100% | 100% |
+| False approvals | 0 of 28 | 0 of 8 |
+| False approvals, model without the code checks | 0 of 28 | 0 of 8 |
+| Sanity check accuracy | 97.5% | 100% |
+| Cost per case | $0.0026 | $0.0025 |
+| Latency, p95 | 10.1 s | 9.5 s |
+
+Read these with care:
+
+- **The development figures are not a test on unseen data.** Fixes were made from failures on
+  those same cases.
+- **The held-out set is small.** It was run once, after the fixes. With no false approvals in 8
+  chances, a true rate as high as 30% would still not be surprising.
+- **One person wrote everything.** The generator, the expected answers and both sets came
+  from the same place, so held out means unused for tuning, not independently written.
+- **The code checks changed no verdict in these runs.** The model alone scored the same. Their
+  value shows in the earlier failures below and in the tests.
 
 ## Failures found and fixed
 
-The first recorded run found three. Figures before and after are in
-[docs/failures.md](docs/failures.md), and the traces in [docs/traces/](docs/traces).
+Each was written down when found, with its trace, in [docs/failures.md](docs/failures.md).
+Traces are in [docs/traces/](docs/traces).
 
 ### 1. Duplicate invoices were approved
 
@@ -106,7 +127,8 @@ final_verdict  APPROVE
 - **Scope:** most duplicate lookups in the run had this mistake, so the check was silently doing
   nothing, and the tool-use score counted the calls as correct.
 - **Fix:** the tool refuses an unknown vendor, and code looks the number up itself.
-- **Not yet measured:** the effect of the tool change on the model.
+- **Checked:** in the next recorded run no lookup used a VAT number, and both duplicates were
+  rejected.
 
 ### 2. A stale invoice was approved
 
@@ -118,6 +140,12 @@ final_verdict  APPROVE
 
 - **Problem:** correct runs were marked wrong for not looking up a number the invoice lacks.
 - **Fix:** a lookup is required only if the invoice has the number.
+
+### 4. Injected text failed the sanity check
+
+- **Problem:** the verdict was right, but the model marked the sanity check failed because the
+  invoice carried an instruction aimed at it.
+- **Fix:** none yet. The check descriptions do not say which answer is right.
 
 ## Design decisions
 
@@ -142,7 +170,6 @@ final_verdict  APPROVE
 
 ## Next steps
 
-1. Record the cases again with the fixed tool, which adds the first history entry.
-2. Run the held-out cases for the report.
-3. Run each case several times to measure variation.
-4. Add harder cases wherever the runs find nothing.
+1. Run each case several times to measure variation.
+2. Add harder cases, ideally written by someone else: these runs found nothing new in verdicts.
+3. Let the nightly workflow run, with a spending limit set at the provider.
