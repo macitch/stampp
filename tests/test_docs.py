@@ -1,6 +1,7 @@
 """The documentation states facts about the code. These tests keep them true."""
 
 import re
+import subprocess
 import tomllib
 from pathlib import Path
 
@@ -15,6 +16,12 @@ PAGES = [*sorted(ROOT.glob("*.md")), *sorted((ROOT / "docs").glob("*.md"))]
 
 def read(name: str) -> str:
     return (ROOT / name).read_text(encoding="utf-8")
+
+
+def shipped(target: Path) -> bool:
+    """Whether a clone would get it: a file that exists only here can still be ignored."""
+    listed = ["git", "ls-files", "--cached", "--others", "--exclude-standard", "--", str(target)]
+    return bool(subprocess.run(listed, cwd=ROOT, capture_output=True, check=True).stdout)
 
 
 def anchors(page: Path) -> set[str]:
@@ -32,6 +39,7 @@ def test_every_local_link_leads_somewhere(page: Path) -> None:
         path, _, anchor = link.partition("#")
         target = (page.parent / path).resolve() if path else page
         assert target.exists(), f"{page.name}: {link}"
+        assert shipped(target), f"{page.name}: {link} is ignored by git, so nobody else has it"
         if anchor:
             assert anchor in anchors(target), f"{page.name}: no heading for {link}"
 
