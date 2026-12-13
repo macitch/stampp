@@ -81,6 +81,7 @@ def test_each_invoice_is_presented_as_an_invoice_not_as_a_test_name(tmp_path: Pa
     assert case["vendor"].endswith("Sample Supplies Ltd")
     assert case["number"].startswith("INV-") and case["currency"] == "EUR" and case["total"]
     assert case["title"] == "Matches the order"
+    assert case["issued"].startswith("2026-")
 
 
 def test_every_case_has_a_written_title() -> None:
@@ -90,5 +91,5 @@ def test_every_case_has_a_written_title() -> None:
 
 def test_the_header_does_not_advertise_the_model(tmp_path: Path) -> None:
     page = build_page(runs(tmp_path, "clean_basic"), MODEL.id, "")
-    header = page[page.index('<div class="bar">') : page.index("</header>")]
+    header = page[page.index('<nav class="rail"') : page.index("</nav>")]
     assert "claude" not in header.lower() and 'id="model"' not in header
