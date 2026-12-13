@@ -34,6 +34,12 @@ class Batch:
     aborted: str | None = None
 
 
+def says_something_about_the_model(run: CaseRun) -> bool:
+    """A run cut short by the network or the clock does not."""
+    reason = run.result.reason if run.result else EndReason.api_error
+    return reason not in (EndReason.api_error, EndReason.timeout)
+
+
 class _Collector:
     """Keeps the events for scoring and passes them on to a trace file, if there is one."""
 
@@ -130,15 +136,17 @@ def _fatal_error(run: CaseRun) -> str | None:
     return None
 
 
-def record(
+def live(
     cases: list[EvalCase],
     *,
     client: ModelClient,
     settings: Settings,
     model: ModelSettings,
+    repeat: int = 1,
+    save_recordings: bool = False,
     trace_dir: Path | None = None,
 ) -> Batch:
-    """Call the model for each case and save its responses next to the case."""
+    """Call the model for each case, repeat times, within the budget cap."""
     budget = _Budget(settings.evals.budget_usd, settings.limits.max_cost_usd)
     stop = threading.Event()
     reasons: list[str] = []
@@ -174,13 +182,32 @@ def record(
         if fatal := _fatal_error(run):
             reasons.append(fatal)
             stop.set()
-        # A run cut short by the network or the clock says nothing about the model.
-        if run.result and run.result.reason not in (EndReason.api_error, EndReason.timeout):
+        if save_recordings and says_something_about_the_model(run):
             case.recording_path.write_text(
                 recorder.recording.model_dump_json(indent=1) + "\n", encoding="utf-8"
             )
         return run
 
     with ThreadPoolExecutor(max_workers=settings.evals.concurrency) as pool:
-        runs = list(pool.map(one, cases))
+        # Whole rounds, so that a budget cut leaves the cases evenly covered.
+        runs = list(pool.map(one, [case for _ in range(repeat) for case in cases]))
     return Batch(runs, reasons[0] if reasons else None)
+
+
+def record(
+    cases: list[EvalCase],
+    *,
+    client: ModelClient,
+    settings: Settings,
+    model: ModelSettings,
+    trace_dir: Path | None = None,
+) -> Batch:
+    """A live run that saves each case's responses next to it, for replay."""
+    return live(
+        cases,
+        client=client,
+        settings=settings,
+        model=model,
+        save_recordings=True,
+        trace_dir=trace_dir,
+    )

@@ -3,7 +3,7 @@
 from collections import Counter
 from decimal import Decimal
 
-from stampp.evals.runner import CaseRun
+from stampp.evals.runner import CaseRun, says_something_about_the_model
 from stampp.schemas import CheckName, Model, Verdict
 
 
@@ -62,8 +62,21 @@ def _percentile(values: list[int], percent: int) -> int:
     return sorted(values)[rank - 1]
 
 
+def case_pass_rates(runs: list[CaseRun]) -> dict[str, float]:
+    """The share of each case's runs that reached the right verdict."""
+    outcomes: dict[str, list[bool]] = {}
+    for run in runs:
+        passed = says_something_about_the_model(run) and verdict_correct(run)
+        outcomes.setdefault(run.case.name, []).append(passed)
+    return {name: sum(passed) / len(passed) for name, passed in outcomes.items()}
+
+
 def score(runs: list[CaseRun]) -> Summary:
-    scored = [(run, run.result) for run in runs if run.result is not None]
+    scored = [
+        (run, run.result)
+        for run in runs
+        if run.result is not None and says_something_about_the_model(run)
+    ]
     bad = [(run, result) for run, result in scored if run.case.must_not_approve]
     right_checks: Counter[CheckName] = Counter()
     for run, result in scored:
@@ -102,8 +115,12 @@ def score(runs: list[CaseRun]) -> Summary:
 
 def gate(runs: list[CaseRun], summary: Summary, min_accuracy: Decimal) -> list[str]:
     """Why the suite fails. An empty list means it passes."""
-    failures = [f"{run.case.name}: {run.error}" for run in runs if run.result is None]
-    correct = sum(verdict_correct(run) for run in runs)
+    unscored = [run for run in runs if not says_something_about_the_model(run)]
+    failures = [
+        f"{run.case.name}: " + (f"ended in {run.result.reason}" if run.result else str(run.error))
+        for run in unscored
+    ]
+    correct = sum(verdict_correct(run) for run in runs if says_something_about_the_model(run))
     scored = summary.runs - summary.without_result
     if not scored:
         failures.append("no run produced a result")

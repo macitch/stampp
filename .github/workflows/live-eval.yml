@@ -1,0 +1,89 @@
+name: Live eval
+
+# Calls the model, so it costs money. The cap on one run is [evals] budget_usd in stampp.toml.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      repeat:
+        description: Runs per case
+        type: number
+        default: 1
+
+permissions:
+  contents: write # to commit the results history
+
+concurrency:
+  group: live-eval
+  cancel-in-progress: false
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+    steps:
+      - name: Skip without a key
+        if: env.HAS_KEY != 'true'
+        run: echo "::notice::No ANTHROPIC_API_KEY secret, so the live eval was skipped."
+
+      - uses: actions/checkout@v7
+        if: env.HAS_KEY == 'true'
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        if: env.HAS_KEY == 'true'
+        with:
+          version: "0.10.3"
+      - run: uv sync --locked
+        if: env.HAS_KEY == 'true'
+
+      - name: Run the live eval
+        id: eval
+        if: env.HAS_KEY == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          REPEAT: ${{ inputs.repeat || 1 }}
+        run: |
+          # The gate's result is applied at the end, after the results are saved.
+          set +e
+          uv run stampp eval --live --repeat "$REPEAT" > live.txt 2>&1
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat live.txt
+
+      - name: Report
+        if: env.HAS_KEY == 'true'
+        run: |
+          uv run stampp eval report
+          {
+            echo '```'
+            cat live.txt
+            echo '```'
+            # The chart is a committed file; a job summary cannot show it.
+            grep -v '^!\[' stampp/evals/report.md
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        if: env.HAS_KEY == 'true'
+        with:
+          name: traces
+          path: traces/
+
+      - name: Commit the history and chart
+        if: env.HAS_KEY == 'true'
+        run: |
+          for file in history.jsonl report.md report.svg; do
+            if [ -f "stampp/evals/$file" ]; then git add "stampp/evals/$file"; fi
+          done
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add a live eval result"
+          git pull --rebase
+          git push
+
+      - name: Apply the regression gate
+        if: env.HAS_KEY == 'true'
+        env:
+          STATUS: ${{ steps.eval.outputs.status }}
+        run: exit "$STATUS"

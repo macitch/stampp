@@ -12,9 +12,11 @@ from stampp.agent.prompts import PROMPT_VERSION
 from stampp.agent.tracing import JsonlTraceWriter, format_timeline, new_run_id, read_trace
 from stampp.config import ModelSettings, Settings, load_settings
 from stampp.evals.cases import EVALS_DIR, load_cases
+from stampp.evals.history import HistoryEntry, append_entry, git_state, read_history
 from stampp.evals.report import format_results
-from stampp.evals.runner import record, replay
-from stampp.evals.scorers import gate, score
+from stampp.evals.runner import Batch, live, replay
+from stampp.evals.scorers import case_pass_rates, gate, score
+from stampp.evals.trend import markdown_report, svg_chart
 from stampp.llm.base import ModelClient
 from stampp.repository import JsonRepository
 from stampp.schemas import EndReason, RunResult
@@ -23,7 +25,6 @@ ClientFactory = Callable[[ModelSettings], ModelClient]
 
 # Run IDs become file names, so nothing that could leave the trace directory.
 _RUN_ID = re.compile(r"[A-Za-z0-9_-]+")
-_NOT_THE_MODEL = (EndReason.api_error, EndReason.timeout)
 
 
 def _anthropic(model: ModelSettings) -> ModelClient:
@@ -94,6 +95,18 @@ def _check(args: argparse.Namespace, settings: Settings, client_factory: ClientF
     return 1
 
 
+def _report(cases_root: Path) -> int:
+    try:
+        entries = read_history(cases_root / "history.jsonl")
+    except ValueError as error:
+        print(f"the history is damaged: {error}", file=sys.stderr)
+        return 1
+    (cases_root / "report.md").write_text(markdown_report(entries), encoding="utf-8")
+    (cases_root / "report.svg").write_text(svg_chart(entries), encoding="utf-8")
+    print(f"wrote {cases_root / 'report.md'} and {cases_root / 'report.svg'}")
+    return 0
+
+
 def _eval(args: argparse.Namespace, settings: Settings, client_factory: ClientFactory) -> int:
     assert settings.model is not None
     try:
@@ -101,32 +114,54 @@ def _eval(args: argparse.Namespace, settings: Settings, client_factory: ClientFa
     except ValueError as error:
         print(error, file=sys.stderr)
         return 1
-    extra = []
-    if args.record:
+
+    batch: Batch | None = None
+    if args.replay:
+        runs = replay(cases, settings=settings, model=settings.model)
+    else:
+        # Read before the run, which may itself change files.
+        commit, dirty = git_state(args.cases_root)
+        started = dt.datetime.now(dt.UTC)
         print(
-            f"calling {settings.model.id} for {len(cases)} case(s), "
+            f"calling {settings.model.id} for {len(cases)} case(s) x {args.repeat}, "
             f"budget ${settings.evals.budget_usd}"
         )
-        batch = record(
+        batch = live(
             cases,
             client=client_factory(settings.model),
             settings=settings,
             model=settings.model,
+            repeat=args.repeat,
+            save_recordings=args.record,
             trace_dir=args.traces,
         )
         runs = batch.runs
-        if batch.aborted:
-            extra.append(f"stopped early: {batch.aborted}")
-        extra += [
-            f"{run.case.name}: ended in {run.result.reason}, recording not saved"
-            for run in runs
-            if run.result and run.result.reason in _NOT_THE_MODEL
-        ]
-    else:
-        runs = replay(cases, settings=settings, model=settings.model)
+
     summary = score(runs)
-    failures = extra + gate(runs, summary, settings.evals.min_verdict_accuracy)
+    failures = gate(runs, summary, settings.evals.min_verdict_accuracy)
+    if batch and batch.aborted:
+        failures.insert(0, f"stopped early: {batch.aborted}")
     print(format_results(runs, summary, failures))
+
+    if batch:
+        # A point in the history must be comparable with the others: the whole split, scored.
+        if args.case or batch.aborted or summary.without_result:
+            print("not added to history: not every case of the split was run and scored")
+        else:
+            entry = HistoryEntry(
+                date=started,
+                commit=commit,
+                dirty=dirty,
+                model_id=settings.model.id,
+                prompt_version=PROMPT_VERSION,
+                split=args.split,
+                repeat=args.repeat,
+                passed=not failures,
+                summary=summary,
+                case_pass_rate=case_pass_rates(runs),
+            )
+            append_entry(args.cases_root / "history.jsonl", entry)
+            print(f"added to {args.cases_root / 'history.jsonl'}")
     return 1 if failures else 0
 
 
@@ -144,9 +179,14 @@ def _parser() -> argparse.ArgumentParser:
     check.add_argument("--as-of", type=dt.date.fromisoformat, help="default: today")
 
     evals = commands.add_parser("eval", parents=[shared], help="run the golden cases")
-    mode = evals.add_mutually_exclusive_group(required=True)
+    evals.add_argument(
+        "action", nargs="?", choices=["report"], help="make the table and chart from history"
+    )
+    mode = evals.add_mutually_exclusive_group()
+    mode.add_argument("--live", action="store_true", help="call the model; costs money")
     mode.add_argument("--replay", action="store_true", help="recorded responses, no network")
-    mode.add_argument("--record", action="store_true", help="call the model; costs money")
+    mode.add_argument("--record", action="store_true", help="like --live, and save responses")
+    evals.add_argument("--repeat", type=int, default=1, help="runs per case, with --live")
     evals.add_argument("--split", choices=["dev", "heldout"], default="dev")
     evals.add_argument("--case", action="append", help="only this case; can be repeated")
     evals.add_argument("--cases-root", type=Path, default=EVALS_DIR)
@@ -160,7 +200,18 @@ def _parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None, *, client_factory: ClientFactory = _anthropic) -> int:
-    args = _parser().parse_args(argv)
+    parser = _parser()
+    args = parser.parse_args(argv)
+    if args.command == "eval":
+        chosen = args.live or args.replay or args.record
+        if args.action == "report":
+            if chosen:
+                parser.error("eval report takes none of --live, --replay or --record")
+            return _report(args.cases_root)
+        if not chosen:
+            parser.error("eval needs --live, --replay, --record or report")
+        if args.repeat < 1 or (args.repeat > 1 and not args.live):
+            parser.error("--repeat needs --live and a number of at least 1")
     if args.command == "trace":
         return _show_trace(args.run_id, args.dir)
     try:

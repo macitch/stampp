@@ -1,7 +1,7 @@
 """The plain-text result of one eval command."""
 
 from stampp.evals.runner import CaseRun
-from stampp.evals.scorers import Summary, verdict_correct
+from stampp.evals.scorers import Summary, case_pass_rates, verdict_correct
 
 
 def _percent(value: float | None) -> str:
@@ -41,6 +41,11 @@ def format_results(runs: list[CaseRun], summary: Summary, failures: list[str]) -
                 f"  {run.case.name}: expected {run.case.expected.verdict}, got "
                 f"{run.result.final_verdict} (model said {run.result.model_verdict}{reason})"
             )
+
+    unstable = {name: rate for name, rate in case_pass_rates(runs).items() if rate < 1}
+    if unstable and summary.runs > summary.cases:
+        lines += ["", "pass rate per case (the others passed every time):"]
+        lines += [f"  {name}: {rate:.0%}" for name, rate in unstable.items()]
 
     lines += ["", "FAIL" if failures else "PASS"]
     lines += [f"  {failure}" for failure in failures]

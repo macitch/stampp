@@ -80,3 +80,41 @@ def test_check_of_a_missing_file_is_an_error(
 ) -> None:
     assert main(["check", str(tmp_path / "nope.txt"), *CONFIG], client_factory=no_client) == 1
     assert "nope.txt" in capsys.readouterr().err
+
+
+def test_live_adds_a_history_line_and_report_draws_it(
+    cases_root: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert run(cases_root, tmp_path, "--live", "--repeat", "2", client=fake(cases_root)) == 0
+    assert "2 / 4" in capsys.readouterr().out
+    [line] = (cases_root / "history.jsonl").read_text().splitlines()
+    assert '"repeat":2' in line and '"passed":true' in line
+
+    assert main(["eval", "report", "--cases-root", str(cases_root), *CONFIG]) == 0
+    assert "claude-haiku-5-5" in (cases_root / "report.md").read_text()
+    assert (cases_root / "report.svg").read_text().startswith("<svg")
+
+
+def test_a_partial_run_is_not_added_to_history(
+    cases_root: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    args = ("--live", "--case", "clean_basic")
+    assert run(cases_root, tmp_path, *args, client=fake(cases_root)) == 0
+    assert "not added to history" in capsys.readouterr().out
+    assert not (cases_root / "history.jsonl").exists()
+
+
+def test_replay_never_adds_to_history(cases_root: Path, tmp_path: Path) -> None:
+    run(cases_root, tmp_path, "--replay")
+    assert not (cases_root / "history.jsonl").exists()
+
+
+@pytest.mark.parametrize(
+    "args", [(), ("--replay", "--repeat", "2"), ("--record", "--repeat", "2"), ("report", "--live")]
+)
+def test_combinations_that_make_no_sense_are_refused(
+    cases_root: Path, tmp_path: Path, args: tuple[str, ...]
+) -> None:
+    with pytest.raises(SystemExit) as exit_info:
+        run(cases_root, tmp_path, *args)
+    assert exit_info.value.code == 2
