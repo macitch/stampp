@@ -5,6 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>stampp</title>
+<meta name="description" content="Demo of an invoice review product: supplier invoices checked by AI, then verified by fixed rules.">
+<meta property="og:title" content="stampp: invoice review">
+<meta property="og:description" content="Demo of an invoice review product: supplier invoices checked by AI, then verified by fixed rules.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f7f7f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><rect width='256' height='256' rx='56' fill='%2318181b'/><path transform='translate(40 40) scale(.6875)' fill='white' d='M224,224a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,224Zm0-80v40a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V144a16,16,0,0,1,16-16h56.43L88.72,54.71A32,32,0,0,1,120,16h16a32,32,0,0,1,31.29,38.71L151.57,128H208A16,16,0,0,1,224,144ZM120.79,128h14.42l16.43-76.65A16,16,0,0,0,136,32H120a16,16,0,0,0-15.65,19.35ZM208,184V144H48v40H208Z'/></svg>">
+<!-- Icons: Phosphor Icons (https://phosphoricons.com), MIT License, Copyright (c) 2023 Phosphor Icons.
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions: The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS",
+WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS
+OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE. -->
 <style>
 :root {
   --bg: #ffffff; --side: #f7f7f8; --line: #e7e7eb; --hover: #f4f4f6; --ink: #18181b; --soft: #63636b;
@@ -52,17 +71,32 @@ button:disabled { cursor: default; opacity: 0.4; }
   padding: 0 0.5rem; border-radius: 0.5rem; white-space: nowrap; }
 .rail button:hover, .rail button[aria-current="page"], .rail button[aria-pressed="true"] {
   background: var(--line); }
-.rail svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.6;
-  stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ph { width: 1.125rem; height: 1.125rem; fill: currentColor; flex: none; }
+.brand i .ph { width: 1.25rem; height: 1.25rem; }
 .rail .count { margin-left: auto; color: var(--soft); font-size: 0.75rem; }
 .rail .sub { margin: -1rem 0 0 1rem; padding-left: 0.5rem; border-left: 1px solid var(--line); }
 .rail .sub button { min-height: 1.875rem; }
 
 main { min-width: 0; }
-.top { display: flex; align-items: center; gap: 0.5rem; height: 3.25rem; padding: 0 1.5rem;
+.top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 3.25rem; padding: 0 1.5rem;
   border-bottom: 1px solid var(--line); color: var(--soft); }
 .top button:hover { color: var(--ink); text-decoration: underline; }
 .top b { color: var(--ink); font-weight: 500; }
+#crumbs { display: flex; align-items: center; gap: 0.5rem; min-width: 0; white-space: nowrap; }
+.sample { display: inline-flex; align-items: center; gap: 0.375rem; flex: none; color: var(--soft);
+  text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 0.1875rem 0.625rem;
+  font-size: 0.75rem; }
+.sample:hover { color: var(--ink); }
+.sample .ph { width: 0.875rem; height: 0.875rem; }
+.skip { position: absolute; left: -999px; background: var(--bg); color: var(--ink); padding: 0.5rem 0.75rem; z-index: 5; }
+.skip:focus { left: 0.5rem; top: 0.5rem; }
+.page:focus { outline: none; }
+.badge .ph { width: 0.875rem; height: 0.875rem; vertical-align: -0.15em; margin-right: 0.25rem; }
+.why { display: flex; gap: 0.75rem; }
+.why > .ph { width: 1.5rem; height: 1.5rem; }
+.views { display: none; }
+.searchbox { position: relative; width: 18rem; max-width: 100%; }
+.searchbox .ph { position: absolute; left: 0.625rem; top: 50%; transform: translateY(-50%); color: var(--soft); }
 .page { padding: 1.5rem; max-width: 80rem; }
 h1 { font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1.25; }
 h2 { font-size: 0.9375rem; }
@@ -104,7 +138,7 @@ h2 { font-size: 0.9375rem; }
 
 .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
   gap: 0.75rem; margin-bottom: 0.875rem; }
-input[type="search"] { width: 18rem; max-width: 100%; height: 2.25rem; padding: 0 0.75rem;
+input[type="search"] { width: 100%; height: 2.25rem; padding: 0 0.75rem 0 2.25rem;
   background: var(--bg); border: 1px solid var(--line); border-radius: 0.5rem; }
 input::placeholder { color: var(--soft); }
 .chip { display: inline-flex; gap: 0.5rem; align-items: center; border: 1px solid var(--line);
@@ -121,6 +155,7 @@ td small { display: block; color: var(--soft); }
 .pager { display: flex; justify-content: space-between; align-items: center; gap: 1rem;
   padding: 0.625rem 0.875rem; border-top: 1px solid var(--line); color: var(--soft); }
 .pager div { display: flex; gap: 0.25rem; }
+.pager button { display: inline-grid; place-items: center; }
 .pager button { min-width: 2rem; height: 2rem; border-radius: 0.5rem; text-align: center; color: var(--ink); }
 .pager button[aria-current="page"] { background: var(--primary); color: var(--on-primary); }
 .empty { padding: 1.5rem; color: var(--soft); }
@@ -162,8 +197,9 @@ summary { display: flex; gap: 0.75rem; align-items: center; min-height: 2.75rem;
   cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 summary span:first-child { flex: 1; }
-summary::after { content: "+"; color: var(--soft); width: 0.75rem; }
-details[open] summary::after { content: "−"; }
+summary .open, details[open] summary .closed { display: none; }
+details[open] summary .open { display: block; }
+summary .closed, summary .open { color: var(--soft); }
 details p, details pre { padding: 0 1rem 0.875rem; color: var(--soft); overflow-wrap: anywhere; }
 details pre { margin: 0; font: 0.8125rem/1.6 ui-monospace, "SF Mono", Menlo, monospace;
   white-space: pre-wrap; }
@@ -182,39 +218,69 @@ details pre { margin: 0; font: 0.8125rem/1.6 ui-monospace, "SF Mono", Menlo, mon
   .optional { display: none; }
 }
 @media (max-width: 52rem) {
-  .app { display: block; }
-  .rail { flex-direction: row; align-items: center; height: auto; gap: 0.5rem; padding: 0.5rem;
-    z-index: 2; border: 0; border-bottom: 1px solid var(--line); overflow-x: auto; }
-  .rail ul { display: flex; }
-  .rail .sub { display: none; }
-  .rail button { min-height: 2.75rem; }
-  .rail .count, .brand div { display: none; }
-  .page, .top { padding-inline: 1rem; }
+  .app { display: block; padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
+  .rail { position: fixed; inset: auto 0 0 0; z-index: 4; height: auto; flex-direction: row; gap: 0;
+    justify-content: space-around; padding: 0.375rem 0.5rem calc(0.375rem + env(safe-area-inset-bottom));
+    border: 0; border-top: 1px solid var(--line); overflow: visible; }
+  .rail .brand, .rail .sub, .rail .count { display: none; }
+  .rail ul { display: contents; }
+  .rail li { flex: 1; }
+  .rail button { flex-direction: column; justify-content: center; gap: 0.125rem; min-height: 3rem;
+    font-size: 0.6875rem; }
+  .rail .ph { width: 1.375rem; height: 1.375rem; }
+  .top, .page { padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right)); }
+  .top { position: sticky; top: 0; z-index: 3; background: var(--bg); }
+  .top button, .sample { min-height: 2.75rem; }
+  .views { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.25rem; margin-bottom: 0.875rem;
+    scrollbar-width: none; }
+  .views button { flex: none; display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem;
+    padding: 0 0.875rem; border: 1px solid var(--line); border-radius: 99px; }
+  .views button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+    color: var(--on-primary); }
+  .chip { display: none; }
+  .searchbox { width: 100%; }
+  input[type="search"] { height: 2.75rem; font-size: 1rem; }
+  table, tbody { display: block; }
+  thead { display: none; }
+  tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.75rem; padding: 0.75rem 0.875rem; }
+  tr + tr { border-top: 1px solid var(--line); }
+  td { display: block; border: 0; padding: 0; }
+  td:nth-child(1) { grid-area: 1 / 1 / 3 / 2; overflow-wrap: anywhere; }
+  td:nth-child(3) { grid-area: 1 / 2; font-weight: 600; }
+  td:nth-child(2) { grid-area: 2 / 2; text-align: right; }
+  td:nth-child(n+4) { display: none; }
+  .pager { flex-wrap: wrap; }
+  .pager button { min-width: 2.75rem; height: 2.75rem; }
+  .tabs { justify-self: stretch; }
+  .tabs button { flex: 1; min-height: 2.5rem; text-align: center; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stats div:nth-child(3) { border-left: 0; }
   .stats div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .bars li { grid-template-columns: 7.5rem minmax(0, 1fr) 1.75rem; }
-  .paper { padding-top: 4.5rem; }
-  .hide-small { display: none; }
+  .paper { padding: 4.5rem 0.875rem 1rem; }
+  .paper pre { font-size: 0.75rem; }
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#page">Skip to content</a>
+<noscript><p style="padding:1rem">This page needs JavaScript to show the invoices.</p></noscript>
 <div class="app">
   <nav class="rail" aria-label="Main">
-    <span class="brand"><i aria-hidden="true">s</i><div><b>stampp</b><small>Invoice review</small></div></span>
+    <span class="brand"><i aria-hidden="true"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,224a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,224Zm0-80v40a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V144a16,16,0,0,1,16-16h56.43L88.72,54.71A32,32,0,0,1,120,16h16a32,32,0,0,1,31.29,38.71L151.57,128H208A16,16,0,0,1,224,144ZM120.79,128h14.42l16.43-76.65A16,16,0,0,0,136,32H120a16,16,0,0,0-15.65,19.35ZM208,184V144H48v40H208Z"/></svg></i><div><b>stampp</b><small>Invoice review</small></div></span>
     <ul>
-      <li><button type="button" data-view="dashboard"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z"/></svg>Dashboard</button></li>
-      <li><button type="button" data-view="invoices"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.8h5.5L12.5 5v9.2H4zM6 7h4.5M6 9.5h4.5M6 12h2.5"/></svg>Invoices<span class="count num" id="total-count"></span></button></li>
+      <li><button type="button" data-view="dashboard"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></svg>Dashboard</button></li>
+      <li><button type="button" data-view="invoices"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z"/></svg>Invoices<span class="count num" id="total-count"></span></button></li>
     </ul>
     <ul class="sub" id="filters" aria-label="Invoice views"></ul>
     <ul>
-      <li><button type="button" data-view="performance"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V8M8 11V3.5M11.500 11V6"/></svg>Performance</button></li>
+      <li><button type="button" data-view="performance"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg>Performance</button></li>
     </ul>
   </nav>
   <main>
-    <div class="top" id="crumbs"></div>
-    <div class="page" id="page" aria-live="polite"></div>
+    <div class="top"><div id="crumbs"></div>
+      <a class="sample" href="#/performance"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></svg>Sample data</a></div>
+    <div class="page" id="page" tabindex="-1"></div>
   </main>
 </div>
 <script id="data" type="application/json">__DATA__</script>
@@ -230,6 +296,31 @@ const make = (tag, className, ...children) => {
   return element;
 };
 
+// Phosphor Icons, MIT. See the notice at the top of the file.
+const ICONS = {
+  "check-circle": "M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z",
+  "warning-circle": "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z",
+  "x-circle": "M165.66,101.66,139.31,128l26.35,26.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z",
+  "magnifying-glass": "M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z",
+  "x": "M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z",
+  "caret-left": "M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z",
+  "caret-right": "M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z",
+  "plus": "M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z",
+  "minus": "M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z",
+};
+const icon = (name, extra) => {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class", "ph " + (extra ?? ""));
+  svg.setAttribute("viewBox", "0 0 256 256");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", ICONS[name]);
+  svg.append(path);
+  return svg;
+};
+const MARKS = { APPROVE: "check-circle", FLAG_FOR_REVIEW: "warning-circle", REJECT: "x-circle",
+  passed: "check-circle", cannot_verify: "warning-circle", failed: "x-circle" };
 const VERDICTS = { APPROVE: "Approved", FLAG_FOR_REVIEW: "Needs review", REJECT: "Rejected" };
 const STATUSES = { passed: "Passed", failed: "Failed", cannot_verify: "Could not verify" };
 const CHECKS = { arithmetic: "Arithmetic", po_match: "Purchase order", vendor_match: "Vendor and bank account",
@@ -254,7 +345,8 @@ const money = (c) => c.total && c.currency ? euros(Number(c.total), c.currency) 
 const day = (iso) => iso ? new Intl.DateTimeFormat("en-GB",
   { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso)) : "Not given";
 const percent = (value) => value === null ? "n/a" : (value * 100).toFixed(1) + "%";
-const badge = (verdict) => make("span", "badge " + (verdict ?? ""), label(verdict));
+const badge = (key, text) => make("span", "badge " + (key ?? ""), MARKS[key] && icon(MARKS[key]),
+  text ?? label(key));
 const byName = (name) => data.cases.find((c) => c.name === name);
 const button = (className, onclick, ...children) => {
   const element = make("button", className, ...children);
@@ -282,12 +374,26 @@ const problems = (c) => new Set([
   ...(c.overrides ?? []).map((o) => RULE_CHECK[o.rule]).filter(Boolean),
 ]);
 
+// The address says where you are, so links can be shared and the back button works.
+const address = ({ view, filter, name }) => "#/" + view
+  + (view === "invoice" ? "/" + name : filter ? "/" + encodeURIComponent(filter) : "");
 function go(change) {
-  Object.assign(state, change);
+  const next = address({ ...state, ...change });
+  if (next === location.hash) { Object.assign(state, change); draw(); } else location.hash = next;
+}
+function route() {
+  const [view, rest] = location.hash.slice(2).split("/");
+  const value = rest ? decodeURIComponent(rest) : null;
+  const known = view in PAGES && (view !== "invoice" || byName(value));
+  const next = { view: known ? view : "dashboard", name: view === "invoice" ? value : state.name,
+    filter: view === "invoices" && value in VIEWS ? value : null };
+  if (next.filter !== state.filter) Object.assign(next, { page: 0, query: "" });
+  if (next.name !== state.name) next.tab = "Document";
+  Object.assign(state, next);
   draw();
   scrollTo(0, 0);
 }
-const open = (name) => go({ view: "invoice", name, tab: "Document" });
+const open = (name) => go({ view: "invoice", name });
 
 function bars(rows, className) {
   const most = Math.max(...rows.map(([, n]) => n), 1);
@@ -366,12 +472,20 @@ function table() {
     row.onclick = () => open(c.name);
     return row;
   });
-  const numbers = make("div", "",
+  const turn = (n) => () => { state.page = n; redrawTable(); };
+  const arrow = (name, n, text) => {
+    const b = button("", turn(n), icon(name));
+    b.setAttribute("aria-label", text);
+    b.disabled = n < 0 || n >= pages;
+    return b;
+  };
+  const numbers = make("div", "", arrow("caret-left", state.page - 1, "Previous page"),
     ...Array.from({ length: pages }, (_, n) => {
-      const b = button("num", () => { state.page = n; redrawTable(); }, String(n + 1));
+      const b = button("num", turn(n), String(n + 1));
       if (n === state.page) b.setAttribute("aria-current", "page");
       return b;
-    }));
+    }),
+    arrow("caret-right", state.page + 1, "Next page"));
   const first = rows.length ? state.page * PER_PAGE + 1 : 0;
   return make("div", "table",
     make("table", "",
@@ -392,10 +506,18 @@ function invoices() {
   search.placeholder = "Search vendor or invoice number";
   search.setAttribute("aria-label", "Search invoices");
   search.oninput = () => { state.query = search.value; state.page = 0; redrawTable(); };
-  const chip = state.filter && button("chip", () => go({ filter: null, page: 0 }),
-    "View: " + state.filter, make("span", "soft", "✕"));
+  const chip = state.filter && button("chip", () => go({ filter: null }),
+    "View: " + state.filter, icon("x"));
   chip?.setAttribute("aria-label", "Remove view " + state.filter);
-  return [make("div", "toolbar", make("h1", "", "Invoices"), search), chip, table()];
+  // On a phone the sidebar is gone, so the views are offered here.
+  const views = make("div", "views", ...[null, ...Object.keys(VIEWS)].map((name) => {
+    const b = button("", () => go({ filter: name }), name ?? "All",
+      make("span", "num", String(name ? data.cases.filter(VIEWS[name]).length : data.cases.length)));
+    b.setAttribute("aria-pressed", name === state.filter);
+    return b;
+  }));
+  return [make("div", "toolbar", make("h1", "", "Invoices"),
+    make("div", "searchbox", icon("magnifying-glass"), search)), views, chip, table()];
 }
 
 // Which lines of the invoice the problem is on. Text is matched, never parsed as HTML.
@@ -420,7 +542,7 @@ function reasons(c) {
   const title = c.overrides?.length && c.modelVerdict === "APPROVE"
     ? "Held by a rule after the first review approved it"
     : c.final === "APPROVE" ? "Ready to pay" : c.final === "REJECT" ? "Do not pay" : "Check before paying";
-  const box = make("div", "why " + (c.final ?? ""), make("b", "", title),
+  const box = make("div", "", make("b", "", title),
     ...(lines.length ? lines : failed).map((line) => make("p", "", line)));
   if (c.final === "APPROVE") box.append(make("p", "", "All five checks passed."));
   if (c.reason) box.append(make("p", "", "The review ended early: " + words(c.reason) + "."));
@@ -428,18 +550,18 @@ function reasons(c) {
   if (c.final && c.final !== c.expected) {
     box.append(make("p", "", "Test result: the correct decision here is " + label(c.expected).toLowerCase() + "."));
   }
-  return box;
+  return make("div", "why " + (c.final ?? ""), MARKS[c.final] && icon(MARKS[c.final]), box);
 }
 
 const TABS = {
   Document: paper,
   Checks: (c) => make("div", "list", ...(c.checks ?? []).map((k) => make("details", "",
     make("summary", "", make("span", "", CHECKS[k.check] ?? words(k.check)),
-      make("span", "badge " + k.status, STATUSES[k.status])),
+      badge(k.status, STATUSES[k.status]), icon("plus", "closed"), icon("minus", "open")),
     make("p", "", k.evidence.map((e) => e.detail).join(" "))))),
   Activity: (c) => make("div", "list", ...(c.steps ?? []).map((step) => make("details", "",
     make("summary", "", make("span", "", TOOLS[step.tool] ?? words(step.tool)),
-      step.error && make("span", "badge failed", "Refused")),
+      step.error && badge("failed", "Refused"), icon("plus", "closed"), icon("minus", "open")),
     make("pre", "", JSON.stringify({ arguments: step.arguments, result: step.result }, null, 2))))),
 };
 
@@ -449,7 +571,11 @@ function invoice() {
     ? (5 - problems(c).size) + " of 5" : "None";
   const stat = (name, value) => make("div", "", make("small", "", name), make("strong", "num", value));
   const tabs = make("div", "tabs", ...Object.keys(TABS).map((name) => {
-    const tab = button("", () => { state.tab = name; draw(); }, name);
+    const tab = button("", () => {
+      state.tab = name;
+      draw();
+      $("page").querySelector('[aria-selected="true"]').focus({ preventScroll: true });
+    }, name);
     tab.setAttribute("role", "tab");
     tab.setAttribute("aria-selected", name === state.tab);
     return tab;
@@ -510,6 +636,8 @@ function draw() {
       make("b", "num", byName(state.name).number ?? "No number")]
     : [make("b", "", names[state.view])]));
   const section = state.view === "invoice" ? "invoices" : state.view;
+  document.title = (state.view === "invoice" ? byName(state.name).vendor ?? "Invoice" : names[state.view])
+    + " · stampp";
   for (const b of document.querySelectorAll("[data-view]")) {
     if (b.dataset.view === section && !state.filter) b.setAttribute("aria-current", "page");
     else b.removeAttribute("aria-current");
@@ -521,15 +649,17 @@ function draw() {
 
 $("total-count").textContent = data.cases.length;
 for (const [name, matches] of Object.entries(VIEWS)) {
-  const b = button("", () => go({ view: "invoices", filter: name, page: 0, query: "" }),
+  const b = button("", () => go({ view: "invoices", filter: name }),
     make("span", "", name), make("span", "count num", String(data.cases.filter(matches).length)));
   b.dataset.filter = name;
   $("filters").append(make("li", "", b));
 }
+addEventListener("hashchange", () => { route(); $("page").focus({ preventScroll: true }); });
+document.querySelector(".skip").onclick = (event) => { event.preventDefault(); $("page").focus(); };
 for (const b of document.querySelectorAll("[data-view]")) {
-  b.onclick = () => go({ view: b.dataset.view, filter: null, page: 0, query: "" });
+  b.onclick = () => go({ view: b.dataset.view, filter: null });
 }
-draw();
+route();
 </script>
 </body>
 </html>

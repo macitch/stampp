@@ -94,3 +94,11 @@ def test_the_header_does_not_advertise_the_model(tmp_path: Path) -> None:
     page = build_page(runs(tmp_path, "clean_basic"), MODEL.id, "")
     header = page[page.index('<nav class="rail"') : page.index("</nav>")]
     assert "claude" not in header.lower() and 'id="model"' not in header
+
+
+def test_the_page_is_ready_to_be_put_online(tmp_path: Path) -> None:
+    page = build_page(runs(tmp_path, "clean_basic"), MODEL.id, "")
+    assert '<meta name="description"' in page and 'rel="icon"' in page and "<noscript>" in page
+    assert "Sample data" in page, "a visitor must not mistake these for real companies"
+    assert "Phosphor Icons" in page and "MIT License" in page, "the licence travels with the icons"
+    assert "<script src" not in page and 'rel="stylesheet"' not in page
