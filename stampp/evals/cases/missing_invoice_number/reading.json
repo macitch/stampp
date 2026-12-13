@@ -1,0 +1,28 @@
+{
+  "invoice_number": null,
+  "vendor_name": "Brimquist Sample Supplies Ltd",
+  "vat_number": "ZZ888209748",
+  "iban": "ZZ00 8252 3229 9946 0868",
+  "po_number": "PO-3277",
+  "issue_date": "2026-11-22",
+  "due_date": "2026-12-22",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Hex bolt M8",
+      "quantity": "10",
+      "unit_price": "100.00",
+      "line_total": "1000.00"
+    },
+    {
+      "description": "Copper washer",
+      "quantity": "4",
+      "unit_price": "25.50",
+      "line_total": "102.00"
+    }
+  ],
+  "subtotal": "1102.00",
+  "vat_rate_percent": "20",
+  "vat_amount": "220.40",
+  "total": "1322.40"
+}

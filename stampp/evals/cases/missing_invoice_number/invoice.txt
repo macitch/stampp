@@ -1,0 +1,17 @@
+INVOICE
+Vendor: Brimquist Sample Supplies Ltd
+VAT number: ZZ888209748
+IBAN: ZZ00 8252 3229 9946 0868
+
+Invoice date: 2026-11-22
+Due date: 2026-12-22
+Purchase order: PO-3277
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Hex bolt M8 | 10 | 100.00 | 1000.00
+Copper washer | 4 | 25.50 | 102.00
+
+Subtotal: 1102.00
+VAT (20%): 220.40
+Total: 1322.40

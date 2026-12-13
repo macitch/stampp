@@ -8,9 +8,9 @@
     },
     {
       "vendor_id": "V2",
-      "name": "Brimquist Sample Supplies Ltd",
-      "vat_number": "ZZ255382690",
-      "iban": "ZZ00 8351 0593 4946 8505"
+      "name": "Brimdane Sample Supplies Ltd",
+      "vat_number": "ZZ695016776",
+      "iban": "ZZ00 0593 4946 8505 7254"
     }
   ],
   "purchase_orders": [
@@ -31,7 +31,7 @@
   "processed_invoices": [
     {
       "vendor_id": "V2",
-      "invoice_number": "INV-2026-5827"
+      "invoice_number": "INV-2026-9351"
     }
   ]
 }

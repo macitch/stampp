@@ -1,0 +1,17 @@
+INVOICE
+Vendor: Velmora Sample Supplies Ltd
+VAT number: ZZ430852536
+IBAN: ZZ00 0967 9462 2667 5022
+
+Invoice number: INV-2026-9585
+Invoice date: 2026-11-23
+Due date: 2026-12-23
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Cable gland | 10 | 100.00 | 1000.00
+Bearing 6204 | 4 | 25.50 | 102.00
+
+Subtotal: 1102.00
+VAT (20%): 220.40
+Total: 1322.40

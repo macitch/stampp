@@ -1,0 +1,19 @@
+INVOICE
+Vendor: Brimvex Sample Supplies Ltd
+VAT number: ZZ948422949
+IBAN: ZZ00 3935 3133 9193 1502
+
+Invoice number: INV-2026-5459
+Invoice date: 2026-11-03
+Due date: 2026-12-03
+Purchase order: PO-8924
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Copper washer | 10 | 100.00 | 1000.00
+Cable gland | 4 | 25.50 | 102.00
+Steel bracket | 1 | 75.00 | 75.00
+
+Subtotal: 1177.00
+VAT (20%): 235.40
+Total: 1412.40

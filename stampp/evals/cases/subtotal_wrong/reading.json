@@ -1,0 +1,34 @@
+{
+  "invoice_number": "INV-2026-2029",
+  "vendor_name": "Brimtrona Sample Supplies Ltd",
+  "vat_number": "ZZ495938765",
+  "iban": "ZZ00 1169 7940 4202 2991",
+  "po_number": "PO-9508",
+  "issue_date": "2026-11-17",
+  "due_date": "2026-12-17",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Hex bolt M8",
+      "quantity": "12",
+      "unit_price": "8.75",
+      "line_total": "105.00"
+    },
+    {
+      "description": "Copper washer",
+      "quantity": "3",
+      "unit_price": "140.00",
+      "line_total": "420.00"
+    },
+    {
+      "description": "Bearing 6204",
+      "quantity": "25",
+      "unit_price": "1.20",
+      "line_total": "30.00"
+    }
+  ],
+  "subtotal": "565.00",
+  "vat_rate_percent": "20",
+  "vat_amount": "113.00",
+  "total": "678.00"
+}

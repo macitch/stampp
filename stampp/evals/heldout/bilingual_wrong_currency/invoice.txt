@@ -1,0 +1,18 @@
+INVOICE / FACTURE
+Vendor / Fournisseur: Dorvdane Sample Supplies Ltd
+VAT number / N° TVA: ZZ396361257
+IBAN: ZZ00 7407 4681 4874 2798
+
+Invoice no. / Facture n°: INV-2026-2821
+Date: 2026-11-25
+Due / Échéance: 2026-12-25
+Order / Commande: PO-5259
+Currency / Devise: GBP
+
+Item / Article | Qty / Qté | Price / Prix | Amount / Montant
+Cable gland | 10 | 100.00 | 1000.00
+Hex bolt M8 | 4 | 25.50 | 102.00
+
+Subtotal / Total HT: 1102.00
+VAT / TVA (20%): 220.40
+Total / Total TTC: 1322.40

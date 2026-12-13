@@ -15,6 +15,7 @@ from pydantic import JsonValue
 from stampp.agent.guardrails import post_check, validate_arguments
 from stampp.agent.prompts import REMINDER, invoice_tag, system_prompt, wrap_invoice
 from stampp.agent.retry import Clock, SystemClock, call_with_retry
+from stampp.agent.tools.errors import ToolInputError
 from stampp.agent.tools.registry import TOOLS
 from stampp.agent.tracing import TraceRecord, TraceSink
 from stampp.config import ModelSettings, Settings
@@ -63,6 +64,7 @@ class _Run:
         self.repo = repo
         self.settings = settings
         self.model = model
+        self.as_of = as_of
         self.run_id = run_id
         self.sink = sink
         self.clock = clock
@@ -217,7 +219,11 @@ class _Run:
             return result
 
         started = self.clock.now()
-        content = spec.run(args, self.repo).model_dump_json()
+        try:
+            content = spec.run(args, self.repo).model_dump_json()
+        except ToolInputError as error:
+            self.invalid_arguments += 1
+            return self.error_result(call, "invalid_arguments", f"invalid arguments: {error}")
         self.emit(
             "tool_result",
             {"tool": call.name, "is_error": False, "content": json.loads(content)},
@@ -265,7 +271,12 @@ class _Run:
             return self.result(None, Verdict.FLAG_FOR_REVIEW, reason=stop.reason)
 
         verdict, overrides = post_check(
-            submission, self.invoice_text, self.repo, self.settings.tolerances
+            submission,
+            self.invoice_text,
+            self.repo,
+            self.settings.tolerances,
+            self.settings.dates,
+            self.as_of,
         )
         for override in overrides:
             self.emit("guardrail", override.model_dump(mode="json"))

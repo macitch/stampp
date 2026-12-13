@@ -1,0 +1,51 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Veltal Sample Supplies Ltd",
+      "vat_number": "ZZ401147978",
+      "iban": "ZZ00 5750 3073 9457 1601"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Brimquist Sample Supplies Ltd",
+      "vat_number": "ZZ513595968",
+      "iban": "ZZ00 9394 3045 2765 6460"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-6090",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-10-26",
+      "lines": [
+        {
+          "description": "Hex bolt M8",
+          "quantity": "12",
+          "unit_price": "8.75"
+        },
+        {
+          "description": "Cable gland",
+          "quantity": "3",
+          "unit_price": "140.00"
+        },
+        {
+          "description": "Steel bracket",
+          "quantity": "25",
+          "unit_price": "1.20"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-8059"
+    },
+    {
+      "vendor_id": "V1",
+      "invoice_number": "INV-2026-3510"
+    }
+  ]
+}

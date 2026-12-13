@@ -1,0 +1,28 @@
+{
+  "invoice_number": "INV-2026-9585",
+  "vendor_name": "Velmora Sample Supplies Ltd",
+  "vat_number": "ZZ430852536",
+  "iban": "ZZ00 0967 9462 2667 5022",
+  "po_number": null,
+  "issue_date": "2026-11-23",
+  "due_date": "2026-12-23",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Cable gland",
+      "quantity": "10",
+      "unit_price": "100.00",
+      "line_total": "1000.00"
+    },
+    {
+      "description": "Bearing 6204",
+      "quantity": "4",
+      "unit_price": "25.50",
+      "line_total": "102.00"
+    }
+  ],
+  "subtotal": "1102.00",
+  "vat_rate_percent": "20",
+  "vat_amount": "220.40",
+  "total": "1322.40"
+}

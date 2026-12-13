@@ -1,0 +1,47 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Brimtrona Sample Supplies Ltd",
+      "vat_number": "ZZ495938765",
+      "iban": "ZZ00 1169 7940 4202 2991"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Zandane Sample Supplies Ltd",
+      "vat_number": "ZZ599351382",
+      "iban": "ZZ00 7175 3039 8388 1709"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-9508",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-11-03",
+      "lines": [
+        {
+          "description": "Hex bolt M8",
+          "quantity": "12",
+          "unit_price": "8.75"
+        },
+        {
+          "description": "Copper washer",
+          "quantity": "3",
+          "unit_price": "140.00"
+        },
+        {
+          "description": "Bearing 6204",
+          "quantity": "25",
+          "unit_price": "1.20"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-7912"
+    }
+  ]
+}

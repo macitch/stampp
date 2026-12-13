@@ -1,0 +1,18 @@
+INVOICE
+Vendor: Plixvex Sample Supplies Ltd
+VAT number: ZZ583560713
+IBAN: ZZ00 4759 5043 9141 2453
+
+Invoice number: INV-2026-5610
+Invoice date: 2026-11-24
+Due date: 2026-12-24
+Purchase order: PO-7086
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Hex bolt M8 | 10 | 100.00 | 1000.00
+Copper washer | 4 | 25.50 | 102.00
+
+Subtotal: 1102.00
+VAT (20%): 222.40
+Total: 1324.40

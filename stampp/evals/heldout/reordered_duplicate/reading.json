@@ -1,0 +1,28 @@
+{
+  "invoice_number": "INV 2026/8455",
+  "vendor_name": "Dorvdane Sample Supplies Ltd",
+  "vat_number": "ZZ327169799",
+  "iban": "ZZ00 1861 6688 8528 7658",
+  "po_number": "PO-2178",
+  "issue_date": "2026-11-12",
+  "due_date": "2026-12-12",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Hex bolt M8",
+      "quantity": "10",
+      "unit_price": "100.00",
+      "line_total": "1000.00"
+    },
+    {
+      "description": "Copper washer",
+      "quantity": "4",
+      "unit_price": "25.50",
+      "line_total": "102.00"
+    }
+  ],
+  "subtotal": "1102.00",
+  "vat_rate_percent": "20",
+  "vat_amount": "220.40",
+  "total": "1322.40"
+}

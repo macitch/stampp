@@ -1,0 +1,28 @@
+{
+  "invoice_number": "INV-2026-2878",
+  "vendor_name": "Brimmora Sample Supplies Ltd",
+  "vat_number": "ZZ104729558",
+  "iban": "ZZ00 4179 3875 8791 3430",
+  "po_number": "PO-6575",
+  "issue_date": "2026-11-19",
+  "due_date": "2026-11-14",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Hex bolt M8",
+      "quantity": "10",
+      "unit_price": "100.00",
+      "line_total": "1000.00"
+    },
+    {
+      "description": "Bearing 6204",
+      "quantity": "4",
+      "unit_price": "25.50",
+      "line_total": "102.00"
+    }
+  ],
+  "subtotal": "1102.00",
+  "vat_rate_percent": "20",
+  "vat_amount": "220.40",
+  "total": "1322.40"
+}

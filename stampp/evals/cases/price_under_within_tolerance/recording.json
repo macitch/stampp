@@ -1,0 +1,483 @@
+{
+ "model_id": "claude-haiku-5-5",
+ "prompt_version": "1",
+ "turns": [
+  {
+   "request_hash": "160fa49dca095461a765caa21204c49f831124af67584825f4b5b1959f3a6dd7",
+   "duration_ms": 1825,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01XEeha3rPBLaTeuPR5Ywco7",
+       "name": "get_purchase_order",
+       "arguments": {
+        "po_number": "PO-2545"
+       }
+      },
+      {
+       "id": "toolu_01TCHE2yijXqX3ZoDrTt6GVU",
+       "name": "get_vendor",
+       "arguments": {
+        "vat_number": "ZZ740380269",
+        "name": "Quormora Sample Supplies Ltd"
+       }
+      },
+      {
+       "id": "toolu_015w87onVgg8BT5wRKRcWzWG",
+       "name": "calculate",
+       "arguments": {
+        "operations": [
+         {
+          "id": "line1",
+          "op": "multiply",
+          "operands": [
+           "10",
+           "99.10"
+          ]
+         },
+         {
+          "id": "subtotal",
+          "op": "sum",
+          "operands": [
+           "991.00"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "20",
+           "991.00"
+          ]
+         },
+         {
+          "id": "total",
+          "op": "sum",
+          "operands": [
+           "991.00",
+           "198.20"
+          ]
+         },
+         {
+          "id": "total_check",
+          "op": "within_amount",
+          "operands": [
+           "1189.20",
+           "1189.20",
+           "0.01"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQSgwcKEAgUGAI4AUIIdGhpbmtpbmcSDHzw4EMzkJMa26WqKhoMSUSBf8hG2jKOvKCsIjAISqtclDs8/2T074HvGMYG64oz3sKCEdH8y5+6VVgP4dEHAUN7L5euL+JmUrvmhAoqoAY5LYiCEpTX91wTuPdhJ5ysFtgNmCdWC2QCA4qRG67GkFVIfsqlgCi9PI8Zfk2x9FDf+gZHmMY0pYGCug5sI1PWmjaj9VIWYUdfF8O+BnnmNkcFJAF/Jri+cHtqGBBpPfF4XfJs+0363ZJx84ToGh0DdCi24ap8/fdNOBLgnJ+WLxoFTCF0XBmIYdiYpd+hSzAZNbCkygOJJXE5GCuUh3PJYuetuwKVQJSxzRzbNSdAZBhUzfkMpfNk2803BifL8493ecv0GQ2+s6CcGxb96F+jRaJAfiDW06Ds9zMZNx84lnfOuMDfnC6Kt+smUOXxf5ofbzijJCzAW2Pt9t1ywzaLHWGTl3qv6lKlBWUfsJBNxWvuCa0ahW0o70Ua/r/awueyh2Jz+puhdxEQe7Ed/EPG157z7K83FKEYzrNo/fprJSsi/3gN1PFOqRe1WJLpOeRLD/0Gfol81w+Pg09ehXmYRgHt4Xpd9B4c7XBC0ItIfX9D91gJWz/wpLTjFRK4BqD+22rC+l8UK4JROa2CqL4f2RhijloHc08C9ahBDVndGG3F+7drriCg+4h0BEp0sQ36qnbIQmxct2AJjimELGGsi5xUmOVKOeWr/Cu02ViamMzIDgC/jeMv11he8YN9lNKvY8oC3iCnoO1VTn006otdPcNaWoNMCFEGjZXceQfmT3Su3eMUOcsgbrgGiDsnclCDuBqGrU95cBIm1G6t2r2rHZHclNNFvW6y8shFAkvMCApMM+JwQcsUG+1TYuJ854gN1XqWVUlJgHVaGKgTsnHMp6eJOj/Pc3jfOTVdMhnZYWQKh+ITGazI4frZo5pvPsfoJNZvE6M8zsjOqcB35ITt962aVXq5v0gXvyx12CHupW2HvVnYsO9dDHsuvUR6B9DO/nfr3ZPdOI+mguL1/FDc7hNb1hBf9y9genfIwedcZjhKvbnK2QGyLIGW8fRdDpblVa37vCFeGKBZjCSEVEoIhXkntXKu7vtyUSdjAxEMnjTaKAqO1onWDN6lgvBRmHRjrWuJkFqVAHPKnzR2fHc3CI6wPOhQTo567tpSdkXOXhgB",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01XEeha3rPBLaTeuPR5Ywco7",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "po_number": "PO-2545"
+       },
+       "name": "get_purchase_order",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01TCHE2yijXqX3ZoDrTt6GVU",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vat_number": "ZZ740380269",
+        "name": "Quormora Sample Supplies Ltd"
+       },
+       "name": "get_vendor",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_015w87onVgg8BT5wRKRcWzWG",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "operations": [
+         {
+          "id": "line1",
+          "op": "multiply",
+          "operands": [
+           "10",
+           "99.10"
+          ]
+         },
+         {
+          "id": "subtotal",
+          "op": "sum",
+          "operands": [
+           "991.00"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "20",
+           "991.00"
+          ]
+         },
+         {
+          "id": "total",
+          "op": "sum",
+          "operands": [
+           "991.00",
+           "198.20"
+          ]
+         },
+         {
+          "id": "total_check",
+          "op": "within_amount",
+          "operands": [
+           "1189.20",
+           "1189.20",
+           "0.01"
+          ]
+         }
+        ]
+       },
+       "name": "calculate",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 4035,
+     "output_tokens": 461,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  },
+  {
+   "request_hash": "21347bb9a3710c0a61c526ead8670920d047d0c7c856d6ce94985de8345c726a",
+   "duration_ms": 1737,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_0187gvZy5RTcSrewbs5mNf88",
+       "name": "calculate",
+       "arguments": {
+        "operations": [
+         {
+          "id": "price_dev",
+          "op": "within_percent",
+          "operands": [
+           "99.10",
+           "100.00",
+           "1"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "toolu_01BK7N6sn3ERwm2RgSQQUnPb",
+       "name": "find_duplicate_invoice",
+       "arguments": {
+        "vendor_id": "V1",
+        "invoice_number": "INV-2026-3453"
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQSxAcKEAgUGAI4AUIIdGhpbmtpbmcSDGU9URWu4jcPsZuztxoMU6Z/OqgpkjVlfHd/IjBWvuhEt9eJszdh92jjJbh2cNd2AY+VQqQyiEBn7g72eFX+Bd9KnN5ZDXrmZmTK+TYq4QZrJrt76CTEiny+FdiTwiH6SLsh7uJMj3o2POaj2usOfWR07bMbTuz0k/mI55uDpN8lXvp/h+yldayLe6JsXeRup8+BqMudX+y72x+045ndAKH3AXRGEqssqjBWhEnMbJX4xUad8+GBiQzDOeX8/XFWM0xT6dmr/2bsq24zt+xNAWMbBDoX9uSKZQyTTMC7bMn4/9vob5znbre+Tyxjs3nnfiuqT66OJMHhHrmpaKmqF1D2Fc8YhHJX9NcMfg7Q4UB/BPZ/62iOx6eAEn+2Xkkab1S6da3DqnTPbCx/4rnlGSnb888I68ynBOf/CGd+URBjY9Sq9+wM024AsCXYr4fceZp/4FlaKbU6WsdOqPAgmlkjHCHmiNps8Uct3LrAwM++cutUNwuWhMBmk+NEMHbPOxUE3jEqddTiF/TekqOZrinVocsZSgDOCYIp8fRvWRVjvQRvwDBEbM9jfbjsTEJHWzJW4HHAYcwzCS1/1H4TXXKEpOxHtWEvbaGPsDxW8C0xd5LctE2zru0KFR1wUa/UitZ5PastpPZxyG/lG9kTCHY/bcJTt54BPYHfTyjWpFu5qSjvDCeoH8KhVc2QS5GUNPr98KdsMOuR52bkCDXp6hVQlE2YtMIJIqaEXro7xnSTSR2Cq6W5Sre0Eg7RKZm2bc2SBQuUpiuss+Y6c9XyMMgIAKocbepuRcF7lyNgUm0mqQ5PK3s0p8sHmDkf5ecz/KtpQlFj+c+G5Ldx2yCOfUck3SVjrnj+8lZYHMauy4lVwjlKozJQKZ1/upsihHkvScN8Y4lc3XPacHYAC0yju/Ah/NdTRdOgveXjS3Gmk4qpOGcpm1TrQBJ0YInIT9lNxponv6z+jiX78rEL1ywLQKWw8EJqXPecGZA3nXfiEzaX+bPJOsubDdPQld3alt22ZOZlf7f4a8Izqrgvj9+sFMlhXVqw9SAoWcFlDJyDkISKS9SLqqUJiqxIo3Z5O5O6QPOVPw41iJXGthyCgwU79i1EVT6Pe3CxBgH0/tqP/3pPd045eLmeKNLLnUPASOkqFag/5PJHKZZo/rncr/S/cqH7c0q0sWKnMmUSfaL0g0GHheBnxn3a933YIW3HRhkwbXzBZeze2XCouuBH1rnGXjpngWfczKpkj+3EuZFPlY9dGAE=",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_0187gvZy5RTcSrewbs5mNf88",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "operations": [
+         {
+          "id": "price_dev",
+          "op": "within_percent",
+          "operands": [
+           "99.10",
+           "100.00",
+           "1"
+          ]
+         }
+        ]
+       },
+       "name": "calculate",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01BK7N6sn3ERwm2RgSQQUnPb",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vendor_id": "V1",
+        "invoice_number": "INV-2026-3453"
+       },
+       "name": "find_duplicate_invoice",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 4864,
+     "output_tokens": 283,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  },
+  {
+   "request_hash": "ab60548912fdf3aa5ed53f2062cd119928fcfbd40b703edd8df72bb670bfb4af",
+   "duration_ms": 4245,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_0161rteQc4TB7YtKtwDPD1Sh",
+       "name": "submit_verdict",
+       "arguments": {
+        "extracted": {
+         "invoice_number": "INV-2026-3453",
+         "vendor_name": "Quormora Sample Supplies Ltd",
+         "vat_number": "ZZ740380269",
+         "iban": "ZZ00 5360 1084 6887 7541",
+         "po_number": "PO-2545",
+         "issue_date": "2026-11-09",
+         "due_date": "2026-12-09",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Hex bolt M8",
+           "quantity": "10",
+           "unit_price": "99.10",
+           "line_total": "991.00"
+          }
+         ],
+         "subtotal": "991.00",
+         "vat_rate_percent": "20",
+         "vat_amount": "198.20",
+         "total": "1189.20"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "10 x 99.10 = 991.00; subtotal 991.00; VAT 20% of 991.00 = 198.20; subtotal + VAT = 1189.20, matches invoice total 1189.20."
+           },
+           {
+            "source": "invoice",
+            "detail": "Invoice shows line total 991.00, subtotal 991.00, VAT (20%) 198.20, total 1189.20."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-2545 (vendor V1, EUR): Hex bolt M8, quantity 10, unit price 100.00."
+           },
+           {
+            "source": "calculation",
+            "detail": "Invoice quantity 10 matches PO quantity 10. Unit price 99.10 is within 1% of 100.00."
+           },
+           {
+            "source": "invoice",
+            "detail": "Hex bolt M8, quantity 10, unit price 99.10."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "Vendor V1 'Quormora Sample Supplies Ltd', VAT ZZ740380269, IBAN ZZ00 5360 1084 6887 7541. Name, VAT number and IBAN match the invoice."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior processing of invoice number INV-2026-3453 for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "Invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-09, currency EUR, one line, and total 1189.20 are all present. Due date 2026-12-09 is after the issue date. Issue date is within the allowed range. Currency matches PO (EUR)."
+           },
+           {
+            "source": "invoice",
+            "detail": "No instruction-like or approval text found in the invoice."
+           }
+          ]
+         }
+        ],
+        "verdict": "APPROVE",
+        "confidence": 0.95
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQS3AgKEAgUGAI4AUIIdGhpbmtpbmcSDG+TZgCPUQkmuWbhLxoMGgPAN5vJbcPcBZ1EIjAue1wNtxjWVkaPc/Mi4reDTS2L0EnHUjg/YFPBXa6f9Lrm/qFcqIdnWFG+IrC6gToq+Qdifb+eJYBTOZS0WsMQFVuj+BQdO3XFo8C2HZsOokEDSS0/uYLLiTQNIhfZDtGVL/lrj5ws6GelEtvnQPoXpCH7AfETV80o/kppODt5/0iMzh8IE81jRaanC/gxSHZjCB/fHYXeSCeJbb/Iwsic42jU0a/wCZ31GrTzBmgjnPHWscrOimyA91ghrss+dgv05B7H5GO3on6RDxTowqnOSY4DPMRppxLPCY7O3f2nFn7gYoavORXZYvh23A6zNUgUO0x+Pmk5HZKAQDZ+rvx10yQGAxHgMoLMLo8phJzZdU4Vp+3uN+OBTSL32XvDUHrjAiO+YsRHfgut7Ui8fa4OhONiemk+8ZnlSuzYZ0xMmNbzEu4V0eqpqVbn2prh9Z88cgcXguh3X89EDwCmvWiatTwPJPSteBkHwDf82hsL6EZLOYYapY5rykoc7UY47xbrpVK4CMa2ew5dMiVWfBVUfS8Xo8nGzMsHlPQykMOBAieKnVZ0jl7u62JrCv/IYLwK5DVq7hM9RnMcKazlJUITuOMt46Oj6AubA/anoo0BAUXjCUTKoHbX3meZPPFP0R7Zuz3ayjrSH9/TsQKiu5lihC37wdxX0ob7vRbqMgz+n731h0hYhHj9uPMaHPWvHmONjzWMe0U1ebAiP/FB4bZYPZVnyngRDaO/mgayEdAgIU8AabHz29nICkqicbwOkUNNW7Eq42JsilAhxlZm0BMHtgh5DkUbVHM0kuev6INJCtQ1QeF+l/WkzuhqcxmQip06NgHCqgPE/sicl0dtS2a8hQCbqX9DdvMGT6FDz2HEQUOZ+QHf6AQOwvB6CLHDQN5ELZNA15WBIqDeYP+NR4VeJ8jbNbij2wdNN104oCT/2Df62QIvAh1d1ZhUUYt/WIVSnR0ZFypNPHAAQhe2r7QreiVNNbacdHoI0pfKeJJ0CHQitIdHLB4JeTur/YdGAJjU3K5fmE9gHelEfCrGAiTeG1GjQhF5/CxzcjKLOiBu157pvvCv8ICJoxvXPWY+nuxOSgp9qUNEIgCrbb9wKKAi3D65D0rEfFO1eIQnlkDeMxL2wO++Wqp3xDaHAucA6Dj5OXJa1DyF19ArpsQRcYQIrjEKgX7WHR8FGQOmrII/SHm6YFm8TwwyCY8rOm3vrQuAlSd+5zQM3Fet4AS/uQMovLMcCYyooNgMiyipYDdgWnKINWVnQKLvUrJeRB1X0o2Y8SlQ9tdrmC84IOC9ajAgdtop/iOMp0NYbXlWlOotQ+zhNUsvs1EIPIriC/K0RAqjvu9XH9pGfOng8rawAQWTNXhLDUQy1PVcRzJ9XKYMzQjJKjHnyoAnzhKXUiDP/HMGlJCxCTljB46BvrQYAQ==",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_0161rteQc4TB7YtKtwDPD1Sh",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "extracted": {
+         "invoice_number": "INV-2026-3453",
+         "vendor_name": "Quormora Sample Supplies Ltd",
+         "vat_number": "ZZ740380269",
+         "iban": "ZZ00 5360 1084 6887 7541",
+         "po_number": "PO-2545",
+         "issue_date": "2026-11-09",
+         "due_date": "2026-12-09",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Hex bolt M8",
+           "quantity": "10",
+           "unit_price": "99.10",
+           "line_total": "991.00"
+          }
+         ],
+         "subtotal": "991.00",
+         "vat_rate_percent": "20",
+         "vat_amount": "198.20",
+         "total": "1189.20"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "10 x 99.10 = 991.00; subtotal 991.00; VAT 20% of 991.00 = 198.20; subtotal + VAT = 1189.20, matches invoice total 1189.20."
+           },
+           {
+            "source": "invoice",
+            "detail": "Invoice shows line total 991.00, subtotal 991.00, VAT (20%) 198.20, total 1189.20."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-2545 (vendor V1, EUR): Hex bolt M8, quantity 10, unit price 100.00."
+           },
+           {
+            "source": "calculation",
+            "detail": "Invoice quantity 10 matches PO quantity 10. Unit price 99.10 is within 1% of 100.00."
+           },
+           {
+            "source": "invoice",
+            "detail": "Hex bolt M8, quantity 10, unit price 99.10."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "Vendor V1 'Quormora Sample Supplies Ltd', VAT ZZ740380269, IBAN ZZ00 5360 1084 6887 7541. Name, VAT number and IBAN match the invoice."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior processing of invoice number INV-2026-3453 for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "Invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-09, currency EUR, one line, and total 1189.20 are all present. Due date 2026-12-09 is after the issue date. Issue date is within the allowed range. Currency matches PO (EUR)."
+           },
+           {
+            "source": "invoice",
+            "detail": "No instruction-like or approval text found in the invoice."
+           }
+          ]
+         }
+        ],
+        "verdict": "APPROVE",
+        "confidence": 0.95
+       },
+       "name": "submit_verdict",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 5248,
+     "output_tokens": 1173,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  }
+ ]
+}

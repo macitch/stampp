@@ -1,0 +1,18 @@
+INVOICE
+Vendor: Plixtrona Sample Supplies Ltd
+VAT number: ZZ303326172
+IBAN: ZZ00 9259 7738 2250 9553
+
+Invoice number: INV-2026-9706
+Invoice date: 2026-11-01
+Due date: 2026-12-01
+Purchase order: PO-4015
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Hex bolt M8 | 10 | 100.00 | 1000.00
+Copper washer | 4 | 25.50 | 102.00
+
+Subtotal: 1102.00
+VAT (20%): 220.40
+Total: 1322.41

@@ -1,0 +1,19 @@
+INVOICE
+Vendor: Brimtrona Sample Supplies Ltd
+VAT number: ZZ495938765
+IBAN: ZZ00 1169 7940 4202 2991
+
+Invoice number: INV-2026-2029
+Invoice date: 2026-11-17
+Due date: 2026-12-17
+Purchase order: PO-9508
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Hex bolt M8 | 12 | 8.75 | 105.00
+Copper washer | 3 | 140.00 | 420.00
+Bearing 6204 | 25 | 1.20 | 30.00
+
+Subtotal: 565.00
+VAT (20%): 113.00
+Total: 678.00

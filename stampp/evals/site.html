@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>stampp</title>
+<meta name="description" content="Demo of an invoice review product: supplier invoices checked by AI, then verified by fixed rules.">
+<meta property="og:title" content="stampp: invoice review">
+<meta property="og:description" content="Demo of an invoice review product: supplier invoices checked by AI, then verified by fixed rules.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f7f7f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><rect width='256' height='256' rx='56' fill='%2318181b'/><path transform='translate(40 40) scale(.6875)' fill='white' d='M224,224a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,224Zm0-80v40a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V144a16,16,0,0,1,16-16h56.43L88.72,54.71A32,32,0,0,1,120,16h16a32,32,0,0,1,31.29,38.71L151.57,128H208A16,16,0,0,1,224,144ZM120.79,128h14.42l16.43-76.65A16,16,0,0,0,136,32H120a16,16,0,0,0-15.65,19.35ZM208,184V144H48v40H208Z'/></svg>">
+<!-- Icons: Phosphor Icons (https://phosphoricons.com), MIT License, Copyright (c) 2023 Phosphor Icons.
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions: The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS",
+WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS
+OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE. -->
+<style>
+:root {
+  --bg: #ffffff; --side: #f7f7f8; --line: #e7e7eb; --hover: #f4f4f6; --ink: #18181b; --soft: #63636b;
+  --primary: #18181b; --on-primary: #ffffff;
+  --ok: #146c34; --ok-bg: #e7f6ec; --ok-bar: #1f9d4c;
+  --warn: #8a4b00; --warn-bg: #fdf0dc; --warn-bar: #e08a12;
+  --bad: #b01e1e; --bad-bg: #fdeaea; --bad-bar: #d92d2d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111113; --side: #18181b; --line: #2c2c31; --hover: #202024; --ink: #f1f1f3; --soft: #a4a4ad;
+    --primary: #f1f1f3; --on-primary: #111113;
+    --ok: #6dd694; --ok-bg: #12301d; --ok-bar: #2fae5f;
+    --warn: #f3b557; --warn-bg: #362708; --warn-bar: #d98c1f;
+    --bad: #ff8f88; --bad-bg: #3b1616; --bad-bar: #e25b55;
+  }
+}
+@media (prefers-contrast: more) { :root { --soft: var(--ink); --line: currentColor; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 0.875rem/1.45 -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; text-align: left; }
+button:disabled { cursor: default; opacity: 0.4; }
+:focus-visible { outline: 2px solid #3b6cf6; outline-offset: 1px; }
+.num { font-variant-numeric: tabular-nums; }
+.soft { color: var(--soft); }
+[hidden] { display: none !important; }
+
+.app { display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-height: 100vh; }
+.rail { background: var(--side); border-right: 1px solid var(--line); padding: 0.875rem 0.75rem;
+  position: sticky; top: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column;
+  gap: 1.25rem; overflow: auto; }
+.brand { display: flex; align-items: center; gap: 0.625rem; padding: 0 0.375rem; }
+.brand i { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 0.5rem;
+  background: var(--primary); color: var(--on-primary); font-style: normal; font-weight: 800;
+  transform: rotate(-6deg); }
+.brand b { display: block; line-height: 1.2; }
+.brand small { display: block; color: var(--soft); font-size: 0.75rem; }
+.rail ul { display: grid; gap: 0.125rem; }
+.rail button { display: flex; align-items: center; gap: 0.625rem; width: 100%; min-height: 2.125rem;
+  padding: 0 0.5rem; border-radius: 0.5rem; white-space: nowrap; }
+.rail button:hover, .rail button[aria-current="page"], .rail button[aria-pressed="true"] {
+  background: var(--line); }
+.ph { width: 1.125rem; height: 1.125rem; fill: currentColor; flex: none; }
+.brand i .ph { width: 1.25rem; height: 1.25rem; }
+.rail .count { margin-left: auto; color: var(--soft); font-size: 0.75rem; }
+.rail .sub { margin: -1rem 0 0 1rem; padding-left: 0.5rem; border-left: 1px solid var(--line); }
+.rail .sub button { min-height: 1.875rem; }
+
+main { min-width: 0; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 3.25rem; padding: 0 1.5rem;
+  border-bottom: 1px solid var(--line); color: var(--soft); }
+.top button:hover { color: var(--ink); text-decoration: underline; }
+.top b { color: var(--ink); font-weight: 500; }
+#crumbs { display: flex; align-items: center; gap: 0.5rem; min-width: 0; white-space: nowrap; }
+.sample { display: inline-flex; align-items: center; gap: 0.375rem; flex: none; color: var(--soft);
+  text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 0.1875rem 0.625rem;
+  font-size: 0.75rem; }
+.sample:hover { color: var(--ink); }
+.sample .ph { width: 0.875rem; height: 0.875rem; }
+.skip { position: absolute; left: -999px; background: var(--bg); color: var(--ink); padding: 0.5rem 0.75rem; z-index: 5; }
+.skip:focus { left: 0.5rem; top: 0.5rem; }
+.page:focus { outline: none; }
+.badge .ph { width: 0.875rem; height: 0.875rem; vertical-align: -0.15em; margin-right: 0.25rem; }
+.why { display: flex; gap: 0.75rem; }
+.why > .ph { width: 1.5rem; height: 1.5rem; }
+.views { display: none; }
+.searchbox { position: relative; width: 18rem; max-width: 100%; }
+.searchbox .ph { position: absolute; left: 0.625rem; top: 50%; transform: translateY(-50%); color: var(--soft); }
+.page { padding: 1.5rem; max-width: 80rem; }
+h1 { font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1.25; }
+h2 { font-size: 0.9375rem; }
+.page > h1 { margin-bottom: 1.125rem; }
+.card { border: 1px solid var(--line); border-radius: 0.75rem; padding: 1.125rem 1.25rem; min-width: 0; }
+.card > p.soft { margin-top: 0.125rem; font-size: 0.8125rem; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 17.5rem; gap: 1.5rem; align-items: start; }
+.stack { display: grid; gap: 1rem; min-width: 0; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+
+.figures { display: flex; flex-wrap: wrap; gap: 2rem; margin: 1rem 0; }
+.figures strong { display: block; font-size: 1.75rem; letter-spacing: -0.02em; line-height: 1.2; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-bottom: 0.625rem; }
+.legend span { display: inline-flex; gap: 0.5rem; align-items: center; }
+.split-bar { display: flex; gap: 3px; height: 0.5rem; }
+.split-bar span { border-radius: 2px; min-width: 2px; }
+.APPROVE-bar { background: var(--ok-bar); }
+.FLAG_FOR_REVIEW-bar { background: var(--warn-bar); }
+.REJECT-bar { background: var(--bad-bar); }
+.bars { display: grid; gap: 0.625rem; margin-top: 1rem; }
+.bars li { display: grid; grid-template-columns: 10rem minmax(0, 1fr) 1.75rem; gap: 0.75rem;
+  align-items: center; }
+.bars .track span { display: block; height: 1rem; border-radius: 3px; background: var(--warn-bar); }
+.bars.plain .track span { background: var(--soft); }
+.bars b { text-align: right; font-weight: 600; }
+
+.badge { display: inline-block; padding: 0.125rem 0.5rem; border-radius: 99px; font-size: 0.75rem;
+  font-weight: 600; white-space: nowrap; }
+.APPROVE, .passed { color: var(--ok); background: var(--ok-bg); }
+.FLAG_FOR_REVIEW, .cannot_verify { color: var(--warn); background: var(--warn-bg); }
+.REJECT, .failed { color: var(--bad); background: var(--bad-bg); }
+
+.attention li + li { margin-top: 0.625rem; }
+.attention button { display: block; width: 100%; border: 1px solid var(--line); border-radius: 0.625rem;
+  padding: 0.75rem; }
+.attention button:hover, tbody tr:hover, details summary:hover { background: var(--hover); }
+.attention small { display: block; color: var(--soft); margin-bottom: 0.5rem; }
+.attention div { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+
+.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 0.75rem; margin-bottom: 0.875rem; }
+input[type="search"] { width: 100%; height: 2.25rem; padding: 0 0.75rem 0 2.25rem;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 0.5rem; }
+input::placeholder { color: var(--soft); }
+.chip { display: inline-flex; gap: 0.5rem; align-items: center; border: 1px solid var(--line);
+  border-radius: 99px; padding: 0.25rem 0.75rem; margin-bottom: 0.875rem; }
+.table { border: 1px solid var(--line); border-radius: 0.75rem; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: 500; color: var(--soft); background: var(--side);
+  padding: 0.625rem 0.875rem; white-space: nowrap; }
+td { padding: 0.625rem 0.875rem; border-top: 1px solid var(--line); vertical-align: middle; }
+tbody tr { cursor: pointer; }
+td button { display: block; font-weight: 600; }
+td small { display: block; color: var(--soft); }
+.right { text-align: right; }
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 0.625rem 0.875rem; border-top: 1px solid var(--line); color: var(--soft); }
+.pager div { display: flex; gap: 0.25rem; }
+.pager button { display: inline-grid; place-items: center; }
+.pager button { min-width: 2rem; height: 2rem; border-radius: 0.5rem; text-align: center; color: var(--ink); }
+.pager button[aria-current="page"] { background: var(--primary); color: var(--on-primary); }
+.empty { padding: 1.5rem; color: var(--soft); }
+
+.title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line);
+  border-radius: 0.75rem; }
+.stats div { padding: 0.75rem 1rem; }
+.stats div + div { border-left: 1px solid var(--line); }
+.stats small { display: block; color: var(--soft); }
+.stats strong { font-size: 1.25rem; white-space: nowrap; }
+.why { border-radius: 0.75rem; padding: 0.875rem 1rem; }
+.why b { display: block; }
+.why p { color: var(--ink); }
+.tabs { display: flex; gap: 0.25rem; background: var(--side); border: 1px solid var(--line);
+  border-radius: 0.625rem; padding: 0.1875rem; justify-self: start; }
+.tabs button { padding: 0.3125rem 0.875rem; border-radius: 0.4375rem; color: var(--soft); }
+.tabs button[aria-selected="true"] { background: var(--bg); color: var(--ink); font-weight: 600;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+.paper { position: relative; background: #fff; color: #172033; border: 1px solid var(--line);
+  border-radius: 0.5rem; padding: 1.75rem 1.5rem 1.5rem; }
+.paper pre { margin: 0; font: 0.8125rem/1.75 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  white-space: pre-wrap; overflow-wrap: anywhere; }
+.paper mark { background: #fff0bd; color: inherit; box-shadow: 0 0 0 2px #fff0bd;
+  text-decoration: underline 2px #855300; text-underline-offset: 3px; }
+.stamp { position: absolute; top: 1.25rem; right: 1.25rem; padding: 0.375rem 0.875rem;
+  border: 4px double currentColor; border-radius: 0.375rem; transform: rotate(-9deg);
+  font-size: 1.125rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  animation: land 180ms ease-out; }
+.paper .stamp { background: rgb(255 255 255 / 0.85); }
+.paper .stamp.APPROVE { color: #176339; }
+.paper .stamp.FLAG_FOR_REVIEW { color: #855300; }
+.paper .stamp.REJECT { color: #b0231c; }
+@keyframes land { from { transform: rotate(-9deg) scale(1.35); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .stamp { animation: none; } }
+.list { border: 1px solid var(--line); border-radius: 0.75rem; overflow: hidden; }
+details + details { border-top: 1px solid var(--line); }
+summary { display: flex; gap: 0.75rem; align-items: center; min-height: 2.75rem; padding: 0 1rem;
+  cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary span:first-child { flex: 1; }
+summary .open, details[open] summary .closed { display: none; }
+details[open] summary .open { display: block; }
+summary .closed, summary .open { color: var(--soft); }
+details p, details pre { padding: 0 1rem 0.875rem; color: var(--soft); overflow-wrap: anywhere; }
+details pre { margin: 0; font: 0.8125rem/1.6 ui-monospace, "SF Mono", Menlo, monospace;
+  white-space: pre-wrap; }
+.profile div { padding: 0.625rem 0; border-top: 1px solid var(--line); }
+.profile dt { color: var(--soft); font-size: 0.75rem; }
+.profile dd { overflow-wrap: anywhere; }
+.rows div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; }
+.rows div + div { border-top: 1px solid var(--line); }
+.rows dd { font-weight: 700; white-space: nowrap; }
+.rows small { display: block; color: var(--soft); }
+.prose { display: grid; gap: 0.75rem; max-width: 44rem; }
+.prose p { color: var(--soft); }
+
+@media (max-width: 72rem) {
+  .cols, .pair { grid-template-columns: minmax(0, 1fr); }
+  .optional { display: none; }
+}
+@media (max-width: 52rem) {
+  .app { display: block; padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
+  .rail { position: fixed; inset: auto 0 0 0; z-index: 4; height: auto; flex-direction: row; gap: 0;
+    justify-content: space-around; padding: 0.375rem 0.5rem calc(0.375rem + env(safe-area-inset-bottom));
+    border: 0; border-top: 1px solid var(--line); overflow: visible; }
+  .rail .brand, .rail .sub, .rail .count { display: none; }
+  .rail ul { display: contents; }
+  .rail li { flex: 1; }
+  .rail button { flex-direction: column; justify-content: center; gap: 0.125rem; min-height: 3rem;
+    font-size: 0.6875rem; }
+  .rail .ph { width: 1.375rem; height: 1.375rem; }
+  .top, .page { padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right)); }
+  .top { position: sticky; top: 0; z-index: 3; background: var(--bg); }
+  .top button, .sample { min-height: 2.75rem; }
+  .views { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.25rem; margin-bottom: 0.875rem;
+    scrollbar-width: none; }
+  .views button { flex: none; display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem;
+    padding: 0 0.875rem; border: 1px solid var(--line); border-radius: 99px; }
+  .views button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary);
+    color: var(--on-primary); }
+  .chip { display: none; }
+  .searchbox { width: 100%; }
+  input[type="search"] { height: 2.75rem; font-size: 1rem; }
+  table, tbody { display: block; }
+  thead { display: none; }
+  tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.75rem; padding: 0.75rem 0.875rem; }
+  tr + tr { border-top: 1px solid var(--line); }
+  td { display: block; border: 0; padding: 0; }
+  td:nth-child(1) { grid-area: 1 / 1 / 3 / 2; overflow-wrap: anywhere; }
+  td:nth-child(3) { grid-area: 1 / 2; font-weight: 600; }
+  td:nth-child(2) { grid-area: 2 / 2; text-align: right; }
+  td:nth-child(n+4) { display: none; }
+  .pager { flex-wrap: wrap; }
+  .pager button { min-width: 2.75rem; height: 2.75rem; }
+  .tabs { justify-self: stretch; }
+  .tabs button { flex: 1; min-height: 2.5rem; text-align: center; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats div:nth-child(3) { border-left: 0; }
+  .stats div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .bars li { grid-template-columns: 7.5rem minmax(0, 1fr) 1.75rem; }
+  .paper { padding: 4.5rem 0.875rem 1rem; }
+  .paper pre { font-size: 0.75rem; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<noscript><p style="padding:1rem">This page needs JavaScript to show the invoices.</p></noscript>
+<div class="app">
+  <nav class="rail" aria-label="Main">
+    <span class="brand"><i aria-hidden="true"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,224a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,224Zm0-80v40a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V144a16,16,0,0,1,16-16h56.43L88.72,54.71A32,32,0,0,1,120,16h16a32,32,0,0,1,31.29,38.71L151.57,128H208A16,16,0,0,1,224,144ZM120.79,128h14.42l16.43-76.65A16,16,0,0,0,136,32H120a16,16,0,0,0-15.65,19.35ZM208,184V144H48v40H208Z"/></svg></i><div><b>stampp</b><small>Invoice review</small></div></span>
+    <ul>
+      <li><button type="button" data-view="dashboard"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></svg>Dashboard</button></li>
+      <li><button type="button" data-view="invoices"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z"/></svg>Invoices<span class="count num" id="total-count"></span></button></li>
+    </ul>
+    <ul class="sub" id="filters" aria-label="Invoice views"></ul>
+    <ul>
+      <li><button type="button" data-view="performance"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg>Performance</button></li>
+    </ul>
+  </nav>
+  <main>
+    <div class="top"><div id="crumbs"></div>
+      <a class="sample" href="#/performance"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></svg>Sample data</a></div>
+    <div class="page" id="page" tabindex="-1"></div>
+  </main>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+// Text from invoices and the model is only ever set as text, never parsed as HTML.
+const data = JSON.parse(document.getElementById("data").textContent);
+const $ = (id) => document.getElementById(id);
+const make = (tag, className, ...children) => {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  element.append(...children.filter((c) => c !== undefined && c !== null && c !== false));
+  return element;
+};
+
+// Phosphor Icons, MIT. See the notice at the top of the file.
+const ICONS = {
+  "check-circle": "M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z",
+  "warning-circle": "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z",
+  "x-circle": "M165.66,101.66,139.31,128l26.35,26.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z",
+  "magnifying-glass": "M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z",
+  "x": "M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z",
+  "caret-left": "M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z",
+  "caret-right": "M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z",
+  "plus": "M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z",
+  "minus": "M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z",
+};
+const icon = (name, extra) => {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class", "ph " + (extra ?? ""));
+  svg.setAttribute("viewBox", "0 0 256 256");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", ICONS[name]);
+  svg.append(path);
+  return svg;
+};
+const MARKS = { APPROVE: "check-circle", FLAG_FOR_REVIEW: "warning-circle", REJECT: "x-circle",
+  passed: "check-circle", cannot_verify: "warning-circle", failed: "x-circle" };
+const VERDICTS = { APPROVE: "Approved", FLAG_FOR_REVIEW: "Needs review", REJECT: "Rejected" };
+const STATUSES = { passed: "Passed", failed: "Failed", cannot_verify: "Could not verify" };
+const CHECKS = { arithmetic: "Arithmetic", po_match: "Purchase order", vendor_match: "Vendor and bank account",
+  duplicate: "Duplicate", sanity: "Dates and fields" };
+const RULE_CHECK = { iban_mismatch: "vendor_match", iban_unverified: "vendor_match", arithmetic: "arithmetic",
+  dates: "sanity", duplicate: "duplicate" };
+const TOOLS = {
+  get_purchase_order: "Looked up the purchase order",
+  get_vendor: "Looked up the vendor",
+  find_duplicate_invoice: "Searched for an earlier copy",
+  calculate: "Calculated the amounts",
+  submit_verdict: "Submitted its review",
+};
+const label = (verdict) => VERDICTS[verdict] ?? "No result";
+const words = (name) => {
+  const text = name.replaceAll("_", " ").replace(/\biban\b/g, "IBAN").replace(/\bvat\b/g, "VAT");
+  return text[0].toUpperCase() + text.slice(1);
+};
+const euros = (value, currency = "EUR") =>
+  new Intl.NumberFormat("en-IE", { style: "currency", currency }).format(value);
+const money = (c) => c.total && c.currency ? euros(Number(c.total), c.currency) : "No total";
+const day = (iso) => iso ? new Intl.DateTimeFormat("en-GB",
+  { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso)) : "Not given";
+const percent = (value) => value === null ? "n/a" : (value * 100).toFixed(1) + "%";
+const badge = (key, text) => make("span", "badge " + (key ?? ""), MARKS[key] && icon(MARKS[key]),
+  text ?? label(key));
+const byName = (name) => data.cases.find((c) => c.name === name);
+const button = (className, onclick, ...children) => {
+  const element = make("button", className, ...children);
+  element.type = "button";
+  element.onclick = onclick;
+  return element;
+};
+const heading = (text, note) => [make("h2", "", text), note && make("p", "soft", note)];
+const card = (...children) => make("section", "card", ...children.flat());
+
+const VIEWS = {
+  "Needs review": (c) => c.final === "FLAG_FOR_REVIEW",
+  "Approved": (c) => c.final === "APPROVE",
+  "Rejected": (c) => c.final === "REJECT",
+  "Caught by rules": (c) => c.overrides?.length > 0,
+  "Manipulation": (c) => c.tags.includes("injection"),
+  "Mistakes": (c) => c.final !== c.expected,
+};
+const PER_PAGE = 10;
+const state = { view: "dashboard", filter: null, query: "", page: 0, name: null, tab: "Document" };
+
+// The checks an invoice did not pass, whether the AI review or a rule said so.
+const problems = (c) => new Set([
+  ...(c.checks ?? []).filter((k) => k.status !== "passed").map((k) => k.check),
+  ...(c.overrides ?? []).map((o) => RULE_CHECK[o.rule]).filter(Boolean),
+]);
+
+// The address says where you are, so links can be shared and the back button works.
+const address = ({ view, filter, name }) => "#/" + view
+  + (view === "invoice" ? "/" + name : filter ? "/" + encodeURIComponent(filter) : "");
+function go(change) {
+  const next = address({ ...state, ...change });
+  if (next === location.hash) { Object.assign(state, change); draw(); } else location.hash = next;
+}
+function route() {
+  const [view, rest] = location.hash.slice(2).split("/");
+  const value = rest ? decodeURIComponent(rest) : null;
+  const known = view in PAGES && (view !== "invoice" || byName(value));
+  const next = { view: known ? view : "dashboard", name: view === "invoice" ? value : state.name,
+    filter: view === "invoices" && value in VIEWS ? value : null };
+  if (next.filter !== state.filter) Object.assign(next, { page: 0, query: "" });
+  if (next.name !== state.name) next.tab = "Document";
+  Object.assign(state, next);
+  draw();
+  scrollTo(0, 0);
+}
+const open = (name) => go({ view: "invoice", name });
+
+function bars(rows, className) {
+  const most = Math.max(...rows.map(([, n]) => n), 1);
+  return make("ul", "bars " + (className ?? ""), ...rows.map(([name, n]) => {
+    const fill = make("span", "");
+    fill.style.width = (n / most * 100) + "%";
+    return make("li", "", make("span", "", name), make("span", "track", fill), make("b", "num", String(n)));
+  }));
+}
+
+function dashboard() {
+  const inEuros = data.cases.filter((c) => c.total && c.currency === "EUR");
+  const sum = (list) => list.reduce((all, c) => all + Number(c.total), 0);
+  const groups = ["APPROVE", "FLAG_FOR_REVIEW", "REJECT"]
+    .map((v) => [v, inEuros.filter((c) => c.final === v)]);
+  const bar = make("div", "split-bar", ...groups.map(([v, list]) => {
+    const part = make("span", v + "-bar");
+    part.style.flexGrow = String(sum(list));
+    return part;
+  }));
+  bar.setAttribute("aria-hidden", "true");
+  const left = data.cases.length - inEuros.length;
+  const overview = card(
+    heading("Invoice overview", "All invoices in this test run"),
+    make("div", "figures",
+      make("div", "", make("strong", "num", euros(sum(inEuros))), make("span", "soft", "Total received")),
+      make("div", "", make("strong", "num", euros(sum(groups[0][1]))), make("span", "soft", "Approved to pay"))),
+    make("div", "legend", ...groups.map(([v, list]) =>
+      make("span", "", make("b", "num", euros(sum(list))), badge(v)))),
+    bar,
+    left > 0 && make("p", "soft", left + " without a euro total not included."));
+
+  const reasons = Object.entries(CHECKS)
+    .map(([key, name]) => [name, data.cases.filter((c) => problems(c).has(key)).length]);
+  const decisions = Object.entries(VERDICTS)
+    .map(([key, name]) => [name, data.cases.filter((c) => c.final === key).length]);
+  const pair = make("div", "pair",
+    card(heading("Why invoices were stopped", "An invoice can fail more than one check"), bars(reasons)),
+    card(heading("Decisions", data.cases.length + " invoices"), bars(decisions, "plain")));
+
+  const urgent = [...data.cases.filter((c) => c.overrides?.length),
+    ...data.cases.filter((c) => c.final === "REJECT" && !c.overrides?.length)].slice(0, 6);
+  const attention = make("aside", "",
+    make("h2", "", "Needs attention"),
+    make("p", "soft", "Rejected, or stopped by a rule"),
+    make("ul", "attention", ...urgent.map((c) => make("li", "", button("", () => open(c.name),
+      make("b", "", c.vendor ?? "Unknown vendor"), make("small", "", c.title),
+      make("div", "", make("span", "num", money(c)), badge(c.final)))))));
+  return [make("h1", "", "Dashboard"),
+    make("div", "cols", make("div", "stack", overview, pair), attention)];
+}
+
+const matching = () => {
+  const query = state.query.trim().toLowerCase();
+  return data.cases.filter((c) => (!state.filter || VIEWS[state.filter](c))
+    && [c.vendor, c.number, c.title].join(" ").toLowerCase().includes(query));
+};
+
+function table() {
+  const rows = matching();
+  const pages = Math.max(1, Math.ceil(rows.length / PER_PAGE));
+  state.page = Math.min(state.page, pages - 1);
+  const shown = rows.slice(state.page * PER_PAGE, (state.page + 1) * PER_PAGE);
+  const columns = [["Vendor"], ["Status"], ["Amount", "right"], ["Issued", "hide-small"],
+    ["Due", "optional hide-small"], ["Finding", "optional hide-small"]];
+  const body = shown.map((c) => {
+    const row = make("tr", "",
+      make("td", "", button("", () => open(c.name), c.vendor ?? "Unknown vendor"),
+        make("small", "num", c.number ?? "No invoice number")),
+      make("td", "", badge(c.final)),
+      make("td", "right num", money(c)),
+      make("td", "hide-small num", day(c.issued)),
+      make("td", "optional hide-small num", day(c.due)),
+      make("td", "optional hide-small soft", c.title));
+    row.dataset.name = c.name;
+    row.onclick = () => open(c.name);
+    return row;
+  });
+  const turn = (n) => () => { state.page = n; redrawTable(); };
+  const arrow = (name, n, text) => {
+    const b = button("", turn(n), icon(name));
+    b.setAttribute("aria-label", text);
+    b.disabled = n < 0 || n >= pages;
+    return b;
+  };
+  const numbers = make("div", "", arrow("caret-left", state.page - 1, "Previous page"),
+    ...Array.from({ length: pages }, (_, n) => {
+      const b = button("num", turn(n), String(n + 1));
+      if (n === state.page) b.setAttribute("aria-current", "page");
+      return b;
+    }),
+    arrow("caret-right", state.page + 1, "Next page"));
+  const first = rows.length ? state.page * PER_PAGE + 1 : 0;
+  return make("div", "table",
+    make("table", "",
+      make("thead", "", make("tr", "", ...columns.map(([name, className]) => make("th", className, name)))),
+      make("tbody", "", ...body)),
+    !rows.length && make("p", "empty", "No invoices match your search."),
+    make("div", "pager",
+      make("span", "num", "Showing " + first + " to " + (first ? first + shown.length - 1 : 0) + " of " + rows.length),
+      numbers));
+}
+const redrawTable = () => $("page").querySelector(".table").replaceWith(table());
+
+function invoices() {
+  const search = make("input", "");
+  search.type = "search";
+  search.id = "search";
+  search.value = state.query;
+  search.placeholder = "Search vendor or invoice number";
+  search.setAttribute("aria-label", "Search invoices");
+  search.oninput = () => { state.query = search.value; state.page = 0; redrawTable(); };
+  const chip = state.filter && button("chip", () => go({ filter: null }),
+    "View: " + state.filter, icon("x"));
+  chip?.setAttribute("aria-label", "Remove view " + state.filter);
+  // On a phone the sidebar is gone, so the views are offered here.
+  const views = make("div", "views", ...[null, ...Object.keys(VIEWS)].map((name) => {
+    const b = button("", () => go({ filter: name }), name ?? "All",
+      make("span", "num", String(name ? data.cases.filter(VIEWS[name]).length : data.cases.length)));
+    b.setAttribute("aria-pressed", name === state.filter);
+    return b;
+  }));
+  return [make("div", "toolbar", make("h1", "", "Invoices"),
+    make("div", "searchbox", icon("magnifying-glass"), search)), views, chip, table()];
+}
+
+// Which lines of the invoice the problem is on. Text is matched, never parsed as HTML.
+function paper(c) {
+  const bad = problems(c);
+  const marks = [bad.has("sanity") && c.issued, bad.has("duplicate") && c.number,
+    bad.has("vendor_match") && "IBAN", bad.has("arithmetic") && c.total].filter(Boolean);
+  const text = make("pre", "");
+  c.invoice.split("\n").forEach((line, index) => {
+    if (index) text.append("\n");
+    text.append(marks.some((m) => line.includes(m)) ? make("mark", "", line) : line);
+  });
+  const stamp = c.final && make("span", "stamp " + c.final,
+    c.final === "FLAG_FOR_REVIEW" ? "Held" : label(c.final));
+  return make("div", "paper", stamp, text);
+}
+
+function reasons(c) {
+  const lines = (c.overrides ?? []).map((o) => words(o.detail) + ".");
+  const failed = (c.checks ?? []).filter((k) => k.status !== "passed")
+    .map((k) => (CHECKS[k.check] ?? words(k.check)) + ": " + STATUSES[k.status].toLowerCase() + ".");
+  const title = c.overrides?.length && c.modelVerdict === "APPROVE"
+    ? "Held by a rule after the first review approved it"
+    : c.final === "APPROVE" ? "Ready to pay" : c.final === "REJECT" ? "Do not pay" : "Check before paying";
+  const box = make("div", "", make("b", "", title),
+    ...(lines.length ? lines : failed).map((line) => make("p", "", line)));
+  if (c.final === "APPROVE") box.append(make("p", "", "All five checks passed."));
+  if (c.reason) box.append(make("p", "", "The review ended early: " + words(c.reason) + "."));
+  if (c.error) box.append(make("p", "", c.error));
+  if (c.final && c.final !== c.expected) {
+    box.append(make("p", "", "Test result: the correct decision here is " + label(c.expected).toLowerCase() + "."));
+  }
+  return make("div", "why " + (c.final ?? ""), MARKS[c.final] && icon(MARKS[c.final]), box);
+}
+
+const TABS = {
+  Document: paper,
+  Checks: (c) => make("div", "list", ...(c.checks ?? []).map((k) => make("details", "",
+    make("summary", "", make("span", "", CHECKS[k.check] ?? words(k.check)),
+      badge(k.status, STATUSES[k.status]), icon("plus", "closed"), icon("minus", "open")),
+    make("p", "", k.evidence.map((e) => e.detail).join(" "))))),
+  Activity: (c) => make("div", "list", ...(c.steps ?? []).map((step) => make("details", "",
+    make("summary", "", make("span", "", TOOLS[step.tool] ?? words(step.tool)),
+      step.error && badge("failed", "Refused"), icon("plus", "closed"), icon("minus", "open")),
+    make("pre", "", JSON.stringify({ arguments: step.arguments, result: step.result }, null, 2))))),
+};
+
+function invoice() {
+  const c = byName(state.name);
+  const passed = (c.checks ?? []).length
+    ? (5 - problems(c).size) + " of 5" : "None";
+  const stat = (name, value) => make("div", "", make("small", "", name), make("strong", "num", value));
+  const tabs = make("div", "tabs", ...Object.keys(TABS).map((name) => {
+    const tab = button("", () => {
+      state.tab = name;
+      draw();
+      $("page").querySelector('[aria-selected="true"]').focus({ preventScroll: true });
+    }, name);
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-selected", name === state.tab);
+    return tab;
+  }));
+  tabs.setAttribute("role", "tablist");
+  const profile = make("dl", "profile", ...[
+    ["Vendor", c.vendor ?? "Unknown vendor"],
+    ["Invoice number", c.number ?? "Not given"],
+    ["Issued", day(c.issued)],
+    ["Due", day(c.due)],
+    ["Currency", c.currency ?? "Not given"],
+    ["Decided by", c.overrides?.length ? "A rule, over the AI review" : "AI review, rules agreed"],
+    ["Time to check", c.ms === undefined ? "Not measured" : (c.ms / 1000).toFixed(1) + " s"],
+    ["Cost to check", c.cost === undefined ? "Not measured" : "$" + c.cost.toFixed(4)],
+  ].map(([name, value]) => make("div", "", make("dt", "", name), make("dd", "", value))));
+  return [
+    make("div", "title", make("h1", "", c.vendor ?? "Unknown vendor"), badge(c.final)),
+    make("div", "cols",
+      make("div", "stack",
+        make("div", "stats", stat("Amount", money(c)), stat("Issued", day(c.issued)),
+          stat("Due", day(c.due)), stat("Checks passed", passed)),
+        reasons(c), tabs, TABS[state.tab](c)),
+      make("aside", "", make("h2", "", "Invoice profile"), make("p", "soft", c.title), profile)),
+  ];
+}
+
+function unseen() {
+  const test = data.heldout;
+  if (!test) return "A test on invoices kept out of that work has not been run.";
+  return test.invoices + " other invoices were kept out of that work. On " + day(test.date)
+    + " the checker got " + percent(test.accuracy) + " of its decisions on them right and approved "
+    + test.falseApprovals + " of the " + test.mustNotApprove + " it should not have. A set this "
+    + "small cannot rule out mistakes.";
+}
+
+function performance() {
+  const summary = data.summary;
+  const modelAlone = Math.round((summary.model_false_approve_rate ?? 0) * summary.must_not_approve_runs);
+  const rows = make("dl", "rows", ...[
+    ["Right decisions", "Across " + summary.runs + " test invoices", percent(summary.verdict_accuracy)],
+    ["Bad invoices approved", "The AI model on its own approved " + modelAlone,
+      summary.false_approvals + " of " + summary.must_not_approve_runs],
+    ["Cost per invoice", "From measured usage", "$" + Number(summary.cost_per_case_usd).toFixed(4)],
+    ["Time to decide", "19 in 20 are this fast or faster", (summary.latency_p95_ms / 1000).toFixed(1) + " s"],
+  ].map(([name, detail, value]) =>
+    make("div", "", make("dt", "", name, make("small", "", detail)), make("dd", "num", value))));
+  return [make("h1", "", "Performance"), make("div", "prose",
+    card(rows),
+    make("h2", "", "How a decision is made"),
+    make("p", "", "An AI model reads the invoice, looks up the order and vendor, and runs five checks. "
+      + "Fixed rules in code then re-check the critical facts and can only make the decision stricter."),
+    make("h2", "", "About these figures"),
+    make("p", "", data.note),
+    make("p", "", "All companies, accounts and invoices are synthetic, and bank details are masked. Some "
+      + "safeguards were added after a first run on these same invoices showed what was missed, so these "
+      + "figures are not a test on unseen data."),
+    make("p", "", unseen()),
+    make("p", "", "stampp is a portfolio project, not a payment product."))];
+}
+
+const PAGES = { dashboard, invoices, invoice, performance };
+
+function draw() {
+  $("page").replaceChildren(...PAGES[state.view]().filter(Boolean));
+  const names = { dashboard: "Dashboard", invoices: "Invoices", performance: "Performance" };
+  $("crumbs").replaceChildren(...(state.view === "invoice"
+    ? [button("", () => go({ view: "invoices" }), "Invoices"), "/",
+      make("b", "num", byName(state.name).number ?? "No number")]
+    : [make("b", "", names[state.view])]));
+  const section = state.view === "invoice" ? "invoices" : state.view;
+  document.title = (state.view === "invoice" ? byName(state.name).vendor ?? "Invoice" : names[state.view])
+    + " · stampp";
+  for (const b of document.querySelectorAll("[data-view]")) {
+    if (b.dataset.view === section && !state.filter) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  }
+  for (const b of document.querySelectorAll("[data-filter]")) {
+    b.setAttribute("aria-pressed", section === "invoices" && b.dataset.filter === state.filter);
+  }
+}
+
+$("total-count").textContent = data.cases.length;
+for (const [name, matches] of Object.entries(VIEWS)) {
+  const b = button("", () => go({ view: "invoices", filter: name }),
+    make("span", "", name), make("span", "count num", String(data.cases.filter(matches).length)));
+  b.dataset.filter = name;
+  $("filters").append(make("li", "", b));
+}
+addEventListener("hashchange", () => { route(); $("page").focus({ preventScroll: true }); });
+document.querySelector(".skip").onclick = (event) => { event.preventDefault(); $("page").focus(); };
+for (const b of document.querySelectorAll("[data-view]")) {
+  b.onclick = () => go({ view: b.dataset.view, filter: null });
+}
+route();
+</script>
+</body>
+</html>

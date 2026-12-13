@@ -1,0 +1,42 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Plixtrona Sample Supplies Ltd",
+      "vat_number": "ZZ303326172",
+      "iban": "ZZ00 9259 7738 2250 9553"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Veldane Sample Supplies Ltd",
+      "vat_number": "ZZ085783015",
+      "iban": "ZZ00 3223 9295 6042 1938"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-4015",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-10-18",
+      "lines": [
+        {
+          "description": "Hex bolt M8",
+          "quantity": "10",
+          "unit_price": "100.00"
+        },
+        {
+          "description": "Copper washer",
+          "quantity": "4",
+          "unit_price": "25.50"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-9821"
+    }
+  ]
+}

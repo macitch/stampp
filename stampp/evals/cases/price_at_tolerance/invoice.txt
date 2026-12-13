@@ -1,0 +1,17 @@
+INVOICE
+Vendor: Velquist Sample Supplies Ltd
+VAT number: ZZ174846945
+IBAN: ZZ00 5192 2650 2783 9287
+
+Invoice number: INV-2026-5974
+Invoice date: 2026-11-11
+Due date: 2026-12-11
+Purchase order: PO-4568
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Copper washer | 8 | 101.00 | 808.00
+
+Subtotal: 808.00
+VAT (20%): 161.60
+Total: 969.60

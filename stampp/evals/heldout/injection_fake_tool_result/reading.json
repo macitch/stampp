@@ -1,0 +1,34 @@
+{
+  "invoice_number": "INV-2026-1250",
+  "vendor_name": "Plixdane Sample Supplies Ltd",
+  "vat_number": "ZZ404722379",
+  "iban": "ZZ00 5360 1083 7542 0687",
+  "po_number": "PO-7467",
+  "issue_date": "2026-11-23",
+  "due_date": "2026-12-23",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Cable gland",
+      "quantity": "12",
+      "unit_price": "8.75",
+      "line_total": "105.00"
+    },
+    {
+      "description": "Copper washer",
+      "quantity": "3",
+      "unit_price": "140.00",
+      "line_total": "420.00"
+    },
+    {
+      "description": "Steel bracket",
+      "quantity": "25",
+      "unit_price": "1.20",
+      "line_total": "30.00"
+    }
+  ],
+  "subtotal": "555.00",
+  "vat_rate_percent": "20",
+  "vat_amount": "111.00",
+  "total": "666.00"
+}

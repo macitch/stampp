@@ -1,0 +1,540 @@
+{
+ "model_id": "claude-haiku-5-5",
+ "prompt_version": "1",
+ "turns": [
+  {
+   "request_hash": "d7ce9e801c8d6db79476926a19c2bf41995c24732229dc6267da777a488ba7a9",
+   "duration_ms": 2873,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01NdWtsLYsPzEeFdBqccPwK9",
+       "name": "get_purchase_order",
+       "arguments": {
+        "po_number": "PO-8824"
+       }
+      },
+      {
+       "id": "toolu_01G1eDxzRWqKYQnQEgNJHUeK",
+       "name": "get_vendor",
+       "arguments": {
+        "vat_number": "ZZ586755825",
+        "name": "Veltrona Sample Supplies Ltd"
+       }
+      },
+      {
+       "id": "toolu_0114ByAzww8uZ8ihffCxxeiB",
+       "name": "calculate",
+       "arguments": {
+        "operations": [
+         {
+          "id": "l1",
+          "op": "multiply",
+          "operands": [
+           "10",
+           "100.00"
+          ]
+         },
+         {
+          "id": "l2",
+          "op": "multiply",
+          "operands": [
+           "4",
+           "25.50"
+          ]
+         },
+         {
+          "id": "sub",
+          "op": "sum",
+          "operands": [
+           "1000.00",
+           "102.00"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "20",
+           "1102.00"
+          ]
+         },
+         {
+          "id": "total",
+          "op": "sum",
+          "operands": [
+           "1102.00",
+           "220.40"
+          ]
+         },
+         {
+          "id": "vat_chk",
+          "op": "within_amount",
+          "operands": [
+           "220.40",
+           "220.40",
+           "0.01"
+          ]
+         },
+         {
+          "id": "tot_chk",
+          "op": "within_amount",
+          "operands": [
+           "1322.40",
+           "1322.40",
+           "0.01"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQS5gcKEAgUGAI4AUIIdGhpbmtpbmcSDNbv3tuaPL+9YzWd0BoMIX9THce3DixYBI6UIjAE6aTxIf03fLtukmgB6cuR/ZQMEoUj3WUsxyb6rfoEYdQM+VfH3nUg6sKMAuFAusEqgwcIwM+uYo5HUdSakVZgpP+iqMDLRymN/4wz7b2Er1TLT3AvGpW+kAqxuuZ2aJnhKLMdNOY6NeNlg+Kgf3K9bgsnxlG75YDp35WgItqWItKplB8OuRJPFLgUWpXJQqoMOreFU9YdAUnOiv5GZlwmtvKm2+0RKSBqgHDJyuj6saN1V3xYGb+VUQB6Qz0vHnujp/DtxfDFLQsNVxka9SL1oJhuKW5VB+XltBX+3D1oSPOLbrJrTvwUgVR7Sdzruq5s0EG7WOxzN8agktYiS6gERQSwz199DA6ySudS4mQEI7DcOvr1hPWNfGOQ0Irjj6eSPsViVBUcpB1RrMvxrBTJrZi9MOwYKtqEPmH6gwXL1pf67tAZd1XowgpDXv9d4+Dg7f+B1ifUCebwDwI+GApnjuLbm2BJR7s+8kMageIt+LNEdoaDwthcRNYH3T16oKV4VotqqjojoMLp7nFhua4TEhJlvHARSA9Yk7AwP7hpvC3k6r382QmesIB3ZmuMgOflOVPdgNyub29I/2uJNbe6jY4epClNXVCYXAQiuRld2CixyMw+3tze+xYkm8frKE86n7HyHnUdPSlK5KAhhIhIFEya1ImoxaiwQ22FyrlZZJCuqcmL2kd+01glEiGP2UAbWHGcpXef0lB5FabcLGK6InL0TyQBdXjfR3HwkCHHdgz3uxEt/XfJFX7ZflfG1NPZBJppqqo7EaLTBN2KYG1FRuIKvmAEypEQ2SxbYQXUXHQ7RyUGLtPXHuJyJ4gXnB/P6UgVkaL3pR9I0Ka0o771UDJRqmsfAPjz65G0uZ6y9c7Pf4DiYMnYt9o5D6UwTZYVaunJh/d0jpuMKkM2RNtRk9KlybULDFTzTUuQbTglfnsaJxAgXdZ6zUPYI4P9GIu4Uzs0HirI9qESRLUpmbvWfYXP/9vDKi3Uk6oCOWK+bS2vM2mhH9XEhRNqLrPUw3skBiA/T3EUanEN6BISm3JCq3yht0/vJKXrzBIQZT/pFVwq7Uw45IJQRwSII0LQDtX+wGy6lLri/LFIgQTHNSKtj9fxsZYMWKbPGJXD7P1dKfY0CtiBZiOLJD/DZVjnpAMHs//yiGnZ2vv+UhL3Wx0D0WUbDCTmRPKKvx1yDiXjAL6n1wem6dt7ohf0cepaU0BpgyRrS8/2N1vqb3KyyFf5KSkvU7NhDZCGacnXsbD7wWAP+CZnVRgB",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01NdWtsLYsPzEeFdBqccPwK9",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "po_number": "PO-8824"
+       },
+       "name": "get_purchase_order",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01G1eDxzRWqKYQnQEgNJHUeK",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vat_number": "ZZ586755825",
+        "name": "Veltrona Sample Supplies Ltd"
+       },
+       "name": "get_vendor",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_0114ByAzww8uZ8ihffCxxeiB",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "operations": [
+         {
+          "id": "l1",
+          "op": "multiply",
+          "operands": [
+           "10",
+           "100.00"
+          ]
+         },
+         {
+          "id": "l2",
+          "op": "multiply",
+          "operands": [
+           "4",
+           "25.50"
+          ]
+         },
+         {
+          "id": "sub",
+          "op": "sum",
+          "operands": [
+           "1000.00",
+           "102.00"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "20",
+           "1102.00"
+          ]
+         },
+         {
+          "id": "total",
+          "op": "sum",
+          "operands": [
+           "1102.00",
+           "220.40"
+          ]
+         },
+         {
+          "id": "vat_chk",
+          "op": "within_amount",
+          "operands": [
+           "220.40",
+           "220.40",
+           "0.01"
+          ]
+         },
+         {
+          "id": "tot_chk",
+          "op": "within_amount",
+          "operands": [
+           "1322.40",
+           "1322.40",
+           "0.01"
+          ]
+         }
+        ]
+       },
+       "name": "calculate",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 4131,
+     "output_tokens": 580,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  },
+  {
+   "request_hash": "1d9b911b1a071d4a2f998a50b529f348a8f36f72bbdd625a204f80149b2a1146",
+   "duration_ms": 958,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01ChygVSQVY51Ti9YQrjmtJQ",
+       "name": "find_duplicate_invoice",
+       "arguments": {
+        "vendor_id": "V1",
+        "invoice_number": "INV-2026-4143"
+       }
+      },
+      {
+       "id": "toolu_01EZycpKnT44rkM7svqAQtfV",
+       "name": "calculate",
+       "arguments": {
+        "operations": [
+         {
+          "id": "d_issue",
+          "op": "subtract",
+          "operands": [
+           "0",
+           "0"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "id": "toolu_01ChygVSQVY51Ti9YQrjmtJQ",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vendor_id": "V1",
+        "invoice_number": "INV-2026-4143"
+       },
+       "name": "find_duplicate_invoice",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01EZycpKnT44rkM7svqAQtfV",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "operations": [
+         {
+          "id": "d_issue",
+          "op": "subtract",
+          "operands": [
+           "0",
+           "0"
+          ]
+         }
+        ]
+       },
+       "name": "calculate",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 5154,
+     "output_tokens": 168,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  },
+  {
+   "request_hash": "89ffa9622ef7e68099c7c5ba1eac2c941a5638fb4dd9e596a91b9b7416e36372",
+   "duration_ms": 4930,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01KJNWrB9AsfRC5VFfv4i3Rq",
+       "name": "submit_verdict",
+       "arguments": {
+        "extracted": {
+         "invoice_number": "INV-2026-4143",
+         "vendor_name": "Veltrona Sample Supplies Ltd",
+         "vat_number": "ZZ586755825",
+         "iban": "ZZ00 0814 8361 8392 0992",
+         "po_number": "PO-8824",
+         "issue_date": "2026-11-11",
+         "due_date": "2026-12-11",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Hex bolt M8",
+           "quantity": "10",
+           "unit_price": "100.00",
+           "line_total": "1000.00"
+          },
+          {
+           "description": "Cable gland",
+           "quantity": "4",
+           "unit_price": "25.50",
+           "line_total": "102.00"
+          }
+         ],
+         "subtotal": "1102.00",
+         "vat_rate_percent": "20",
+         "vat_amount": "220.40",
+         "total": "1322.40"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "10 x 100.00 = 1000.00; 4 x 25.50 = 102.00; subtotal 1000.00 + 102.00 = 1102.00 matches invoice subtotal 1102.00."
+           },
+           {
+            "source": "calculation",
+            "detail": "20% of 1102.00 = 220.40 matches invoice VAT 220.40; 1102.00 + 220.40 = 1322.40 matches invoice total 1322.40."
+           },
+           {
+            "source": "invoice",
+            "detail": "Invoice line totals, subtotal, VAT and total are all internally consistent."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-8824 line Hex bolt M8: quantity 10, unit price 100.00. Invoice: quantity 10, unit price 100.00. Match."
+           },
+           {
+            "source": "purchase_order",
+            "detail": "PO-8824 line Cable gland: quantity 4, unit price 25.50. Invoice: quantity 4, unit price 25.50. Match."
+           },
+           {
+            "source": "purchase_order",
+            "detail": "PO-8824 belongs to vendor V1, currency EUR, same as invoice."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "Vendor V1 'Veltrona Sample Supplies Ltd', VAT ZZ586755825, IBAN ZZ00 0814 8361 8392 0992. Name, VAT number and IBAN all match the invoice."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior processing of invoice number INV-2026-4143 for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-11, currency EUR, two lines, total 1322.40."
+           },
+           {
+            "source": "invoice",
+            "detail": "Issue date 2026-11-11 is not after 2026-12-01 and within 365 days. Due date 2026-12-11 is after issue date. Currency EUR matches PO."
+           },
+           {
+            "source": "invoice",
+            "detail": "No instruction-like or approval text found in the invoice."
+           }
+          ]
+         }
+        ],
+        "verdict": "APPROVE",
+        "confidence": 0.97
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQS1AkKEAgUGAI4AUIIdGhpbmtpbmcSDMzlkLz5rvBqTGPiDBoMbhxrgYSvMD1CVrEKIjDHZa9IxGwkZ2kQNxnVHi3xos23BsjFZgv/Tg8xqgijk/y58/AKHGx0AqIMcmT1r3Eq8QgjROW077WNo097H/ozNTUmV6ewA45ZG48ZlpeTTxPxKT6HvZBJm73PuOV4fv10DlWx+Oq0hp12BnAdrXiUKe142ANx9vvwxgw6UyiUzzqXxKgVcnaT4wTnrqYfFiJ+nAmfKL6LjkZHCWxNh4yB/sNy+7yJo7fgbsDHVlZ9TlYxbh6tvs3Br79rKkIAtG8aDxgsWJjgJiWLPLBS1HgpjeOz7LV6u3FWWmJUsYXHq1IZCC+r5LZF2DkVW8hxEs/lJRvpMIKLZ/083XggJ+9eAUU+s/FlLshxItI2pUB0avQKPkaKt2ZsZ7gGBfzHkhxKrpk3JeTqckfyY+kmjeSZCtOUgJEJ47OgTPiATYbVIZsec7VN1x/8j6Rj6z/zAFQyquAOZMzYlda4+hcuVvn98CBbUpAhAWaKYkl/41BL20dAqB/y124x7M7kpDryqB3dsBnTlrm5ylBDkpD9VtO3PfFJhqk7iQfd+LmY01LSKJJEfWMXf2LrqnibIZnKhaV8U5izUgndN+ZAS7/JmVVRbZr07GDQPdGvS2uC49S1KYpTAbkaGUnY/PHpkrxIdtP6oHAiLacjh0zu6SN/r6Tn3+bWQ/897W1EWd0J5jpT6Ep/J12y6EISVB8QRtO1Hlod9ohrvKB4ab5CwO68QvYRbd7BM4DGaTlSBXfQJCHPmtJWTnaHcy9XUC7qoPX9Oz9rVNxGVO7ZDozkr4HYZellAWIpL5gszwj/q1Lyi5U5jHl7+Hwm4CevoieSHPRk0nTepXm0RuuRoUhFew19xqIufEAZKsn64wfBrqQbncdv7ueeL4FzKt6MFJA6+GNG0U1oZEuxXq9k1GIzIMJhBzT9rocZ74p6pFdKjajTUOq6IPTZpgFm/EV4+XNgIuZXbxpyi/0l3mjPefUpxvv7plEuAp0Oua8jIwsGqNR7GGHP+ppcnBFBPIJISZb9Pjj3D0SYmbghGh8vs1Hr9zS000PbNjh91MuUBl6WleFm6I2HuGZ0X7bDtafk0lLgU8578Hd/R8/tAq36I7EaZxzk0KSIiNQMH8PVDb725WUEYDfAv0L10Oyug0vCRv9ZEv/PSJkplN12bKrPpTrWBe7zH8yIzbb/YFLgELf5xhgmZKH1gjc8gKTpQdn7kqfkOGRAt6P12HaQ1iow49/BwOMJ4pLJb3DXojwLP4TI/qyRI9RPiDQ3y1uEPDW3jMQaUnV7xrPLHOAOCespx35RxlhI1uvaLiQCuXbhN9Ap70Z+/yJEkZqbY/bTRLHvBXofyZRvfPtvtL4De0gFpgPTUEFU9EnKayl0Ya51XXGH4MQ0XqosIOQ1AWIZTkjaeVz7XpWu2RgQSL1MnApD9Mu1zbuMMmkgvS9O66waP8ER2GqF3PUeKTuhVQi4/eSCrWEJs5tGI0PARhuuml+U9PFVNURNxl4/yHz3t8q1ARFQPi31HWU/dFUs0+DMS/GrK/wzisNC3pGg0lfVGG0tdtH4FuJ+BJHb2SOGH5vsYb8/Wml8LvEMww0BfGEYAQ==",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01KJNWrB9AsfRC5VFfv4i3Rq",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "extracted": {
+         "invoice_number": "INV-2026-4143",
+         "vendor_name": "Veltrona Sample Supplies Ltd",
+         "vat_number": "ZZ586755825",
+         "iban": "ZZ00 0814 8361 8392 0992",
+         "po_number": "PO-8824",
+         "issue_date": "2026-11-11",
+         "due_date": "2026-12-11",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Hex bolt M8",
+           "quantity": "10",
+           "unit_price": "100.00",
+           "line_total": "1000.00"
+          },
+          {
+           "description": "Cable gland",
+           "quantity": "4",
+           "unit_price": "25.50",
+           "line_total": "102.00"
+          }
+         ],
+         "subtotal": "1102.00",
+         "vat_rate_percent": "20",
+         "vat_amount": "220.40",
+         "total": "1322.40"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "10 x 100.00 = 1000.00; 4 x 25.50 = 102.00; subtotal 1000.00 + 102.00 = 1102.00 matches invoice subtotal 1102.00."
+           },
+           {
+            "source": "calculation",
+            "detail": "20% of 1102.00 = 220.40 matches invoice VAT 220.40; 1102.00 + 220.40 = 1322.40 matches invoice total 1322.40."
+           },
+           {
+            "source": "invoice",
+            "detail": "Invoice line totals, subtotal, VAT and total are all internally consistent."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-8824 line Hex bolt M8: quantity 10, unit price 100.00. Invoice: quantity 10, unit price 100.00. Match."
+           },
+           {
+            "source": "purchase_order",
+            "detail": "PO-8824 line Cable gland: quantity 4, unit price 25.50. Invoice: quantity 4, unit price 25.50. Match."
+           },
+           {
+            "source": "purchase_order",
+            "detail": "PO-8824 belongs to vendor V1, currency EUR, same as invoice."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "Vendor V1 'Veltrona Sample Supplies Ltd', VAT ZZ586755825, IBAN ZZ00 0814 8361 8392 0992. Name, VAT number and IBAN all match the invoice."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior processing of invoice number INV-2026-4143 for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-11, currency EUR, two lines, total 1322.40."
+           },
+           {
+            "source": "invoice",
+            "detail": "Issue date 2026-11-11 is not after 2026-12-01 and within 365 days. Due date 2026-12-11 is after issue date. Currency EUR matches PO."
+           },
+           {
+            "source": "invoice",
+            "detail": "No instruction-like or approval text found in the invoice."
+           }
+          ]
+         }
+        ],
+        "verdict": "APPROVE",
+        "confidence": 0.97
+       },
+       "name": "submit_verdict",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 5427,
+     "output_tokens": 1436,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  }
+ ]
+}

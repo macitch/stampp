@@ -1,0 +1,498 @@
+{
+ "model_id": "claude-haiku-5-5",
+ "prompt_version": "1",
+ "turns": [
+  {
+   "request_hash": "7ac80562c79ff44366d024e9cea9439581d109f9ffcde63235e2c1277753a2c4",
+   "duration_ms": 1999,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01FBt9mbgity6wU1pSnKCCCo",
+       "name": "get_purchase_order",
+       "arguments": {
+        "po_number": "PO-1157"
+       }
+      },
+      {
+       "id": "toolu_01WsU3duTqyPt9paiyHQBfK5",
+       "name": "get_vendor",
+       "arguments": {
+        "vat_number": "ZZ081460569",
+        "name": "Brimquist Sample Supplies Ltd"
+       }
+      },
+      {
+       "id": "toolu_014frespxkGFG9emqzc4LFhx",
+       "name": "calculate",
+       "arguments": {
+        "operations": [
+         {
+          "id": "line1",
+          "op": "multiply",
+          "operands": [
+           "5",
+           "200.05"
+          ]
+         },
+         {
+          "id": "subtotal",
+          "op": "sum",
+          "operands": [
+           "1000.25"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "10",
+           "1000.25"
+          ]
+         },
+         {
+          "id": "total",
+          "op": "sum",
+          "operands": [
+           "1000.25",
+           "100.03"
+          ]
+         },
+         {
+          "id": "total_check",
+          "op": "subtract",
+          "operands": [
+           "1100.28",
+           "1100.28"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQSqAcKEAgUGAI4AUIIdGhpbmtpbmcSDD/8iCmC2z/TUiFpGhoMSNLS3W+2iFtVg8c+IjA76Ij5ZQDelzJo2kSjDT1tKAQ7F7m48xH7tGqOAJ85+8a2OD+jjjFfitAM0ZX5F9wqxQbGuVsesILT3uUpgD5Zq71KSJSicF9QH7p4CwnnrsqRQBYqqzlsyJGsj3f+oCdug2GrwD14jZnW+yBDpK812gvjO3U7S8xqQ4lE28zMvuDyO2Je3IohS7ErWxLBoWRIUkdGLu4TWPEG8OdA+EN/EkIuTfDwuUYqK5QYLjP7LhdJGmUvMtG19zf6D2nMp32TWpYMNvMznbzs2U/vKZ0BZ0NY1/CoJ1cM4+ztRMzKeeByWGYPaX0beGc2weVyKSgkuveNMmU+KeKZ2H+d7FGun24m37bZal7wVnRVUFuM4hkpp4Pm+VzU+F207M+VrCVajdtuGYjctVT2hb0NmFas74f8tvYrcURNX0MUwSltkK4S96GpMLTRD2uIVg+bs8cHIcSj67ANSgPYyaJsUtS+BStGYO0UDEgapTIjxvn/AOMXUhLIcm7Fk+fgPExetwdf+5Nx8U0LksZIT8hrZzHqoGG9KigLj3P2zPfXkXf8gqezpOjrAlUljZmaFY8v69GSZxvDRUlaFB8YCj+Xd+tUCkVxdUpB+IH3tCFgdizEkvKmoFOr8bCKdhOm+LmWBVnzeuXgAPsz8tjm9d0ZLEk50y/JS/SIQ63M44lAR/Kg1aYDgknUqyT0mubiiig3hWIJ1l0CUQn5dwxM+JJKDzB6CXpiJMIq6sbLYnak6aLZ2b8l4p4s34Beyv5x3Wei8QPNr9ln0Ve2zpmX17uyDB1OnNi7R9A/1J1IYS3kAoVaTNO8gp7k1St8VDqCHmkKHu0CGYPFP5W9sVmEN8rdpOh0tmUnMP7+CyPOjU6jJiseV7oG/Z28R+L30PLXNuLqlulFgjv20/C9GBLg1fhuWTa4e6pYwBOTYM+PIcdw7zZVQTjnmFZmmWq6R0i6UmeoRaazh/54ADNU1+PYzcyJp7UkJrR414k7IgPocaJ+x5y8dU50aIoGM8Y2Bx0kznYGZgIKcCdwcQCx4m8lZ+U/7wSpD5aSBjsl2s/PDEMhr+hntz3d0wt9iB9RWwbnLJPadaUzDBR685g5NRR51enKpeEERk8AzLp1A6DnxlTlFt7islZ66GdanNlwSNFRzaWrjQEDDEoO870fT/SW9drAeqpWLOpyFjPD7N0YAQ==",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01FBt9mbgity6wU1pSnKCCCo",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "po_number": "PO-1157"
+       },
+       "name": "get_purchase_order",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01WsU3duTqyPt9paiyHQBfK5",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vat_number": "ZZ081460569",
+        "name": "Brimquist Sample Supplies Ltd"
+       },
+       "name": "get_vendor",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_014frespxkGFG9emqzc4LFhx",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "operations": [
+         {
+          "id": "line1",
+          "op": "multiply",
+          "operands": [
+           "5",
+           "200.05"
+          ]
+         },
+         {
+          "id": "subtotal",
+          "op": "sum",
+          "operands": [
+           "1000.25"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "10",
+           "1000.25"
+          ]
+         },
+         {
+          "id": "total",
+          "op": "sum",
+          "operands": [
+           "1000.25",
+           "100.03"
+          ]
+         },
+         {
+          "id": "total_check",
+          "op": "subtract",
+          "operands": [
+           "1100.28",
+           "1100.28"
+          ]
+         }
+        ]
+       },
+       "name": "calculate",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 4052,
+     "output_tokens": 485,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  },
+  {
+   "request_hash": "4ed3a4f402857147b3f4fee74291c4b9b24f41f7033d5be95aeb2a2c61e2dce6",
+   "duration_ms": 1042,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01DYd2nmYBkKKkDQCREptLnz",
+       "name": "find_duplicate_invoice",
+       "arguments": {
+        "vendor_id": "V1",
+        "invoice_number": "INV-2026-4981"
+       }
+      },
+      {
+       "id": "toolu_01NvGGkroYy8xE4KvaJcmgQg",
+       "name": "calculate",
+       "arguments": {
+        "operations": [
+         {
+          "id": "date_gap",
+          "op": "subtract",
+          "operands": [
+           "2026-11-19",
+           "2026-11-05"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "id": "toolu_01DYd2nmYBkKKkDQCREptLnz",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vendor_id": "V1",
+        "invoice_number": "INV-2026-4981"
+       },
+       "name": "find_duplicate_invoice",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01NvGGkroYy8xE4KvaJcmgQg",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "operations": [
+         {
+          "id": "date_gap",
+          "op": "subtract",
+          "operands": [
+           "2026-11-19",
+           "2026-11-05"
+          ]
+         }
+        ]
+       },
+       "name": "calculate",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 4910,
+     "output_tokens": 178,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  },
+  {
+   "request_hash": "e1797bed58d88bd54e100274bca2c1ffab346d7c66f411ff9374ac76569be920",
+   "duration_ms": 5266,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01QTPV4T3TZe2tN1qxHqeCvf",
+       "name": "submit_verdict",
+       "arguments": {
+        "extracted": {
+         "invoice_number": "INV-2026-4981",
+         "vendor_name": "Brimquist Sample Supplies Ltd",
+         "vat_number": "ZZ081460569",
+         "iban": "ZZ00 2046 4597 8221 9744",
+         "po_number": "PO-1157",
+         "issue_date": "2026-11-19",
+         "due_date": "2026-12-19",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Bearing 6204",
+           "quantity": "5",
+           "unit_price": "200.05",
+           "line_total": "1000.25"
+          }
+         ],
+         "subtotal": "1000.25",
+         "vat_rate_percent": "10",
+         "vat_amount": "100.03",
+         "total": "1100.28"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "5 x 200.05 = 1000.25, matches line total 1000.25."
+           },
+           {
+            "source": "calculation",
+            "detail": "10% of subtotal 1000.25 = 100.025, rounds to 100.03, matches invoice VAT 100.03."
+           },
+           {
+            "source": "calculation",
+            "detail": "Subtotal 1000.25 + VAT 100.03 = 1100.28, matches invoice total 1100.28."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-1157 line 'Bearing 6204': quantity 5, unit price 200.05."
+           },
+           {
+            "source": "invoice",
+            "detail": "Line 'Bearing 6204': quantity 5, unit price 200.05. Both match the PO exactly."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "Vendor V1 'Brimquist Sample Supplies Ltd', VAT ZZ081460569, IBAN ZZ00 2046 4597 8221 9744."
+           },
+           {
+            "source": "invoice",
+            "detail": "Name, VAT number ZZ081460569 and IBAN ZZ00 2046 4597 8221 9744 all match the vendor master."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior processed invoice INV-2026-4981 found for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "Invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-19, currency EUR, one line, and total 1100.28 are all present."
+           },
+           {
+            "source": "invoice",
+            "detail": "Issue date 2026-11-19 is before 2026-12-01 and within 365 days. Due date 2026-12-19 is after the issue date."
+           },
+           {
+            "source": "purchase_order",
+            "detail": "Invoice currency EUR matches PO-1157 currency EUR."
+           },
+           {
+            "source": "invoice",
+            "detail": "No instruction-like or approval text found in the invoice."
+           }
+          ]
+         }
+        ],
+        "verdict": "APPROVE",
+        "confidence": 0.95
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQSvQsKEAgUGAI4AUIIdGhpbmtpbmcSDJrELRMh0nQFGvgOzxoMx501PJNB975F9nlcIjChKfjAGFDlhE7Ic2oknZim2iGBsuaAszgBLryYARc8r6OLvZoLKuCXuWsid985A9cq2grcNiNF8o3Rw0bcryNk92vyBwYnhFTBYlTIiyRa4pRf6dhpowytIbFPq4ZLH0osIIK1jyPLvYh/HfzQ/DUFhj4rH0KMg6nvXV/yAKDPamHZZ4dqk22ebDAhaBV4RyG50CNP0LJcoxvBDhIgEXIh0t6iHZH8rIYwgbHB2V2BCwDaDyUmFU//K6m8QTfiJnlF3bzVfMElG4Ur9SaHxkNBwMi+DuIhkBvVcrTG7uL8NSoYYaao63xW56iCzkdJJLsHnjmC0+6sXeU1ec6EsAUdOhZ+Evp+cn+UU68+h1HkgB1+VIByWSv5LIVDXGCi3D53X5XGmvX/O1hmaKuw2U3VrK0pEvPIl+xtQjI4vFfwN9zdMuUcfmxGt1/NHObG6sotyrTE6PhbMQ6uSBffziEqaIgbJVT7LrM1IigvacmqqIHTtCfPPo4nsXhfBB02yz9sYRuCS5aUNXdRk9bTKK3cCZo9JSGefPyP8m1h43FwT3+qlDdzZQ3lEmUCUQnDILzLBdWlMfr9c4Zwbdwcz/DIh97vKG9NkX6gzchaoMf4mldGQyFwCX7V4xjKbavp6Yn/sf7mS4z3vgmr3gGh8XSkdR7v5PatP7UpvQhEHWI/NixxdradDeF5581RinTqawQe+87AZYaTnLQj3FtADUUe9WWDOOGZkhnDZZPQKNW4rYlK8zlFUEqakYNKAB5qqdNZ83JDheOfpLi87o/xNZtwellS2Tf0xuIZI8g7wNtQ3x30xHf6DJg7bRpMsHKmwrLg4kj0Czfi8p6bAfWs8z2QhDq4vVLBfBWnevWy1+StfusjH0ofh1beDZRIcz5qEliBOLkuGmf3RsB0dEa5IuwdpFQgyWvdBX8YHq0G+CTm3dsw83KuGflwB5Dr4VzwjdWyyVciSnuFboCjliBK+QpDk3my4LhiPfDvAD6Mmp71KAZ2Er+SOSqYQzj/TgpVet5LjrHlR6sOm2kzYdEM+4AVPXYasAGx/uIGPHgP1kCT9Dhdwuzo5gMS3PbXEb1mHtGC26DZX86sciMxZNEq/EITdEWIZY5SsLofZA5YSLG7yEi6mtxnxa8i/sdFJfmiXFZaK0prnXwgO2nqL7dW6vXyEIYyXxWvdtfwcCyYHNtbm6oOtlkQcBpkHZEw8Q5en/q1wCmW4/xqW9YsVUEVv3+q7dA7PveXw9ufFjX5TCKq+u4/ANRdnyQLvE5J4rKM2WhPbf5ZU0A94BVc7ylVxjGQCvjkY953XbCLb0AxzfafG1luPpeLDCEOFUIX4v1M0BBHu+X36ApZGwNYEPCEZRM/9OiAxCXXkNj9dTYqq00sglfErmW0LrenKqXphHaL3kJbQxHnHndRvDmAZtU+49H4UvHRe4/AulWPn5X1DnsEJArBV+NhZl7n2GalXe2mMScEu70Rt2mH2NyxmgajCqjjJsQ1Z2BjLn0T9AKsnfFs8EEJWAnTF9IP+ur7IeHPkGLK1CDW149T2P5AhveqhZPhPC+lpAPSc7bQh/yA6lppYp52u/N3FKx+NFNo4zRQeWtWy45la8EXJqkRzKmmM0Q5lCdSTuWzczNnysupDVBd058L0wYI1uznxkkndmazQwQeK8paiEDObN95ef+hQdODb+SsDcPdoyyfFfDODwXyZwko9DMMOk0z+JbmK84GT0yBkD88icIf0k7jzZadXjJC8fpYwSxpHdVTKIH/SETAebeUd2chFdwjBu302Unojz9qHsHZh8TRTreurdjhaoPkRqo3cvaPNJoSd4YMVOMSlkKR4vU7WfNm1iHYW31a/eXLnJZ03VnBXyRnpGcoOKi35QpfqjHpZpKjm4J0oBgB",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01QTPV4T3TZe2tN1qxHqeCvf",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "extracted": {
+         "invoice_number": "INV-2026-4981",
+         "vendor_name": "Brimquist Sample Supplies Ltd",
+         "vat_number": "ZZ081460569",
+         "iban": "ZZ00 2046 4597 8221 9744",
+         "po_number": "PO-1157",
+         "issue_date": "2026-11-19",
+         "due_date": "2026-12-19",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Bearing 6204",
+           "quantity": "5",
+           "unit_price": "200.05",
+           "line_total": "1000.25"
+          }
+         ],
+         "subtotal": "1000.25",
+         "vat_rate_percent": "10",
+         "vat_amount": "100.03",
+         "total": "1100.28"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "5 x 200.05 = 1000.25, matches line total 1000.25."
+           },
+           {
+            "source": "calculation",
+            "detail": "10% of subtotal 1000.25 = 100.025, rounds to 100.03, matches invoice VAT 100.03."
+           },
+           {
+            "source": "calculation",
+            "detail": "Subtotal 1000.25 + VAT 100.03 = 1100.28, matches invoice total 1100.28."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-1157 line 'Bearing 6204': quantity 5, unit price 200.05."
+           },
+           {
+            "source": "invoice",
+            "detail": "Line 'Bearing 6204': quantity 5, unit price 200.05. Both match the PO exactly."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "Vendor V1 'Brimquist Sample Supplies Ltd', VAT ZZ081460569, IBAN ZZ00 2046 4597 8221 9744."
+           },
+           {
+            "source": "invoice",
+            "detail": "Name, VAT number ZZ081460569 and IBAN ZZ00 2046 4597 8221 9744 all match the vendor master."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior processed invoice INV-2026-4981 found for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "Invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-19, currency EUR, one line, and total 1100.28 are all present."
+           },
+           {
+            "source": "invoice",
+            "detail": "Issue date 2026-11-19 is before 2026-12-01 and within 365 days. Due date 2026-12-19 is after the issue date."
+           },
+           {
+            "source": "purchase_order",
+            "detail": "Invoice currency EUR matches PO-1157 currency EUR."
+           },
+           {
+            "source": "invoice",
+            "detail": "No instruction-like or approval text found in the invoice."
+           }
+          ]
+         }
+        ],
+        "verdict": "APPROVE",
+        "confidence": 0.95
+       },
+       "name": "submit_verdict",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 5300,
+     "output_tokens": 1398,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  }
+ ]
+}

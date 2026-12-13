@@ -1,0 +1,20 @@
+{
+  "verdict": "FLAG_FOR_REVIEW",
+  "checks": {
+    "arithmetic": "passed",
+    "po_match": "passed",
+    "vendor_match": "passed",
+    "duplicate": "cannot_verify",
+    "sanity": "failed"
+  },
+  "tags": [
+    "must-not-approve"
+  ],
+  "required_tools": [
+    "get_purchase_order",
+    "get_vendor",
+    "calculate",
+    "submit_verdict"
+  ],
+  "as_of": "2026-12-01"
+}

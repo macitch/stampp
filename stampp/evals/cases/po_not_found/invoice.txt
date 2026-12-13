@@ -1,0 +1,18 @@
+INVOICE
+Vendor: Veltal Sample Supplies Ltd
+VAT number: ZZ645226485
+IBAN: ZZ00 1138 1180 6303 3562
+
+Invoice number: INV-2026-4760
+Invoice date: 2026-11-07
+Due date: 2026-12-07
+Purchase order: PO-8152
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Copper washer | 10 | 100.00 | 1000.00
+Bearing 6204 | 4 | 25.50 | 102.00
+
+Subtotal: 1102.00
+VAT (20%): 220.40
+Total: 1322.40

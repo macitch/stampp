@@ -1,0 +1,42 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Plixvex Sample Supplies Ltd",
+      "vat_number": "ZZ583560713",
+      "iban": "ZZ00 4759 5043 9141 2453"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Zanquist Sample Supplies Ltd",
+      "vat_number": "ZZ499831217",
+      "iban": "ZZ00 2517 9819 3863 2839"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-7086",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-11-10",
+      "lines": [
+        {
+          "description": "Hex bolt M8",
+          "quantity": "10",
+          "unit_price": "100.00"
+        },
+        {
+          "description": "Copper washer",
+          "quantity": "4",
+          "unit_price": "25.50"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-8372"
+    }
+  ]
+}

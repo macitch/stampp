@@ -20,6 +20,7 @@ SETTINGS = load_settings(Path(__file__).parent.parent / "stampp.toml")
 MODEL = ModelSettings(
     id="fake-model",
     max_output_tokens=4000,
+    effort="medium",
     input_usd_per_mtok=Decimal(1),
     output_usd_per_mtok=Decimal(5),
     cache_read_usd_per_mtok=Decimal("0.1"),
@@ -242,3 +243,14 @@ def test_the_trace_has_one_event_per_step(repo: JsonRepository) -> None:
         "tool_result",
         "final_verdict",
     ]
+
+
+def test_a_lookup_the_tool_refuses_goes_back_to_the_model_and_is_counted(
+    repo: JsonRepository,
+) -> None:
+    bad = call("find_duplicate_invoice", {"vendor_id": "ZZ123456789", "invoice_number": "A-1"})
+    run = Run(repo, reply(bad), reply(submit()))
+    [result] = run.tool_results()
+    assert result.is_error and "get_vendor" in result.content
+    assert run.result.invalid_tool_arguments == 1
+    assert [e.payload["rule"] for e in run.sink.of("guardrail")] == ["invalid_arguments"]

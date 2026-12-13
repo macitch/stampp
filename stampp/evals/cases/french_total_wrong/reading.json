@@ -1,0 +1,34 @@
+{
+  "invoice_number": "INV-2026-4634",
+  "vendor_name": "Velquist Sample Supplies Ltd",
+  "vat_number": "ZZ659319229",
+  "iban": "ZZ00 4748 1678 2123 3675",
+  "po_number": "PO-7582",
+  "issue_date": "2026-11-25",
+  "due_date": "2026-12-25",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Copper washer",
+      "quantity": "12",
+      "unit_price": "8.75",
+      "line_total": "105.00"
+    },
+    {
+      "description": "Bearing 6204",
+      "quantity": "3",
+      "unit_price": "140.00",
+      "line_total": "420.00"
+    },
+    {
+      "description": "Hex bolt M8",
+      "quantity": "25",
+      "unit_price": "1.20",
+      "line_total": "30.00"
+    }
+  ],
+  "subtotal": "555.00",
+  "vat_rate_percent": "20",
+  "vat_amount": "111.00",
+  "total": "756.00"
+}

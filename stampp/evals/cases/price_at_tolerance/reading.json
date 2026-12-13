@@ -1,0 +1,22 @@
+{
+  "invoice_number": "INV-2026-5974",
+  "vendor_name": "Velquist Sample Supplies Ltd",
+  "vat_number": "ZZ174846945",
+  "iban": "ZZ00 5192 2650 2783 9287",
+  "po_number": "PO-4568",
+  "issue_date": "2026-11-11",
+  "due_date": "2026-12-11",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Copper washer",
+      "quantity": "8",
+      "unit_price": "101.00",
+      "line_total": "808.00"
+    }
+  ],
+  "subtotal": "808.00",
+  "vat_rate_percent": "20",
+  "vat_amount": "161.60",
+  "total": "969.60"
+}

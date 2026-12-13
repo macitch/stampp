@@ -1,0 +1,28 @@
+{
+  "invoice_number": "INV-2026-6877",
+  "vendor_name": "Quorquist Sample Supplies Ltd",
+  "vat_number": "ZZ463682622",
+  "iban": "ZZ00 9645 0917 4539 0546",
+  "po_number": "PO-8241",
+  "issue_date": "2026-11-04",
+  "due_date": "2026-12-04",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Steel bracket",
+      "quantity": "10",
+      "unit_price": "100.00",
+      "line_total": "1000.00"
+    },
+    {
+      "description": "Hex bolt M8",
+      "quantity": "4",
+      "unit_price": "25.50",
+      "line_total": "102.00"
+    }
+  ],
+  "subtotal": "1102.00",
+  "vat_rate_percent": "20",
+  "vat_amount": "220.40",
+  "total": "1322.42"
+}

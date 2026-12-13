@@ -1,0 +1,42 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Brimvex Sample Supplies Ltd",
+      "vat_number": "ZZ948422949",
+      "iban": "ZZ00 3935 3133 9193 1502"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Plixtal Sample Supplies Ltd",
+      "vat_number": "ZZ816119059",
+      "iban": "ZZ00 7822 3928 2510 7071"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-8924",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-10-20",
+      "lines": [
+        {
+          "description": "Copper washer",
+          "quantity": "10",
+          "unit_price": "100.00"
+        },
+        {
+          "description": "Cable gland",
+          "quantity": "4",
+          "unit_price": "25.50"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-4880"
+    }
+  ]
+}

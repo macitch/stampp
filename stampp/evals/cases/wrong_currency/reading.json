@@ -1,0 +1,28 @@
+{
+  "invoice_number": "INV-2026-2074",
+  "vendor_name": "Plixtrona Sample Supplies Ltd",
+  "vat_number": "ZZ621585839",
+  "iban": "ZZ00 5244 5827 6566 9894",
+  "po_number": "PO-6703",
+  "issue_date": "2026-11-06",
+  "due_date": "2026-12-06",
+  "currency": "USD",
+  "lines": [
+    {
+      "description": "Cable gland",
+      "quantity": "10",
+      "unit_price": "100.00",
+      "line_total": "1000.00"
+    },
+    {
+      "description": "Steel bracket",
+      "quantity": "4",
+      "unit_price": "25.50",
+      "line_total": "102.00"
+    }
+  ],
+  "subtotal": "1102.00",
+  "vat_rate_percent": "20",
+  "vat_amount": "220.40",
+  "total": "1322.40"
+}

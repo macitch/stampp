@@ -1,0 +1,42 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Veltal Sample Supplies Ltd",
+      "vat_number": "ZZ645226485",
+      "iban": "ZZ00 1138 1180 6303 3562"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Quortrona Sample Supplies Ltd",
+      "vat_number": "ZZ119408018",
+      "iban": "ZZ00 0045 8815 4226 9048"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-9153",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-10-24",
+      "lines": [
+        {
+          "description": "Copper washer",
+          "quantity": "10",
+          "unit_price": "100.00"
+        },
+        {
+          "description": "Bearing 6204",
+          "quantity": "4",
+          "unit_price": "25.50"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-4881"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "invoice_number": "INV-2026-1671",
+  "vendor_name": "Veltrona Sample Supplies Ltd",
+  "vat_number": "ZZ417115421",
+  "iban": "ZZ00 9734 9433 7764 2588",
+  "po_number": "PO-6798",
+  "issue_date": "2026-11-25",
+  "due_date": "2026-12-25",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Steel bracket",
+      "quantity": "12",
+      "unit_price": "8.75",
+      "line_total": "105.00"
+    },
+    {
+      "description": "Hex bolt M8",
+      "quantity": "3",
+      "unit_price": "140.00",
+      "line_total": "420.00"
+    },
+    {
+      "description": "Copper washer",
+      "quantity": "25",
+      "unit_price": "1.20",
+      "line_total": "30.00"
+    }
+  ],
+  "subtotal": "555.00",
+  "vat_rate_percent": "20",
+  "vat_amount": "111.00",
+  "total": "666.00"
+}

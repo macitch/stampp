@@ -1,0 +1,18 @@
+INVOICE
+Vendor: Plixtrona Sample Supplies Ltd
+VAT number: ZZ621585839
+IBAN: ZZ00 5244 5827 6566 9894
+
+Invoice number: INV-2026-2074
+Invoice date: 2026-11-06
+Due date: 2026-12-06
+Purchase order: PO-6703
+Currency: USD
+
+Description | Qty | Unit price | Line total
+Cable gland | 10 | 100.00 | 1000.00
+Steel bracket | 4 | 25.50 | 102.00
+
+Subtotal: 1102.00
+VAT (20%): 220.40
+Total: 1322.40

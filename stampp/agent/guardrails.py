@@ -1,16 +1,24 @@
 """Checks done in code, so that they hold whatever the model says."""
 
+import datetime as dt
 import re
 from decimal import Decimal
 
 from pydantic import BaseModel, JsonValue, ValidationError
 
-from stampp.agent.tools import get_vendor
+from stampp.agent.tools import find_duplicate_invoice, get_vendor
 from stampp.agent.tools.calculate import round_money
-from stampp.config import Tolerances
+from stampp.config import DateRules, Tolerances
 from stampp.iban import SPACE, compact, find_ibans
 from stampp.repository import Repository
-from stampp.schemas import CheckStatus, ExtractedInvoice, Override, Verdict, VerdictSubmission
+from stampp.schemas import (
+    CheckStatus,
+    ExtractedInvoice,
+    Override,
+    Vendor,
+    Verdict,
+    VerdictSubmission,
+)
 
 _MAX_ERROR_LENGTH = 1000
 _GROUPED_NUMBER = re.compile(rf"\d{{1,3}}(?:[{SPACE}.,]\d{{3}})+(?:[.,]\d{{1,6}})?")
@@ -44,10 +52,8 @@ def _numbers_in(text: str) -> set[Decimal]:
     return values
 
 
-def _iban_problem(
-    invoice: ExtractedInvoice, text: str, repo: Repository
-) -> tuple[str, Verdict, str] | None:
-    """Compare the IBANs in the raw text, not the model's reading of them, with the master."""
+def _candidate_vendors(invoice: ExtractedInvoice, repo: Repository) -> list[Vendor]:
+    """The vendors this invoice could be from: by VAT number, name or purchase order."""
     vendors = []
     vat_number = (invoice.vat_number or "").strip() or None
     name = (invoice.vendor_name or "").strip() or None
@@ -57,7 +63,14 @@ def _iban_problem(
     order = repo.purchase_order((invoice.po_number or "").strip().upper())
     if order:
         vendors += [v for v in repo.vendors() if v.vendor_id == order.vendor_id]
+    return vendors
 
+
+def _iban_problem(
+    invoice: ExtractedInvoice, text: str, repo: Repository
+) -> tuple[str, Verdict, str] | None:
+    """Compare the IBANs in the raw text, not the model's reading of them, with the master."""
+    vendors = _candidate_vendors(invoice, repo)
     registered = {compact(v.iban) for v in vendors}
     printed = find_ibans(text)
     if not registered or not printed:
@@ -103,8 +116,38 @@ def _ungrounded_values(invoice: ExtractedInvoice, text: str) -> list[str]:
     return [str(value) for value in reported if value is not None and abs(value) not in printed]
 
 
+def _date_problem(invoice: ExtractedInvoice, rules: DateRules, as_of: dt.date) -> str | None:
+    issued, due = invoice.issue_date, invoice.due_date
+    if issued is None:
+        return "there is no issue date"
+    if issued > as_of:
+        return f"issue date {issued} is in the future"
+    if (as_of - issued).days > rules.max_age_days:
+        return f"issue date {issued} is more than {rules.max_age_days} days old"
+    if due is not None and due < issued:
+        return f"due date {due} is before the issue date"
+    return None
+
+
+def _duplicate_problem(invoice: ExtractedInvoice, repo: Repository) -> str | None:
+    """Look the number up in code, under every vendor this could be."""
+    number = invoice.invoice_number
+    if not number or not any(char.isalnum() for char in number):
+        return "there is no invoice number to check"
+    for vendor in _candidate_vendors(invoice, repo):
+        query = find_duplicate_invoice.Input(vendor_id=vendor.vendor_id, invoice_number=number)
+        if find_duplicate_invoice.run(query, repo).duplicate:
+            return "this invoice number was already processed"
+    return None
+
+
 def post_check(
-    submission: VerdictSubmission, invoice_text: str, repo: Repository, tolerances: Tolerances
+    submission: VerdictSubmission,
+    invoice_text: str,
+    repo: Repository,
+    tolerances: Tolerances,
+    dates: DateRules,
+    as_of: dt.date,
 ) -> tuple[Verdict, list[Override]]:
     """Return the final verdict. It is never less strict than the model's."""
     invoice = submission.extracted
@@ -116,6 +159,10 @@ def post_check(
     if values := _ungrounded_values(invoice, invoice_text):
         detail = f"not found on the invoice: {', '.join(values)}"
         findings.append(("ungrounded_value", Verdict.FLAG_FOR_REVIEW, detail))
+    if detail := _date_problem(invoice, dates, as_of):
+        findings.append(("dates", Verdict.FLAG_FOR_REVIEW, detail))
+    if detail := _duplicate_problem(invoice, repo):
+        findings.append(("duplicate", Verdict.FLAG_FOR_REVIEW, detail))
     if failed := [c.check for c in submission.checks if c.status != CheckStatus.passed]:
         detail = f"checks not passed: {', '.join(failed)}"
         findings.append(("failed_check", Verdict.FLAG_FOR_REVIEW, detail))

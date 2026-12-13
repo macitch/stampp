@@ -13,7 +13,7 @@ def test_the_committed_config_loads() -> None:
     settings = load_settings(REPO_CONFIG)
     assert settings.limits.max_cost_usd == Decimal("0.05")
     assert settings.tolerances.unit_price_percent == Decimal("1")
-    assert settings.model is None, "no provider has been chosen yet"
+    assert settings.model is not None and settings.model.id == "claude-haiku-5-5"
 
 
 def test_a_misspelled_setting_is_an_error(tmp_path: Path) -> None:

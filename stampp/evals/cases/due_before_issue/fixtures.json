@@ -1,0 +1,42 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Brimmora Sample Supplies Ltd",
+      "vat_number": "ZZ104729558",
+      "iban": "ZZ00 4179 3875 8791 3430"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Veltrona Sample Supplies Ltd",
+      "vat_number": "ZZ107148790",
+      "iban": "ZZ00 9206 5181 9270 4321"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-6575",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-11-05",
+      "lines": [
+        {
+          "description": "Hex bolt M8",
+          "quantity": "10",
+          "unit_price": "100.00"
+        },
+        {
+          "description": "Bearing 6204",
+          "quantity": "4",
+          "unit_price": "25.50"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-3703"
+    }
+  ]
+}

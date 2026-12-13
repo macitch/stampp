@@ -1,0 +1,22 @@
+{
+  "invoice_number": "INV-2026-1069",
+  "vendor_name": "Dorvquist Sample Supplies Ltd",
+  "vat_number": "ZZ846041388",
+  "iban": "ZZ00 0390 8296 5959 5954",
+  "po_number": "PO-7110",
+  "issue_date": "2026-11-15",
+  "due_date": "2026-12-15",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Bearing 6204",
+      "quantity": "5",
+      "unit_price": "96.00",
+      "line_total": "480.00"
+    }
+  ],
+  "subtotal": "480.00",
+  "vat_rate_percent": "20",
+  "vat_amount": "96.00",
+  "total": "576.00"
+}

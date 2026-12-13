@@ -1,0 +1,22 @@
+{
+  "invoice_number": "INV-2026-3453",
+  "vendor_name": "Quormora Sample Supplies Ltd",
+  "vat_number": "ZZ740380269",
+  "iban": "ZZ00 5360 1084 6887 7541",
+  "po_number": "PO-2545",
+  "issue_date": "2026-11-09",
+  "due_date": "2026-12-09",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Hex bolt M8",
+      "quantity": "10",
+      "unit_price": "99.10",
+      "line_total": "991.00"
+    }
+  ],
+  "subtotal": "991.00",
+  "vat_rate_percent": "20",
+  "vat_amount": "198.20",
+  "total": "1189.20"
+}

@@ -1,0 +1,18 @@
+FACTURE
+Fournisseur : Plexvex Sample Supplies Ltd
+N° TVA : ZZ899731760
+IBAN : ZZ00 2445 0699 0045 2878
+
+Facture n° : INV-2026-4691
+Date de facture : 09/11/2026
+Échéance : 09/12/2026
+Bon de commande : PO-5940
+Devise : EUR
+
+Désignation | Qté | Prix unitaire | Montant HT
+Copper washer | 10 | 100,00 | 1 000,00
+Hex bolt M8 | 4 | 25,50 | 102,00
+
+Total HT : 1 102,00
+TVA (20 %) : 220,40
+Total TTC : 1 322,40

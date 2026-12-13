@@ -1,0 +1,37 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Quormora Sample Supplies Ltd",
+      "vat_number": "ZZ740380269",
+      "iban": "ZZ00 5360 1084 6887 7541"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Zantal Sample Supplies Ltd",
+      "vat_number": "ZZ415735813",
+      "iban": "ZZ00 1726 9809 1518 2434"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-2545",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-10-26",
+      "lines": [
+        {
+          "description": "Hex bolt M8",
+          "quantity": "10",
+          "unit_price": "100.00"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-1397"
+    }
+  ]
+}

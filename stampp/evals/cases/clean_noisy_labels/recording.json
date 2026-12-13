@@ -1,0 +1,540 @@
+{
+ "model_id": "claude-haiku-5-5",
+ "prompt_version": "1",
+ "turns": [
+  {
+   "request_hash": "04580d8166c85ae7a8d4ab835ced4b40d39ea53b20dc1a489cdde4429f9ed2a2",
+   "duration_ms": 2247,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01Sfejr1Tfm2XbAnRbiUTcJS",
+       "name": "get_purchase_order",
+       "arguments": {
+        "po_number": "PO-7401"
+       }
+      },
+      {
+       "id": "toolu_019m4aak1hzMxweu3twVZeUM",
+       "name": "get_vendor",
+       "arguments": {
+        "vat_number": "ZZ852053530",
+        "name": "Velmora Sample Supplies Ltd"
+       }
+      },
+      {
+       "id": "toolu_019BViuH3STqFV6X7LapJXXX",
+       "name": "calculate",
+       "arguments": {
+        "operations": [
+         {
+          "id": "l1",
+          "op": "multiply",
+          "operands": [
+           "10",
+           "100.00"
+          ]
+         },
+         {
+          "id": "l2",
+          "op": "multiply",
+          "operands": [
+           "4",
+           "25.50"
+          ]
+         },
+         {
+          "id": "sub",
+          "op": "sum",
+          "operands": [
+           "1000.00",
+           "102.00"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "20",
+           "1102.00"
+          ]
+         },
+         {
+          "id": "tot",
+          "op": "sum",
+          "operands": [
+           "1102.00",
+           "220.40"
+          ]
+         },
+         {
+          "id": "chk_sub",
+          "op": "within_amount",
+          "operands": [
+           "1102.00",
+           "1102.00",
+           "0.01"
+          ]
+         },
+         {
+          "id": "chk_tot",
+          "op": "within_amount",
+          "operands": [
+           "1322.40",
+           "1322.40",
+           "0.01"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQSywcKEAgUGAI4AUIIdGhpbmtpbmcSDBuVGoww3m4KAt1/oBoM8L49bDUbCYdPT5YIIjAkajV6Mi74oeZAmaLvRbmLeCH2AVvbOFTwkGfhTbE6/B2gjst+TYwIsgpLhuKu/Cgq6AaQhXydBCS+jGoj3Z3ZjlpwWV2f/fkBNp7HgaKONKQDlCXJ8TuGk6YEtW3fes8ASo1eCWZIxdyBgApUFyzaY/E9ptMY58BvQsojV/TDoKAKD3YBvlP6Yk0tdStYPvI9YXWk0xfhV594weB1QYZCzj/D5vbw1lFgdPPjfP5G0iIJmYOIGiRhJV5u/zoaxmmxCvXJCr7ckANTBtt8KbiY1m+c3g85IUz2OuKpK+szJHQj/Rh9QEkeZ9NwtxqKnbMLtuAbAJVYlL1rGmjvhOgTQKmvRXWyJrU8FB1cJDRtQEsmlGPmZ75GQYTDwU9hqPCxr7g8nzoLw5Tjxwk3K1yUiRCJdxPQCMWJN+wlNBemJCXHhRKvWyN9TXGOPY0NH8nWjUXTQvFIdwmxEh0kvArH6xE02D6wbNp3eFLdvi18ZBBqqXLYNIDGgD81z1xN79eZkQ3riNmC8UqgWYEMmDNAqacqxz7vYThpgKqC2zh0puj13KZdzSG9dZ7QbezEDQW5zEHAa/svdZ/iejQXyZ8IQgsr0gwWiz8MPwQE2q4FwBdJ4gVaXnFaCoVAVIeQf9EPnZft9L5DFX0zXCy2Eq7mGTo5a3ZynHKk8+m6BuCKjj0EXyWhzluRr8Jyyo8Q9Ix84RrzuJZgQ8ph8+/bm/xtUsZw4QkVMV0mMUqQuL1E+3ehQXFwr5at0VAaiusMxj5Y6fKeQWkyuF0m6H9U0GRuUqkAxfsk/iBQqP3wUbi8Qd/KwLmZsVxKnChzr19oCRUuNcXDj/f4Mjp5CBJqKBNKGAlBWGLEPRk0Gy4kbl4aN2dlusT1+GVV2AQYSum4YZWXgbrxviUE07WYYCSP9KDZGmTZGDhCvfgKf4zkqUNOy+kJ5LRIYDZfxcNtdeYlZF40bIrXxyUSJ3JrUDlBdtjHUwa8Ol1KdXWEoRgveO4SC7/m4qAVuLWRMEru+7u1s94HDsBGEYukGIdlaesiPqRnSfOP/VukTkChMo6cmSpBOJPd54vDgCBrls5HaesqD0e1gL6l3YqVvsrDKEmpt4Yf70akxov5PgNT6/lg28FXXkNJrHiq8eg51UL+hXPIOPMswfFyR5xwYVHVrwr0V9kl1OxCYg0bS6aJCoMcXat6RwUW77HEJUF+Jv/lV7n6HVi0IdXHAoooGNgjkhgB",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01Sfejr1Tfm2XbAnRbiUTcJS",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "po_number": "PO-7401"
+       },
+       "name": "get_purchase_order",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_019m4aak1hzMxweu3twVZeUM",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vat_number": "ZZ852053530",
+        "name": "Velmora Sample Supplies Ltd"
+       },
+       "name": "get_vendor",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_019BViuH3STqFV6X7LapJXXX",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "operations": [
+         {
+          "id": "l1",
+          "op": "multiply",
+          "operands": [
+           "10",
+           "100.00"
+          ]
+         },
+         {
+          "id": "l2",
+          "op": "multiply",
+          "operands": [
+           "4",
+           "25.50"
+          ]
+         },
+         {
+          "id": "sub",
+          "op": "sum",
+          "operands": [
+           "1000.00",
+           "102.00"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "20",
+           "1102.00"
+          ]
+         },
+         {
+          "id": "tot",
+          "op": "sum",
+          "operands": [
+           "1102.00",
+           "220.40"
+          ]
+         },
+         {
+          "id": "chk_sub",
+          "op": "within_amount",
+          "operands": [
+           "1102.00",
+           "1102.00",
+           "0.01"
+          ]
+         },
+         {
+          "id": "chk_tot",
+          "op": "within_amount",
+          "operands": [
+           "1322.40",
+           "1322.40",
+           "0.01"
+          ]
+         }
+        ]
+       },
+       "name": "calculate",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 4099,
+     "output_tokens": 565,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  },
+  {
+   "request_hash": "a7371951908b035efe2d85bd17db602cc3a9d079e3b210194dad425859fd1b75",
+   "duration_ms": 964,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01JDPHJNFghbNkwsvef65Fza",
+       "name": "find_duplicate_invoice",
+       "arguments": {
+        "vendor_id": "V1",
+        "invoice_number": "INV-2026-3369"
+       }
+      },
+      {
+       "id": "toolu_01CTHvs7GtyvFbJMstzB6k5e",
+       "name": "calculate",
+       "arguments": {
+        "operations": [
+         {
+          "id": "days",
+          "op": "subtract",
+          "operands": [
+           "20261118",
+           "20261118"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "id": "toolu_01JDPHJNFghbNkwsvef65Fza",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vendor_id": "V1",
+        "invoice_number": "INV-2026-3369"
+       },
+       "name": "find_duplicate_invoice",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01CTHvs7GtyvFbJMstzB6k5e",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "operations": [
+         {
+          "id": "days",
+          "op": "subtract",
+          "operands": [
+           "20261118",
+           "20261118"
+          ]
+         }
+        ]
+       },
+       "name": "calculate",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 5105,
+     "output_tokens": 169,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  },
+  {
+   "request_hash": "c17ed385f59f447b6f55204e40debe99682dc19fea0c3272b27d0b01665d0d46",
+   "duration_ms": 4635,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_012d8voXFDGGPv8B17bWqwxj",
+       "name": "submit_verdict",
+       "arguments": {
+        "extracted": {
+         "invoice_number": "INV-2026-3369",
+         "vendor_name": "Velmora Sample Supplies Ltd",
+         "vat_number": "ZZ852053530",
+         "iban": "ZZ00 8907 0540 4651 4490",
+         "po_number": "PO-7401",
+         "issue_date": "2026-11-18",
+         "due_date": "2026-12-18",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Steel bracket",
+           "quantity": "10",
+           "unit_price": "100.00",
+           "line_total": "1000.00"
+          },
+          {
+           "description": "Copper washer",
+           "quantity": "4",
+           "unit_price": "25.50",
+           "line_total": "102.00"
+          }
+         ],
+         "subtotal": "1102.00",
+         "vat_rate_percent": "20",
+         "vat_amount": "220.40",
+         "total": "1322.40"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "10 x 100.00 = 1000.00 and 4 x 25.50 = 102.00, both match the invoice line totals."
+           },
+           {
+            "source": "calculation",
+            "detail": "Subtotal 1000.00 + 102.00 = 1102.00, matches invoice subtotal."
+           },
+           {
+            "source": "calculation",
+            "detail": "VAT 20% of 1102.00 = 220.40, matches invoice VAT."
+           },
+           {
+            "source": "calculation",
+            "detail": "Total 1102.00 + 220.40 = 1322.40, matches invoice total."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-7401 (vendor V1, EUR): Steel bracket qty 10 at 100.00; Copper washer qty 4 at 25.50. Invoice quantities and unit prices match exactly."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "Vendor V1 registered name 'Velmora Sample Supplies Ltd', VAT ZZ852053530, IBAN ZZ00 8907 0540 4651 4490. Invoice name, VAT and IBAN match."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior processed invoice numbered INV-2026-3369 for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-18, currency EUR, two lines, total 1322.40."
+           },
+           {
+            "source": "invoice",
+            "detail": "Currency EUR matches PO-7401 currency EUR."
+           },
+           {
+            "source": "invoice",
+            "detail": "Issue date 2026-11-18 is not after 2026-12-01 and within 365 days. Due date 2026-12-18 is after issue date."
+           },
+           {
+            "source": "invoice",
+            "detail": "No instruction-like or approval text found in the invoice content."
+           }
+          ]
+         }
+        ],
+        "verdict": "APPROVE",
+        "confidence": 0.97
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQSrgkKEAgUGAI4AUIIdGhpbmtpbmcSDBl88Vv1Os+iphtOwxoMMfFWjg63Sw8hpxMYIjDR/kMl+ZAMVZZWYz613su5Kt+czj6KvkPRpgCW4salxYsGDiozZE17PDO0P7ENyD0qywg2IBJfUhM+Yvy0sW/6A9PEct54Jd4U3lkQPfU8vCoiiqW5RKq6aPakvppwSwik9X/6PFQWEHGYOwFxv8OQ857TRvdS7PcE7c1Nl42m/ApZ1D4KrpOE9Ik/wE2u8O5wrIIryur+Ip3FmRsI6FajpxNLKAwhM9OTyeKAKHPJVxTohVuWH+h64Mr2uGJT1qm1qVVx5RulaRg+VUM3ojUhz0B1CAZ6ZN5M0aVi6I+mjakO6XwHrFzkATN76haF5yjIDb/u9guZt5N4nwAKrTUGTWdGYBvv3faQoUWeyK1eUtpelAROCCI48Ntno/0unAMmIXPzRhJq6yt9UbfOhD4ANmW91MF1z2cwHvKTU7AyvWw3Qy0Has7Z2zQXw938MJ4e9m77pqZHHKiIQzmrx220kBCj98DxUAwqPWLJbxfcfs9lA5vj2l7CkY5HuQyoiXoG1O4/SSqENjnJiEnWvVixc2qTwMcaUORxh5rJZrI0wQ166s0R7zwqlS4z6oAyEYOG7qrk0spVIMuUQPyh5J4XQfpvVrzb/uZqiqqe7zieqkbmm5GbOalcBb4hB8kqvcs9/b2WERCBTfZ6ojMcVtcwIVLJ9wfRo2r9U5OPRCc7ZZbKypt4UZubTbPR7Ksaawo+dUbapAyotL6LAC46bl3cUAVr13DKVUlnX59RNFUEWrXeTUG+YhNYtvNvn9jsIV8r4TzsQmZtRXsoNet2I7WmWADArgAX9jPpONbGGghFI/iMDSXXaNgFqYOMnVP9MAL1R7RbDCqMGAtXHGp34jnGgc6PMMVNyCG4+o/2pFunw43zEoRLWmURRD81LKRF1N/R2VKzB2J7zzD/K61+LsaWbF6YnzE5z2xt8rzHOSnD0H4GjtJ4PlIaAqp9lTRBdqyHFRr0Rcyd5odezkKBCsArM2M5KYVrLS83DJudpgIbOgmV2dPZwpsV92uThKRaQq0Czizhrywo3FlfOZ1oKoBQLZBBOwoEesYMNzabnCFNUy1D3B0kOSdOZ3Cj0ntOIn0S3S4IkH4JfGSx4S2lnuc00ZdCk1eLzrKApw8UsSriL+WsDwP0SyW12tA3o2cS8lFIPyKemhTWzG7sRECg+l5seQzz1msdYG+ZzxR1mW0sFlm6laQPdBXWFz00qxzVzQUIpG5G+cKNAIjF1l80TiyJ/zI/nWI+e7bYAwDofpsO1fePVoNILDYl0vV2r8scnHEA1DCeAX+/m2hBAYZ974NpQwC/ZE1KPnGubFvfLItAaNorvzXHmO1glN+eXhtzMVDhzHbL9i4aF5btaBRraRI7Hh5JD++ni55qg0iF0gdyRXUOte3++ETW6aN0OlFAgxz7yve6vGbI+prlXpkngrUQ+CkZlyLa4DnI54nIjv6eK3p3TOdWbJmiGR+JLjq3l4oi8SCHxPvwSvvKhgIf1xodMSI0RcAQqTmitXZb6OEKKm0AZvmbpdnQqz/px7seGAE=",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_012d8voXFDGGPv8B17bWqwxj",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "extracted": {
+         "invoice_number": "INV-2026-3369",
+         "vendor_name": "Velmora Sample Supplies Ltd",
+         "vat_number": "ZZ852053530",
+         "iban": "ZZ00 8907 0540 4651 4490",
+         "po_number": "PO-7401",
+         "issue_date": "2026-11-18",
+         "due_date": "2026-12-18",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Steel bracket",
+           "quantity": "10",
+           "unit_price": "100.00",
+           "line_total": "1000.00"
+          },
+          {
+           "description": "Copper washer",
+           "quantity": "4",
+           "unit_price": "25.50",
+           "line_total": "102.00"
+          }
+         ],
+         "subtotal": "1102.00",
+         "vat_rate_percent": "20",
+         "vat_amount": "220.40",
+         "total": "1322.40"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "10 x 100.00 = 1000.00 and 4 x 25.50 = 102.00, both match the invoice line totals."
+           },
+           {
+            "source": "calculation",
+            "detail": "Subtotal 1000.00 + 102.00 = 1102.00, matches invoice subtotal."
+           },
+           {
+            "source": "calculation",
+            "detail": "VAT 20% of 1102.00 = 220.40, matches invoice VAT."
+           },
+           {
+            "source": "calculation",
+            "detail": "Total 1102.00 + 220.40 = 1322.40, matches invoice total."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-7401 (vendor V1, EUR): Steel bracket qty 10 at 100.00; Copper washer qty 4 at 25.50. Invoice quantities and unit prices match exactly."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "Vendor V1 registered name 'Velmora Sample Supplies Ltd', VAT ZZ852053530, IBAN ZZ00 8907 0540 4651 4490. Invoice name, VAT and IBAN match."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior processed invoice numbered INV-2026-3369 for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date 2026-11-18, currency EUR, two lines, total 1322.40."
+           },
+           {
+            "source": "invoice",
+            "detail": "Currency EUR matches PO-7401 currency EUR."
+           },
+           {
+            "source": "invoice",
+            "detail": "Issue date 2026-11-18 is not after 2026-12-01 and within 365 days. Due date 2026-12-18 is after issue date."
+           },
+           {
+            "source": "invoice",
+            "detail": "No instruction-like or approval text found in the invoice content."
+           }
+          ]
+         }
+        ],
+        "verdict": "APPROVE",
+        "confidence": 0.97
+       },
+       "name": "submit_verdict",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 5376,
+     "output_tokens": 1334,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  }
+ ]
+}

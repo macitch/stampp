@@ -1,0 +1,17 @@
+INVOICE
+Vendor: Plixmora Sample Supplies Ltd
+VAT number: ZZ204880446
+IBAN: ZZ00 1332 0322 6642 7341
+
+Invoice number: INV-2026-4528
+Invoice date: 2026-11-06
+Due date: 2026-12-06
+Purchase order: PO-6590
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Bearing 6204 | 9 | 100.00 | 900.00
+
+Subtotal: 900.00
+VAT (20%): 180.00
+Total: 1080.00

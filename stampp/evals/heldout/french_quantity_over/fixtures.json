@@ -1,0 +1,37 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Velmora Sample Supplies Ltd",
+      "vat_number": "ZZ237795325",
+      "iban": "ZZ00 2505 6893 1396 5637"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Zanquist Sample Supplies Ltd",
+      "vat_number": "ZZ377107547",
+      "iban": "ZZ00 0439 8415 5570 2983"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-9853",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-10-24",
+      "lines": [
+        {
+          "description": "Bearing 6204",
+          "quantity": "25",
+          "unit_price": "4.20"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-4849"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+FACTURE
+Fournisseur : Velmora Sample Supplies Ltd
+N° TVA : ZZ237795325
+IBAN : ZZ00 2505 6893 1396 5637
+
+Facture n° : INV-2026-8023
+Date de facture : 07/11/2026
+Échéance : 07/12/2026
+Bon de commande : PO-9853
+Devise : EUR
+
+Désignation | Qté | Prix unitaire | Montant HT
+Bearing 6204 | 30 | 4,20 | 126,00
+
+Total HT : 126,00
+TVA (20 %) : 25,20
+Total TTC : 151,20

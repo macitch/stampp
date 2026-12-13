@@ -1,0 +1,47 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Dorvtrona Sample Supplies Ltd",
+      "vat_number": "ZZ423433150",
+      "iban": "ZZ00 3030 6042 1136 0297"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Zantrona Sample Supplies Ltd",
+      "vat_number": "ZZ889503998",
+      "iban": "ZZ00 7975 1752 7479 0712"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-4066",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-11-03",
+      "lines": [
+        {
+          "description": "Copper washer",
+          "quantity": "12",
+          "unit_price": "8.75"
+        },
+        {
+          "description": "Hex bolt M8",
+          "quantity": "3",
+          "unit_price": "140.00"
+        },
+        {
+          "description": "Steel bracket",
+          "quantity": "25",
+          "unit_price": "1.20"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-1388"
+    }
+  ]
+}

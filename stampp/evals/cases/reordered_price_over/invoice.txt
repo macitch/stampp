@@ -1,0 +1,18 @@
+INVOICE
+Vendor: Brimtrona Sample Supplies Ltd
+VAT number: ZZ349594004
+IBAN: ZZ00 0374 2363 2594 1026
+
+Invoice number: INV-2026-6785
+Invoice date: 2026-11-25
+Due date: 2026-12-25
+Purchase order: PO-8797
+Currency: EUR
+
+Line total | Unit price | Qty | Description
+366.00 | 61.00 | 6 | Hex bolt M8
+24.00 | 12.00 | 2 | Bearing 6204
+
+Subtotal: 390.00
+VAT (20%): 78.00
+Total: 468.00

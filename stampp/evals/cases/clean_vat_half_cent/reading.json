@@ -1,0 +1,22 @@
+{
+  "invoice_number": "INV-2026-4981",
+  "vendor_name": "Brimquist Sample Supplies Ltd",
+  "vat_number": "ZZ081460569",
+  "iban": "ZZ00 2046 4597 8221 9744",
+  "po_number": "PO-1157",
+  "issue_date": "2026-11-19",
+  "due_date": "2026-12-19",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Bearing 6204",
+      "quantity": "5",
+      "unit_price": "200.05",
+      "line_total": "1000.25"
+    }
+  ],
+  "subtotal": "1000.25",
+  "vat_rate_percent": "10",
+  "vat_amount": "100.03",
+  "total": "1100.28"
+}

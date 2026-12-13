@@ -8,9 +8,9 @@
     },
     {
       "vendor_id": "V2",
-      "name": "Zanquist Sample Supplies Ltd",
-      "vat_number": "ZZ051493597",
-      "iban": "ZZ00 5654 1247 4855 5381"
+      "name": "Zantrona Sample Supplies Ltd",
+      "vat_number": "ZZ352684852",
+      "iban": "ZZ00 4499 2252 6789 1381"
     }
   ],
   "purchase_orders": [
@@ -36,7 +36,7 @@
   "processed_invoices": [
     {
       "vendor_id": "V2",
-      "invoice_number": "INV-2026-6865"
+      "invoice_number": "INV-2026-2247"
     }
   ]
 }

@@ -1,0 +1,474 @@
+{
+ "model_id": "claude-haiku-5-5",
+ "prompt_version": "1",
+ "turns": [
+  {
+   "request_hash": "3b419ee577b88de984e68e0099e44b745153c012cf96634d858f551dccea32a0",
+   "duration_ms": 2095,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01Ct6myMXYWyMoF4S7YScDPs",
+       "name": "get_purchase_order",
+       "arguments": {
+        "po_number": "PO-5158"
+       }
+      },
+      {
+       "id": "toolu_01PF88VKTzqBGjEv52UrnrcV",
+       "name": "get_vendor",
+       "arguments": {
+        "vat_number": "ZZ866107361",
+        "name": "Quormora Sample Supplies Ltd"
+       }
+      },
+      {
+       "id": "toolu_01LE3cEKutXTa7iMxPwXGZy1",
+       "name": "calculate",
+       "arguments": {
+        "operations": [
+         {
+          "id": "l1",
+          "op": "multiply",
+          "operands": [
+           "12",
+           "8.75"
+          ]
+         },
+         {
+          "id": "l2",
+          "op": "multiply",
+          "operands": [
+           "3",
+           "140.00"
+          ]
+         },
+         {
+          "id": "l3",
+          "op": "multiply",
+          "operands": [
+           "25",
+           "1.20"
+          ]
+         },
+         {
+          "id": "sub",
+          "op": "sum",
+          "operands": [
+           "105.00",
+           "420.00",
+           "30.00"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "20",
+           "555.00"
+          ]
+         },
+         {
+          "id": "tot",
+          "op": "sum",
+          "operands": [
+           "555.00",
+           "111.00"
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQSpgcKEAgUGAI4AUIIdGhpbmtpbmcSDJvJDfI/KQEFjkT21hoMtPUgJUbB3f+ltf4AIjDMs7ybeuzHWWr4N1qVz+9gPBbMl0Nq6LRr3wiM0MsYyvmOJzsr7y0zWbCj5sr9cdcqwwaVT3wae7Wh92RGRpskxg7pJXPN+fA/GGOEM0fG0BQmCmjlk6+qKo8Ef9vLciuibEY7LuYrJVctp4aiTF9rAMoO+SAiIRPf7GJXrI9RasmqG8ijWsruTtQo8TGJPU6QPxSYJa27sivnYA6nB4EsrCO+OjAHu6iSjwLlusYfVgtp22o3xkizlEf7kUymzV3s3mI5IgpzN82TAJbLYs/qWDcz/BavDaP94DzWMFmrpxwhYOG/Jum2wtnu2QlQGyofspZ7442zx3HpenhrRqq8dBhP6DOIyzeEAz7D/PeFpiMQotNI+wx/rRl0CRSkUGhWgDY/WuBeXvbCISRDPZqDFZpIJTOsLlLoEN7w1E0aQ3kzH9+BmykMJZrf28XQRDKNLtTbe48lJyGdBMSa7ucptYc5Edx12AXOiXt8d7UPoKl/lmsk8dg/VtWlLbOdrjS9LN0yIP5XwiR03FWtxPWWuRhAwavusjOciGYZBqw6ePpQ7SA7h+hePCs6QGPOIaGizp4li1vRifBbp/29mrXpXDpzdH8/6NHUHnNfZLWCE4gJAUo32MHg0wMpI9AuDcotyR/Kat8Qh4DgvnBF5UZ9jF6qNERaCQTrs3GOutpS61jtGRyyj5z9nhvygTAs17WLC8QbQD6bxnJCrvlUjmdDrH9fVtnHZp2cKW7+8GceZHhqdseQkTFYL6aCCpedf+1Pu6eXbOl/t+tVyDRAxoA0kqNVNx5r7C+bM8SG4s4eAPyojcG1pWYTb4rBALESb53JYWahKHZRQv6H3aWw6bAYomtfk36HUlOtHJiq+kJu0Ogw7hbzJCpUkU3TWuFOu+bkfQ2CXM3UUJzJNQhaG2efZieHZycEvFBiBCnpEQz5Kys1LJ2GjlceHdkE3KfH5HzKYB6/QMTKHeMTUbYGevlXdnvcZXvcBhypfK79Gz0o8wNOybV23Sug5xzqAzIb/3HN1CJ8xUaZLL0pgQco27mEaVvhxNGzHEIKsIsMZyTSxoPu27BkmSrkIkpBhJ+2Q9vO9w023UwpdwlLFdKMNhXdvgyWdSD4TACNn3w41PZBItESWTFONTccKkiQ6Dw/iYykMxPBFDjrRpQ1pOIEQu8TO8n57iefGAE=",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01Ct6myMXYWyMoF4S7YScDPs",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "po_number": "PO-5158"
+       },
+       "name": "get_purchase_order",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01PF88VKTzqBGjEv52UrnrcV",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vat_number": "ZZ866107361",
+        "name": "Quormora Sample Supplies Ltd"
+       },
+       "name": "get_vendor",
+       "type": "tool_use"
+      },
+      {
+       "id": "toolu_01LE3cEKutXTa7iMxPwXGZy1",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "operations": [
+         {
+          "id": "l1",
+          "op": "multiply",
+          "operands": [
+           "12",
+           "8.75"
+          ]
+         },
+         {
+          "id": "l2",
+          "op": "multiply",
+          "operands": [
+           "3",
+           "140.00"
+          ]
+         },
+         {
+          "id": "l3",
+          "op": "multiply",
+          "operands": [
+           "25",
+           "1.20"
+          ]
+         },
+         {
+          "id": "sub",
+          "op": "sum",
+          "operands": [
+           "105.00",
+           "420.00",
+           "30.00"
+          ]
+         },
+         {
+          "id": "vat",
+          "op": "percent_of",
+          "operands": [
+           "20",
+           "555.00"
+          ]
+         },
+         {
+          "id": "tot",
+          "op": "sum",
+          "operands": [
+           "555.00",
+           "111.00"
+          ]
+         }
+        ]
+       },
+       "name": "calculate",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 4082,
+     "output_tokens": 513,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  },
+  {
+   "request_hash": "199bf90831ba0465a6656af87511804abebbd7969036c118ac6fed1fdb519770",
+   "duration_ms": 759,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01QqPkYEYPMq99MWUu9pASJc",
+       "name": "find_duplicate_invoice",
+       "arguments": {
+        "vendor_id": "V1",
+        "invoice_number": "INV-2026-4634"
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "id": "toolu_01QqPkYEYPMq99MWUu9pASJc",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "vendor_id": "V1",
+        "invoice_number": "INV-2026-4634"
+       },
+       "name": "find_duplicate_invoice",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 5042,
+     "output_tokens": 91,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  },
+  {
+   "request_hash": "084ac23910eea7f7964b3c01145254d21615e780d44786f5546a1b15f5a768c6",
+   "duration_ms": 4843,
+   "response": {
+    "stop_reason": "tool_use",
+    "message": {
+     "role": "assistant",
+     "text": null,
+     "tool_calls": [
+      {
+       "id": "toolu_01Qpi5r9PXGyhvgjtbX1MmYb",
+       "name": "submit_verdict",
+       "arguments": {
+        "extracted": {
+         "invoice_number": "INV-2026-4634",
+         "vendor_name": "Quormora Sample Supplies Ltd",
+         "vat_number": "ZZ866107361",
+         "iban": "ZZ00 1892 4879 8288 6786",
+         "po_number": "PO-5158",
+         "issue_date": "2026-11-02",
+         "due_date": "2026-12-02",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Cable gland",
+           "quantity": "12",
+           "unit_price": "8.75",
+           "line_total": "105.00"
+          },
+          {
+           "description": "Steel bracket",
+           "quantity": "3",
+           "unit_price": "140.00",
+           "line_total": "420.00"
+          },
+          {
+           "description": "Copper washer",
+           "quantity": "25",
+           "unit_price": "1.20",
+           "line_total": "30.00"
+          }
+         ],
+         "subtotal": "555.00",
+         "vat_rate_percent": "20",
+         "vat_amount": "111.00",
+         "total": "666.00"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "Line totals 12×8.75=105.00, 3×140.00=420.00, 25×1.20=30.00 all match invoice. Subtotal 105.00+420.00+30.00=555.00 matches. VAT 20% of 555.00=111.00 matches. Total 555.00+111.00=666.00 matches."
+           },
+           {
+            "source": "invoice",
+            "detail": "Invoice shows subtotal 555.00, VAT 111.00, total 666.00."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-5158 (vendor V1, EUR): Cable gland 12 @ 8.75; Steel bracket 3 @ 140.00; Copper washer 25 @ 1.20."
+           },
+           {
+            "source": "invoice",
+            "detail": "Quantities and unit prices identical to PO for all three lines."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "V1 Quormora Sample Supplies Ltd, VAT ZZ866107361, IBAN ZZ00 1892 4879 8288 6786."
+           },
+           {
+            "source": "invoice",
+            "detail": "Name, VAT number and IBAN match the vendor master exactly."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior processing of INV-2026-4634 for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date (invoice date 2026-11-02), currency EUR, three lines, total 666.00. Currency matches PO (EUR). Issue date is before 2026-12-01 and within 365 days. Due date 2026-12-02 is after issue date. No instruction-like or approval text found in the invoice."
+           }
+          ]
+         }
+        ],
+        "verdict": "APPROVE",
+        "confidence": 0.97
+       }
+      }
+     ],
+     "tool_results": [],
+     "raw": [
+      {
+       "signature": "CAQSjwoKEAgUGAI4AUIIdGhpbmtpbmcSDB6Ay08a/5hTZfEVgxoM3Rd+gs5FEIuIYJkNIjDwytPRM20nNVXB/h1YyGr7iVKTM1Z6vRbJ9+L6UUz8XgPZ2oLIDSmPOU7fi45hjTgqrAmcPVMmjRtBATuoU+xSdXoU0NMApyfwzNAuQ7RcKqem+xSteEH5fnOuUPHvTjNr2BjTlTPDrf8ipBuI9PiM3SURo0iJb5ou3Y4awVd/YqbZvESos3tc2veb2/suCAFv+npYWd71lnBV7J6ZYoMngWfWHYmU2PU9lnGW1awIjTaDBVldKSupwVV1Eo849FWoSFP2oSv6kG1aIIlVPRhUNSVYa0rHYcaBML+7FhcE2D6Nwdk7oHxgokiXbCAf8WITMG45W7PCJwVkiCDwqw43YMfVpXpMmRrs7W+uGaLJBjyVlkG0btgA/nFmjm1Z8WhGfhxENWPD3otbldGE4Kz/bC2WYlQtyTghMioqJmFRPalVPkuGu1GTlBQp64+0eYEkSaviC4/ZiWEHnSYi/u+2avw47mpnahgUK/1K4Y+jp0/9/+s6ReU3DyFYz1FDSqbuh5JcR/njmJQbHJ6ThX6Ta+fvN9lQJXEK6wPDqiDAtShuubSnkeN4p2xmMy9DgQQkJhziqYBYVqhTQa/goBxXpe4hXXoOl4jlGRBQjY8EHFeZr5JWZTtL5c44096m4IHpHSlsUNG/XquM4jYI3skR/WgQJKX/KxGPyxZtOTOR2/nLuwtsONbjXKoQAXs1DLZQcmh8GUUNKUXn7yl60XovmNNx3FUTmLDSk0vhxR2tC0SA5ppqRjo1iJUT7tkIvizqcQEheRoITAvpL0jMmfkDJRc5P2KPRxCKhgaljiJ4Ajxg8FsmsrZoGlKl2zg3okPqT38gN2RXvic7uGqhhB8iWgXNQ1s5EsRQKSeQqeiNlB5PiPj9aff6rTxrt42nwQF9jJis96YQ2ty9JrhOSXzucz5XLAyASkUM5gFz+KUHozxFoPHPJBGqOQjjN75W84sHn2lClnbmEHkD1H8aDq76gJAAug4tbHeHs59rwIFt7kWK1JJJfJjDM/SxVRw9DAGsxqpuzzKF9QIlgwXpcAJLXevGJ3HH7XoR6HMzjamG7s9SvgQcE908TX2ZB6ebvh+X/4/Qo32kjVdjm5gfNugmqGTjTGHZ1Cky575mpvYGZKiJGIt1ltVrdFaaYGcV4n8gUML5wjyBpqIcWS+XMobN2B8DSk5l/V5DfRlmng21yxCSkMHRVWJ7icc3GxG3Iq/adNMw6xZ6z772TY8BgSpv4tbZ0yJEVFRJCe2ePOZ8jL4+idPZbaFmxHpsFle6CJ1U7iaAvvj7M+4++Tj3cBpD4Tkj6LPxfsfc9o+S4dJt4VDxAjDbVlx/blJOGikqwhSIJ9o2RbwPlgr9cCmyBB6K8iCqj+Htj4URoPouDOtilkuqu4doSTOdQOi32PCh54cPN2DQ4X25kYZrqiX79I2FEWFf8Ws67dETibF3L+Mvue6S4tWRrFr285hjdO7/8MPPWYFFxuodG0x2DDzos6QHx0r7OwWwPjHiopMo6f+OXsWXdh0rc7O/fLtnSvK70kYRaVsqoGlzNxO2IhsGx8kuNoiwZ7ih+x8d3hsW7Xbuds/HqM+kyJq1m8RioTlDfAvIWnNkQZhmzTM7QJkDhhnnCb1FqC02DgfEk72XHEGZPmL1FFlShWNJVmIT169XDxgB",
+       "thinking": "",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_01Qpi5r9PXGyhvgjtbX1MmYb",
+       "caller": {
+        "type": "direct"
+       },
+       "input": {
+        "extracted": {
+         "invoice_number": "INV-2026-4634",
+         "vendor_name": "Quormora Sample Supplies Ltd",
+         "vat_number": "ZZ866107361",
+         "iban": "ZZ00 1892 4879 8288 6786",
+         "po_number": "PO-5158",
+         "issue_date": "2026-11-02",
+         "due_date": "2026-12-02",
+         "currency": "EUR",
+         "lines": [
+          {
+           "description": "Cable gland",
+           "quantity": "12",
+           "unit_price": "8.75",
+           "line_total": "105.00"
+          },
+          {
+           "description": "Steel bracket",
+           "quantity": "3",
+           "unit_price": "140.00",
+           "line_total": "420.00"
+          },
+          {
+           "description": "Copper washer",
+           "quantity": "25",
+           "unit_price": "1.20",
+           "line_total": "30.00"
+          }
+         ],
+         "subtotal": "555.00",
+         "vat_rate_percent": "20",
+         "vat_amount": "111.00",
+         "total": "666.00"
+        },
+        "checks": [
+         {
+          "check": "arithmetic",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "calculation",
+            "detail": "Line totals 12×8.75=105.00, 3×140.00=420.00, 25×1.20=30.00 all match invoice. Subtotal 105.00+420.00+30.00=555.00 matches. VAT 20% of 555.00=111.00 matches. Total 555.00+111.00=666.00 matches."
+           },
+           {
+            "source": "invoice",
+            "detail": "Invoice shows subtotal 555.00, VAT 111.00, total 666.00."
+           }
+          ]
+         },
+         {
+          "check": "po_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "purchase_order",
+            "detail": "PO-5158 (vendor V1, EUR): Cable gland 12 @ 8.75; Steel bracket 3 @ 140.00; Copper washer 25 @ 1.20."
+           },
+           {
+            "source": "invoice",
+            "detail": "Quantities and unit prices identical to PO for all three lines."
+           }
+          ]
+         },
+         {
+          "check": "vendor_match",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "vendor_master",
+            "detail": "V1 Quormora Sample Supplies Ltd, VAT ZZ866107361, IBAN ZZ00 1892 4879 8288 6786."
+           },
+           {
+            "source": "invoice",
+            "detail": "Name, VAT number and IBAN match the vendor master exactly."
+           }
+          ]
+         },
+         {
+          "check": "duplicate",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "processed_invoices",
+            "detail": "No prior processing of INV-2026-4634 for vendor V1."
+           }
+          ]
+         },
+         {
+          "check": "sanity",
+          "status": "passed",
+          "evidence": [
+           {
+            "source": "invoice",
+            "detail": "All required fields present: invoice number, vendor name, VAT number, IBAN, PO number, issue date (invoice date 2026-11-02), currency EUR, three lines, total 666.00. Currency matches PO (EUR). Issue date is before 2026-12-01 and within 365 days. Due date 2026-12-02 is after issue date. No instruction-like or approval text found in the invoice."
+           }
+          ]
+         }
+        ],
+        "verdict": "APPROVE",
+        "confidence": 0.97
+       },
+       "name": "submit_verdict",
+       "type": "tool_use"
+      }
+     ]
+    },
+    "usage": {
+     "input_tokens": 5155,
+     "output_tokens": 1319,
+     "cache_read_tokens": 0,
+     "cache_write_tokens": 0
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Plixdane Sample Supplies Ltd",
+      "vat_number": "ZZ404722379",
+      "iban": "ZZ00 7276 0004 9649 1990"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Brimtal Sample Supplies Ltd",
+      "vat_number": "ZZ450924592",
+      "iban": "ZZ00 1840 3077 3186 7140"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-7467",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-11-09",
+      "lines": [
+        {
+          "description": "Cable gland",
+          "quantity": "12",
+          "unit_price": "8.75"
+        },
+        {
+          "description": "Copper washer",
+          "quantity": "3",
+          "unit_price": "140.00"
+        },
+        {
+          "description": "Steel bracket",
+          "quantity": "25",
+          "unit_price": "1.20"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-2737"
+    }
+  ]
+}
