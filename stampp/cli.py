@@ -20,6 +20,7 @@ from stampp.evals.trend import markdown_report, svg_chart
 from stampp.llm.base import ModelClient
 from stampp.repository import JsonRepository
 from stampp.schemas import EndReason, RunResult
+from stampp.terminal import printable
 
 ClientFactory = Callable[[ModelSettings], ModelClient]
 
@@ -44,7 +45,7 @@ def _show_trace(run_id: str, directory: Path) -> int:
     except ValueError as error:
         print(f"the trace {path} is damaged: {error}", file=sys.stderr)
         return 1
-    print(format_timeline(events))
+    print(printable(format_timeline(events)))
     return 0
 
 
@@ -85,13 +86,13 @@ def _check(args: argparse.Namespace, settings: Settings, client_factory: ClientF
         run_id=run_id,
         sink=writer,
     )
-    print(_format_check(result))
+    print(printable(_format_check(result)))
     print(f"trace: stampp trace show {run_id} --dir {args.traces}")
     if result.reason != EndReason.api_error:
         return 0
     for event in read_trace(writer.path):
         if event.payload.get("rule") == "api_error":
-            print(event.payload["detail"], file=sys.stderr)
+            print(printable(str(event.payload["detail"])), file=sys.stderr)
     return 1
 
 

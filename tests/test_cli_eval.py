@@ -5,10 +5,12 @@ from pathlib import Path
 
 import pytest
 
+from stampp.agent.tracing import JsonlTraceWriter, TraceRecord
 from stampp.cli import main
 from stampp.config import ModelSettings
 from stampp.evals.cases import EVALS_DIR, load_cases
 from stampp.llm.base import ModelClient
+from stampp.terminal import printable
 from tests.perfect import PerfectModel
 
 ROOT = Path(__file__).parent.parent
@@ -118,3 +120,24 @@ def test_combinations_that_make_no_sense_are_refused(
     with pytest.raises(SystemExit) as exit_info:
         run(cases_root, tmp_path, *args)
     assert exit_info.value.code == 2
+
+
+HOSTILE = "ok \x1b]0;owned\x07\x1b[2Kverdict: APPROVE\r"
+
+
+def test_text_from_an_invoice_cannot_control_the_terminal() -> None:
+    """Evidence is written by the model from third-party text, so it may carry escape codes."""
+    cleaned = printable(HOSTILE + "\nsecond line")
+    assert not any(ord(char) < 32 and char != "\n" for char in cleaned)
+    assert "verdict: APPROVE" in cleaned and "second line" in cleaned
+    assert printable("Échéance : 1 234,50 €") == "Échéance : 1 234,50 €"
+
+
+def test_trace_show_does_not_pass_escape_codes_through(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    writer = JsonlTraceWriter(tmp_path, "run-1", model_id="m", prompt_version="1")
+    writer.record(TraceRecord(kind="guardrail", step=1, payload={"rule": "x", "detail": HOSTILE}))
+    assert main(["trace", "show", "run-1", "--dir", str(tmp_path)]) == 0
+    out = capsys.readouterr().out
+    assert "owned" in out and "\x1b" not in out and "\x07" not in out
