@@ -106,7 +106,9 @@ const summary = data.summary;
 $("note").textContent = data.note;
 for (const [value, name] of [
   [percent(summary.verdict_accuracy), "correct verdicts, " + summary.runs + " invoices"],
-  [summary.false_approvals + " of " + summary.must_not_approve_runs, "bad invoices approved"],
+  [summary.false_approvals + " of " + summary.must_not_approve_runs, "bad invoices approved (" +
+    Math.round((summary.model_false_approve_rate ?? 0) * summary.must_not_approve_runs) +
+    " by the model alone, before the code checks)"],
   ["$" + Number(summary.cost_per_case_usd).toFixed(4), "per invoice, " + data.model],
   [(summary.latency_p95_ms / 1000).toFixed(1) + " s", "p95 time per invoice"],
 ]) {
