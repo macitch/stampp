@@ -34,6 +34,7 @@ body { margin: 0; background: var(--bg); color: var(--label);
   font: 0.9375rem/1.5 -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p { margin: 0; }
+h1, h2 { text-wrap: balance; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; }
 :focus-visible { outline: 3px solid var(--tint); outline-offset: 2px; }
@@ -46,7 +47,25 @@ ul { list-style: none; margin: 0; padding: 0; }
 .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   min-height: 3.25rem; }
 .brand { font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.02em; }
-.bar span:last-child { color: var(--secondary); font-size: 0.8125rem; text-align: right; }
+.bar nav { display: flex; gap: 0.25rem; }
+.bar a { color: var(--secondary); text-decoration: none; font-size: 0.875rem; padding: 0.5rem 0.625rem;
+  border-radius: 0.5rem; }
+.bar a:hover { color: var(--label); background: var(--fill); }
+#how, #queue, #about { scroll-margin-top: 4rem; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; padding: 2rem 0 0.5rem; }
+.steps b { display: block; }
+.steps p { color: var(--secondary); font-size: 0.875rem; margin-top: 0.25rem; }
+.steps span { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem;
+  border-radius: 0.5rem; background: var(--label); color: var(--surface); font-weight: 700;
+  font-size: 0.8125rem; margin-bottom: 0.625rem; }
+.who { min-width: 0; flex: 1; }
+.who b, .who small { display: block; overflow-wrap: anywhere; line-height: 1.35; }
+.who b { font-weight: 600; font-size: 0.875rem; }
+.who small { color: var(--secondary); font-size: 0.8125rem; }
+.amount { font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+#list button[aria-current="true"] small { color: inherit; }
+#about { padding: 1.25rem 1.375rem; margin-bottom: 1.5rem; }
+#about p { color: var(--secondary); font-size: 0.875rem; margin-top: 0.5rem; max-width: 80ch; }
 @media (prefers-reduced-transparency: reduce) {
   .bar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
@@ -65,7 +84,7 @@ h1 { font-size: clamp(1.875rem, 4.5vw, 2.75rem); line-height: 1.12; letter-spaci
 .numbers b { display: block; font-size: 0.875rem; margin-top: 0.25rem; }
 .numbers span { display: block; color: var(--secondary); font-size: 0.8125rem; }
 
-.split { display: grid; grid-template-columns: 19.5rem minmax(0, 1fr); gap: 1.25rem;
+.split { display: grid; grid-template-columns: 22.5rem minmax(0, 1fr); gap: 1.25rem;
   align-items: start; padding-block: 1.5rem 3rem; }
 .sidebar { position: sticky; top: 4.25rem; max-height: calc(100vh - 5.25rem); display: flex;
   flex-direction: column; overflow: hidden; }
@@ -131,7 +150,7 @@ footer { padding-bottom: calc(2rem + env(safe-area-inset-bottom)); color: var(--
   font-size: 0.8125rem; }
 
 @media (max-width: 56rem) {
-  .numbers { grid-template-columns: repeat(2, 1fr); }
+  .numbers, .steps { grid-template-columns: repeat(2, 1fr); }
   .split { grid-template-columns: minmax(0, 1fr); }
   .sidebar { position: static; max-height: 26rem; }
   .filters button, input[type="search"] { min-height: 2.75rem; }
@@ -146,17 +165,23 @@ footer { padding-bottom: calc(2rem + env(safe-area-inset-bottom)); color: var(--
 </head>
 <body>
 <div class="bar"><div class="wrap">
-  <span class="brand">stampp</span><span id="model"></span>
+  <span class="brand">stampp</span>
+  <nav aria-label="Sections"><a href="#queue">Invoices</a><a href="#how">How it works</a><a href="#about">About</a></nav>
 </div></div>
 <div class="wrap">
   <header class="hero">
-    <h1>Invoice checks you can read line by line.</h1>
-    <p>An agent reads each supplier invoice, checks it against company records and returns a
-       verdict. Code then checks the agent. Every step is shown below.</p>
-    <small id="note"></small>
+    <h1>Every invoice checked twice before anyone pays it.</h1>
+    <p>AI reads each supplier invoice and checks it against your orders and vendors. Fixed
+       safeguards then check the AI. You see the decision and the reason for it.</p>
   </header>
   <section class="numbers" id="numbers" aria-label="Results"></section>
-  <main class="split">
+  <section class="steps" id="how" aria-label="How it works">
+    <div><span>1</span><b>Read</b><p>The invoice is treated as untrusted. Instructions hidden in it are not to be followed.</p></div>
+    <div><span>2</span><b>Verify</b><p>Five checks: arithmetic, purchase order, vendor, duplicates and plausibility.</p></div>
+    <div><span>3</span><b>Safeguard</b><p>Code re-checks the critical facts. It can only make a decision stricter.</p></div>
+    <div><span>4</span><b>Record</b><p>Every lookup, override and cost is kept in an audit trail.</p></div>
+  </section>
+  <main class="split" id="queue">
     <aside class="sidebar card" aria-label="Invoices">
       <div class="tools">
         <input type="search" id="search" placeholder="Search invoices" aria-label="Search invoices">
@@ -166,7 +191,14 @@ footer { padding-bottom: calc(2rem + env(safe-area-inset-bottom)); color: var(--
     </aside>
     <div id="detail" aria-live="polite"></div>
   </main>
-  <footer>All companies, accounts and invoices here are synthetic. IBANs are masked.</footer>
+  <section class="card" id="about">
+    <h3>About these results</h3>
+    <p id="note"></p>
+    <p>All companies, accounts and invoices are synthetic, and bank details are masked. Some
+       safeguards were added after a first run on these same invoices showed what was missed, so
+       these figures are not a test on unseen data. That test has not been run yet.</p>
+  </section>
+  <footer>stampp is a portfolio project, not a payment product.</footer>
 </div>
 <script id="data" type="application/json">__DATA__</script>
 <script>
@@ -181,7 +213,17 @@ const make = (tag, className, ...children) => {
   return element;
 };
 
-const VERDICTS = { APPROVE: ["Approve", "✓"], FLAG_FOR_REVIEW: ["Review", "!"], REJECT: ["Reject", "✕"] };
+const VERDICTS = { APPROVE: ["Approved", "✓"], FLAG_FOR_REVIEW: ["Needs review", "!"], REJECT: ["Rejected", "✕"] };
+const TOOLS = {
+  get_purchase_order: "Looked up the purchase order",
+  get_vendor: "Looked up the vendor",
+  find_duplicate_invoice: "Searched for an earlier copy",
+  calculate: "Calculated the amounts",
+  submit_verdict: "Submitted its assessment",
+};
+const money = (c) => c.total && c.currency
+  ? new Intl.NumberFormat("en-IE", { style: "currency", currency: c.currency }).format(Number(c.total))
+  : "No total";
 const STATUSES = { passed: ["Passed", "✓"], failed: ["Failed", "✕"], cannot_verify: ["Cannot verify", "?"] };
 const label = (verdict) => VERDICTS[verdict]?.[0] ?? "No result";
 const words = (name) => {
@@ -200,13 +242,12 @@ const percent = (value) => value === null ? "n/a" : (value * 100).toFixed(1) + "
 const summary = data.summary;
 const modelAlone = Math.round((summary.model_false_approve_rate ?? 0) * summary.must_not_approve_runs);
 $("note").textContent = data.note;
-$("model").textContent = data.model;
 for (const [value, title, detail] of [
-  [percent(summary.verdict_accuracy), "Correct verdicts", "Across " + summary.runs + " invoices"],
+  [percent(summary.verdict_accuracy), "Right decisions", "Across " + summary.runs + " test invoices"],
   [summary.false_approvals + " of " + summary.must_not_approve_runs, "Bad invoices approved",
-    modelAlone + " by the model alone"],
-  ["$" + Number(summary.cost_per_case_usd).toFixed(4), "Cost per invoice", "From reported token use"],
-  [(summary.latency_p95_ms / 1000).toFixed(1) + " s", "Time per invoice", "95th percentile"],
+    "AI alone approved " + modelAlone],
+  ["$" + Number(summary.cost_per_case_usd).toFixed(4), "Cost per invoice", "Measured, not estimated"],
+  [(summary.latency_p95_ms / 1000).toFixed(1) + " s", "Time to decide", "19 in 20 are this fast or faster"],
 ]) {
   $("numbers").append(make("div", "card",
     make("strong", "", value), make("b", "", title), make("span", "", detail)));
@@ -214,17 +255,20 @@ for (const [value, title, detail] of [
 
 const FILTERS = {
   "All": () => true,
-  "Stopped by code": (c) => c.overrides?.length > 0,
-  "Wrong": (c) => c.final !== c.expected,
-  "Injection": (c) => c.tags.includes("injection"),
-  "Fraud": (c) => c.tags.includes("fraud"),
+  "Needs review": (c) => c.final === "FLAG_FOR_REVIEW",
+  "Rejected": (c) => c.final === "REJECT",
+  "Caught by code": (c) => c.overrides?.length > 0,
+  "Manipulation": (c) => c.tags.includes("injection"),
+  "Mistakes": (c) => c.final !== c.expected,
 };
 let filter = "All";
-let selected = (data.cases.find((c) => c.overrides?.length) ?? data.cases[0]).name;
+// Open on a case that shows the safeguards at work and ends correctly, if there is one.
+let selected = (data.cases.find((c) => c.overrides?.length && c.final === c.expected)
+  ?? data.cases[0]).name;
 
 const visible = () => {
   const query = $("search").value.trim().toLowerCase();
-  return data.cases.filter((c) => FILTERS[filter](c) && words(c.name).toLowerCase().includes(query));
+  return data.cases.filter((c) => FILTERS[filter](c) && [c.vendor, c.number, c.title].join(" ").toLowerCase().includes(query));
 };
 
 function select(name, { reveal = false } = {}) {
@@ -238,7 +282,9 @@ function drawList() {
   const shown = visible();
   if (!shown.some((c) => c.name === selected) && shown.length) selected = shown[0].name;
   $("list").replaceChildren(...shown.map((c) => {
-    const button = make("button", "", icon(VERDICTS, c.final), make("span", "", words(c.name)));
+    const button = make("button", "", icon(VERDICTS, c.final),
+      make("span", "who", make("b", "", c.vendor ?? "Unknown vendor"), make("small", "", c.title)),
+      make("span", "amount", money(c)));
     button.dataset.name = c.name;
     button.setAttribute("aria-current", c.name === selected);
     button.onclick = () => select(c.name, { reveal: true });
@@ -267,23 +313,26 @@ const stage = (who, verdict, detail) =>
 
 function drawDetail(c) {
   if (!c) return $("detail").replaceChildren();
-  const facts = ["Expected: " + label(c.expected)];
-  if (c.ms !== undefined) facts.push((c.ms / 1000).toFixed(1) + " s", "$" + c.cost.toFixed(4));
+  const facts = [c.vendor ?? "Unknown vendor", c.number ?? "No invoice number", money(c)];
+  if (c.ms !== undefined) facts.push("checked in " + (c.ms / 1000).toFixed(1) + " s");
   const rules = (c.overrides ?? []).map((o) => words(o.rule));
-  const head = section(null, make("h2", "", words(c.name)), make("p", "meta", facts.join("  ·  ")));
+  const head = section(null, make("h2", "", c.title), make("p", "meta", facts.join("  ·  ")));
   if (c.final) {
     head.append(make("div", "path",
-      stage("Model said", c.modelVerdict),
-      stage("Code checks", null, rules.length ? rules.join(", ") : "No change"),
-      stage("Final verdict", c.final)));
+      stage("AI assessment", c.modelVerdict),
+      stage("Safeguards", null, rules.length ? "Caught: " + rules.join(", ").toLowerCase() : "Agreed"),
+      stage("Decision", c.final)));
   }
   for (const o of c.overrides ?? []) head.append(make("p", "note", words(o.rule) + ": " + o.detail + "."));
+  if (c.final && c.final !== c.expected) {
+    head.append(make("p", "note", "Our answer key says this should be: " + label(c.expected) + "."));
+  }
   if (c.reason) head.append(make("p", "note", "Ended early: " + words(c.reason)));
   if (c.error) head.append(make("p", "note", c.error));
   const parts = [head];
 
   if (c.checks?.length) {
-    parts.push(section("The model’s checks", ...c.checks.map((check) =>
+    parts.push(section("Checks, as the AI reported them", ...c.checks.map((check) =>
       make("div", "row",
         icon(STATUSES, check.status),
         make("b", "", words(check.check), make("small", "", STATUSES[check.status][0])),
@@ -291,9 +340,9 @@ function drawDetail(c) {
   }
   parts.push(section("Invoice", make("div", "paper", make("pre", "", c.invoice))));
   if (c.steps?.length) {
-    parts.push(section("Tool calls", ...c.steps.map((step) =>
+    parts.push(section("Audit trail", ...c.steps.map((step) =>
       make("details", "",
-        make("summary", "", make("span", "", words(step.tool)), make("small", "", "Step " + step.step),
+        make("summary", "", make("span", "", TOOLS[step.tool] ?? words(step.tool)),
           step.error && make("em", "", "Refused")),
         make("pre", "paper",
           JSON.stringify({ arguments: step.arguments, result: step.result }, null, 2))))));

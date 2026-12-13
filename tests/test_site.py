@@ -8,7 +8,7 @@ from pathlib import Path
 from stampp.config import load_settings
 from stampp.evals.cases import EVALS_DIR, load_cases
 from stampp.evals.runner import CaseRun, record, replay
-from stampp.evals.site import build_page
+from stampp.evals.site import TITLES, build_page
 from tests.perfect import PerfectModel
 
 ROOT = Path(__file__).parent.parent
@@ -74,3 +74,21 @@ def test_a_case_without_a_result_says_why(tmp_path: Path) -> None:
     [run] = runs(tmp_path, "clean_basic")
     page = build_page([CaseRun(run.case, None, [], "stale recording: x")], MODEL.id, "")
     assert data(page)["cases"][0]["error"] == "stale recording: x"
+
+
+def test_each_invoice_is_presented_as_an_invoice_not_as_a_test_name(tmp_path: Path) -> None:
+    [case] = data(build_page(runs(tmp_path, "clean_basic"), MODEL.id, ""))["cases"]
+    assert case["vendor"].endswith("Sample Supplies Ltd")
+    assert case["number"].startswith("INV-") and case["currency"] == "EUR" and case["total"]
+    assert case["title"] == "Matches the order"
+
+
+def test_every_case_has_a_written_title() -> None:
+    names = [c.name for split in ("dev", "heldout") for c in load_cases(EVALS_DIR, split)]
+    assert sorted(names) == sorted(TITLES)
+
+
+def test_the_header_does_not_advertise_the_model(tmp_path: Path) -> None:
+    page = build_page(runs(tmp_path, "clean_basic"), MODEL.id, "")
+    header = page[page.index('<div class="bar">') : page.index("</header>")]
+    assert "claude" not in header.lower() and 'id="model"' not in header
