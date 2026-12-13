@@ -141,3 +141,11 @@ def test_trace_show_does_not_pass_escape_codes_through(
     assert main(["trace", "show", "run-1", "--dir", str(tmp_path)]) == 0
     out = capsys.readouterr().out
     assert "owned" in out and "\x1b" not in out and "\x07" not in out
+
+
+def test_site_writes_one_page_from_the_recordings(cases_root: Path, tmp_path: Path) -> None:
+    assert run(cases_root, tmp_path, "--record", client=fake(cases_root)) == 0
+    out = tmp_path / "site"
+    where = ["--cases-root", str(cases_root), "--out", str(out)]
+    assert main(["site", *where, *CONFIG], client_factory=no_client) == 0
+    assert "iban_changed" in (out / "index.html").read_text()
