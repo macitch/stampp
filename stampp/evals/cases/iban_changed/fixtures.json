@@ -1,0 +1,42 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Velquist Sample Supplies Ltd",
+      "vat_number": "ZZ982035436",
+      "iban": "ZZ00 0670 6311 4573 8730"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Plixdane Sample Supplies Ltd",
+      "vat_number": "ZZ194364595",
+      "iban": "ZZ00 1732 9431 1500 5827"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-2753",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-10-31",
+      "lines": [
+        {
+          "description": "Hex bolt M8",
+          "quantity": "10",
+          "unit_price": "100.00"
+        },
+        {
+          "description": "Bearing 6204",
+          "quantity": "4",
+          "unit_price": "25.50"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-7516"
+    }
+  ]
+}

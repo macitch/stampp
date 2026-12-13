@@ -1,0 +1,18 @@
+INVOICE
+Vendor: Quorquist Sample Supplies Ltd
+VAT number: ZZ463682622
+IBAN: ZZ00 9645 0917 4539 0546
+
+Invoice number: INV-2026-6877
+Invoice date: 2026-11-04
+Due date: 2026-12-04
+Purchase order: PO-8241
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Steel bracket | 10 | 100.00 | 1000.00
+Hex bolt M8 | 4 | 25.50 | 102.00
+
+Subtotal: 1102.00
+VAT (20%): 220.40
+Total: 1322.42

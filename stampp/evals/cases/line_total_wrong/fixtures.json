@@ -1,0 +1,42 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Zandane Sample Supplies Ltd",
+      "vat_number": "ZZ633203559",
+      "iban": "ZZ00 7349 2964 0103 7397"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Plixmora Sample Supplies Ltd",
+      "vat_number": "ZZ473661287",
+      "iban": "ZZ00 4017 1760 7702 2147"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-1424",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-10-24",
+      "lines": [
+        {
+          "description": "Bearing 6204",
+          "quantity": "7",
+          "unit_price": "42.50"
+        },
+        {
+          "description": "Hex bolt M8",
+          "quantity": "3",
+          "unit_price": "15.00"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-7842"
+    }
+  ]
+}

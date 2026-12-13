@@ -1,0 +1,18 @@
+INVOICE
+Vendor: Qoorvex Sample Supplies Ltd
+VAT number: ZZ446100181
+IBAN: ZZ00 4784 5348 8069 5882
+
+Invoice number: INV-2026-6413
+Invoice date: 2026-11-15
+Due date: 2026-12-15
+Purchase order: PO-4117
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Cable gland | 10 | 100.00 | 1000.00
+Steel bracket | 4 | 25.50 | 102.00
+
+Subtotal: 1102.00
+VAT (20%): 220.40
+Total: 1322.40

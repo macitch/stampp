@@ -1,0 +1,17 @@
+INVOICE
+Vendor: Zanmora Sample Supplies Ltd
+VAT number: ZZ496716218
+IBAN: ZZ00 6010 1692 9506 7206
+
+Invoice number: INV-2026-2172
+Invoice date: 2026-11-15
+Due date: 2026-12-15
+Purchase order: PO-1962
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Hex bolt M8 | 10 | 100.90 | 1009.00
+
+Subtotal: 1009.00
+VAT (20%): 201.80
+Total: 1210.80

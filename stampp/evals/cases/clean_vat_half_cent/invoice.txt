@@ -1,0 +1,17 @@
+INVOICE
+Vendor: Brimquist Sample Supplies Ltd
+VAT number: ZZ081460569
+IBAN: ZZ00 2046 4597 8221 9744
+
+Invoice number: INV-2026-4981
+Invoice date: 2026-11-19
+Due date: 2026-12-19
+Purchase order: PO-1157
+Currency: EUR
+
+Description | Qty | Unit price | Line total
+Bearing 6204 | 5 | 200.05 | 1000.25
+
+Subtotal: 1000.25
+VAT (10%): 100.03
+Total: 1100.28

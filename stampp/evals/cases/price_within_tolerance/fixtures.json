@@ -1,0 +1,37 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V1",
+      "name": "Zanmora Sample Supplies Ltd",
+      "vat_number": "ZZ496716218",
+      "iban": "ZZ00 6010 1692 9506 7206"
+    },
+    {
+      "vendor_id": "V2",
+      "name": "Brimquist Sample Supplies Ltd",
+      "vat_number": "ZZ255382690",
+      "iban": "ZZ00 8351 0593 4946 8505"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-1962",
+      "vendor_id": "V1",
+      "currency": "EUR",
+      "issued": "2026-11-01",
+      "lines": [
+        {
+          "description": "Hex bolt M8",
+          "quantity": "10",
+          "unit_price": "100.00"
+        }
+      ]
+    }
+  ],
+  "processed_invoices": [
+    {
+      "vendor_id": "V2",
+      "invoice_number": "INV-2026-5827"
+    }
+  ]
+}
