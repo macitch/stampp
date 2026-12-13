@@ -21,6 +21,7 @@ An invoice-checking agent with guardrails, tracing and a regression eval suite. 
 | [Using stampp](docs/usage.md) | Install, sign in, commands, settings and troubleshooting |
 | [Evals](docs/evals.md) | Metrics, the regression gate, replay and every test case |
 | [Development](docs/development.md) | Layout, checks, and how to add a case or a tool |
+| [Decisions](docs/decisions.md) | What was chosen, what was not, and what is still open |
 | [Design patterns](docs/design-patterns.md) | The patterns used, why, and what each costs |
 | [Security](SECURITY.md) | Threats, defences and known gaps |
 | [Contributing](CONTRIBUTING.md) | How to change the project |

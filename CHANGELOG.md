@@ -15,6 +15,7 @@ Nothing has been released yet. This lists what has been built, newest first.
 - Regression gate, results history, report and chart.
 - CI on pull requests and a nightly live eval.
 - Documentation, and tests that keep it in step with the code.
+- A record of the main decisions and the settings still to be settled.
 - Schemas, tools, the agent loop, code checks, retries and tracing.
 
 ### Fixed
