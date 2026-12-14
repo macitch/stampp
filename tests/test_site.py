@@ -133,3 +133,9 @@ def test_the_page_quotes_the_held_out_run_only_if_there_was_one(tmp_path: Path) 
         "falseApprovals": 0,
         "mustNotApprove": 0,
     }
+
+
+def test_a_visitor_can_get_from_the_page_to_the_code(tmp_path: Path) -> None:
+    page = build_page(runs(tmp_path, "clean_basic"), MODEL.id, "")
+    top = page[page.index('class="sample"') - 400 : page.index('class="sample"') + 1500]
+    assert 'href="https://github.com/macitch/stampp"' in top and "View the code" in top
