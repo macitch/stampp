@@ -3,6 +3,8 @@
 An invoice-checking agent with guardrails, tracing and a regression eval suite. The name is
 "stamp", as in the approval stamp, with a second p for Petrit, the author.
 
+**Live demo:** [stampp-tan.vercel.app](https://stampp-tan.vercel.app), a results page built from recorded runs on sample data.
+
 ## In short
 
 - **Input:** one supplier invoice as text, plus purchase orders and a vendor master.
@@ -25,6 +27,7 @@ An invoice-checking agent with guardrails, tracing and a regression eval suite. 
 | [Design patterns](docs/design-patterns.md) | The patterns used, why, and what each costs |
 | [Security](SECURITY.md) | Threats, defences and known gaps |
 | [Contributing](CONTRIBUTING.md) | How to change the project |
+| [Roadmap](ROADMAP.md) | What comes next, and in what order |
 | [Changelog](CHANGELOG.md) | What has been built |
 | [Failures](docs/failures.md) | What went wrong, the trace, the fix and the figures |
 
@@ -171,9 +174,7 @@ final_verdict  APPROVE
 
 ## Next steps
 
-1. Run each case several times to measure variation.
-2. Add harder cases, ideally written by someone else: these runs found nothing new in verdicts.
-3. Let the nightly workflow run, with a spending limit set at the provider.
+See the [roadmap](ROADMAP.md): harder tests first, then stronger code checks, then PDF invoices.
 
 ## License and contact
 
