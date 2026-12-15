@@ -74,7 +74,7 @@ def test_no_iban_in_the_text_cannot_be_approved(repo: JsonRepository) -> None:
 
 def test_an_unknown_vendor_cannot_be_approved(repo: JsonRepository) -> None:
     sub = submission(vendor_name="Nobody", vat_number="ZZ000000000", po_number="PO-0")
-    assert check(repo, sub) == (Verdict.FLAG_FOR_REVIEW, ["iban_unverified"])
+    assert check(repo, sub) == (Verdict.FLAG_FOR_REVIEW, ["iban_unverified", "po_match"])
 
 
 @pytest.mark.parametrize(
@@ -140,7 +140,7 @@ def test_every_override_that_applies_is_logged(repo: JsonRepository) -> None:
 
 def test_a_blank_vendor_name_is_unverified_not_a_crash(repo: JsonRepository) -> None:
     sub = submission(vendor_name="  ", vat_number=None, po_number=None)
-    assert check(repo, sub) == (Verdict.FLAG_FOR_REVIEW, ["iban_unverified"])
+    assert check(repo, sub) == (Verdict.FLAG_FOR_REVIEW, ["iban_unverified", "po_match"])
 
 
 @pytest.mark.parametrize("written", ["ZZ00 ABCD 9999 8A8B 7777 X1", "ZZ00ABCD99998A8B7777X1"])
@@ -186,3 +186,85 @@ def test_an_already_processed_number_cannot_be_approved(
         Verdict.FLAG_FOR_REVIEW,
         ["duplicate"],
     )
+
+
+def one_line(description: str, quantity: str, unit_price: str, total: str) -> dict[str, str]:
+    return {
+        "description": description,
+        "quantity": quantity,
+        "unit_price": unit_price,
+        "line_total": total,
+    }
+
+
+@pytest.mark.parametrize(
+    ("changes", "problem"),
+    [
+        (
+            {
+                "lines": [one_line("Bolt", "11", "100.00", "1100.00")],
+                "subtotal": "1100.00",
+                "vat_amount": "220.00",
+                "total": "1320.00",
+            },
+            "quantity 11",
+        ),
+        (
+            {
+                "lines": [one_line("Bolt", "10", "103.00", "1030.00")],
+                "subtotal": "1030.00",
+                "vat_amount": "206.00",
+                "total": "1236.00",
+            },
+            "unit price 103.00",
+        ),
+        (
+            {
+                "lines": [one_line("Washer", "10", "100.00", "1000.00")],
+            },
+            "(Washer) is not on the purchase order",
+        ),
+    ],
+)
+def test_an_invoice_that_differs_from_its_order_cannot_be_approved(
+    repo: JsonRepository, changes: dict[str, object], problem: str
+) -> None:
+    """The model's po_match check may be wrong, so code compares the order itself."""
+    sub = submission(**changes)
+    text = INVOICE
+    for field, value in changes.items():
+        text += f"{field}: {value}\n"  # keep every reported figure grounded in the text
+    verdict, overrides = post_check(sub, text, repo, TOLERANCES, DATES, AS_OF)
+    assert verdict == Verdict.FLAG_FOR_REVIEW
+    [override] = [o for o in overrides if o.rule == "po_match"]
+    assert problem in override.detail
+
+
+def test_a_price_within_the_tolerance_matches_the_order(repo: JsonRepository) -> None:
+    lines = [one_line("bolt ", "10", "100.50", "1005.00")]
+    changes = {"lines": lines, "subtotal": "1005.00", "vat_amount": "201.00", "total": "1206.00"}
+    text = INVOICE + "100.50 1005.00 201.00 1206.00 1005.00\n"
+    assert post_check(submission(**changes), text, repo, TOLERANCES, DATES, AS_OF)[0] == (
+        Verdict.APPROVE
+    )
+
+
+def test_a_purchase_order_that_does_not_exist_cannot_be_approved(repo: JsonRepository) -> None:
+    verdict, overrides = post_check(
+        submission(po_number="PO-9999"), INVOICE, repo, TOLERANCES, DATES, AS_OF
+    )
+    assert verdict == Verdict.FLAG_FOR_REVIEW
+    assert [o.rule for o in overrides if o.rule == "po_match"] == ["po_match"]
+
+
+@pytest.mark.parametrize(("currency", "problem"), [("USD", "currency USD"), (None, "no currency")])
+def test_a_currency_other_than_the_orders_cannot_be_approved(
+    repo: JsonRepository, currency: str | None, problem: str
+) -> None:
+    text = INVOICE + f"Currency: {currency}\n"
+    verdict, overrides = post_check(
+        submission(currency=currency), text, repo, TOLERANCES, DATES, AS_OF
+    )
+    assert verdict == Verdict.FLAG_FOR_REVIEW
+    [override] = overrides
+    assert override.rule == "currency" and problem in override.detail

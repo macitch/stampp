@@ -15,6 +15,7 @@ from stampp.schemas import (
     CheckStatus,
     ExtractedInvoice,
     Override,
+    PurchaseOrder,
     Vendor,
     Verdict,
     VerdictSubmission,
@@ -107,6 +108,51 @@ def _arithmetic_problem(invoice: ExtractedInvoice, slack: Decimal) -> str | None
     return None
 
 
+def _normal(text: str) -> str:
+    return " ".join(text.casefold().split())
+
+
+def _order_for(invoice: ExtractedInvoice, repo: Repository) -> PurchaseOrder | None:
+    po_number = (invoice.po_number or "").strip().upper()
+    return repo.purchase_order(po_number) if po_number else None
+
+
+def _po_problem(invoice: ExtractedInvoice, repo: Repository, tolerances: Tolerances) -> str | None:
+    """Compare the invoice lines with the purchase order: items, quantities and prices."""
+    order = _order_for(invoice, repo)
+    if order is None:
+        return "there is no purchase order with this number"
+
+    ordered = {_normal(line.description): line for line in order.lines}
+    for number, line in enumerate(invoice.lines, start=1):
+        match = ordered.get(_normal(line.description))
+        if match is None:
+            return f"line {number} ({line.description}) is not on the purchase order"
+        if line.quantity is None or line.unit_price is None:
+            return f"line {number} has no quantity or unit price to compare"
+        if abs(line.quantity - match.quantity) > tolerances.quantity:
+            return f"line {number} quantity {line.quantity} is not the ordered {match.quantity}"
+        allowed = match.unit_price * tolerances.unit_price_percent / 100
+        if abs(line.unit_price - match.unit_price) > allowed:
+            return (
+                f"line {number} unit price {line.unit_price} is not the ordered {match.unit_price}"
+            )
+    return None
+
+
+def _currency_problem(invoice: ExtractedInvoice, repo: Repository) -> str | None:
+    """The currency has to be the order's. With no order there is nothing to compare."""
+    order = _order_for(invoice, repo)
+    if order is None:
+        return None
+    currency = (invoice.currency or "").strip().upper()
+    if not currency:
+        return "the invoice states no currency"
+    if currency != order.currency.upper():
+        return f"currency {currency} is not the order's {order.currency}"
+    return None
+
+
 def _ungrounded_values(invoice: ExtractedInvoice, text: str) -> list[str]:
     """Figures the model reported that are nowhere on the invoice."""
     reported = [invoice.subtotal, invoice.vat_rate_percent, invoice.vat_amount, invoice.total]
@@ -159,6 +205,10 @@ def post_check(
     if values := _ungrounded_values(invoice, invoice_text):
         detail = f"not found on the invoice: {', '.join(values)}"
         findings.append(("ungrounded_value", Verdict.FLAG_FOR_REVIEW, detail))
+    if detail := _po_problem(invoice, repo, tolerances):
+        findings.append(("po_match", Verdict.FLAG_FOR_REVIEW, detail))
+    if detail := _currency_problem(invoice, repo):
+        findings.append(("currency", Verdict.FLAG_FOR_REVIEW, detail))
     if detail := _date_problem(invoice, dates, as_of):
         findings.append(("dates", Verdict.FLAG_FOR_REVIEW, detail))
     if detail := _duplicate_problem(invoice, repo):
