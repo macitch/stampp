@@ -192,6 +192,11 @@ def test_code_checks_on_a_perfect_reading(case: Path) -> None:
         should_object.append("iban_mismatch")
     if not arithmetic_ok(invoice):
         should_object.append("arithmetic")
+    if want.checks[CheckName.po_match] != CheckStatus.passed:
+        should_object.append("po_match")  # the case's hand-written answer, not a second formula
+    order = repo.purchase_order(invoice.po_number or "")
+    if order and invoice.currency != order.currency:
+        should_object.append("currency")
     issued, due = invoice.issue_date, invoice.due_date
     if (
         issued is None

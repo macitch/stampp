@@ -6,6 +6,8 @@ Nothing has been released yet. This lists what has been built, newest first.
 
 ### Added
 
+- Code checks of the purchase order (items, quantities, unit prices) and the currency, so
+  an approval that differs from its order is flagged whatever the model said.
 - `stampp check`, `stampp eval` (`--live`, `--replay`, `--record`, `report`) and
   `stampp trace show`.
 - The Claude adapter, running Claude Haiku 5.5.

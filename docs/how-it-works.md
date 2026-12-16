@@ -53,6 +53,8 @@ These do not depend on the model being right. Each override is logged with its r
 | `iban_unverified` | The vendor cannot be identified, or the text has no IBAN | Approval becomes FLAG_FOR_REVIEW |
 | `arithmetic` | The figures do not add up, or one is missing | Approval becomes FLAG_FOR_REVIEW |
 | `ungrounded_value` | A figure the model reported is not on the invoice | Approval becomes FLAG_FOR_REVIEW |
+| `po_match` | There is no such purchase order, or a line is not on it, or its quantity or unit price is outside the tolerance | Approval becomes FLAG_FOR_REVIEW |
+| `currency` | The invoice has no currency, or not the purchase order's | Approval becomes FLAG_FOR_REVIEW |
 | `dates` | No issue date, or an implausible one | Approval becomes FLAG_FOR_REVIEW |
 | `duplicate` | The number was already processed, or there is no number | Approval becomes FLAG_FOR_REVIEW |
 | `failed_check` | One of the model's own checks did not pass | Approval becomes FLAG_FOR_REVIEW |
